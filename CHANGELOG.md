@@ -21,6 +21,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Fichas de fuente `seia.md` y `sma-snifa.md` con fixtures de SNIFA (T-008, T-009).
 - Prompts para modelos livianos en `docs/prompts/`.
 
+- Parser de SNIFA y vinculador RCA ↔ sancionatorio con tests (`ingestion/snifa/`, T-010).
+
 ### Cambiado
 - Componentes con nombres genéricos y servicios compose descriptivos (`web-app`, `backend-api`, `database`, `file-storage`, `data-collector`, `pipeline-scheduler`, `pipeline-ui`, `telemetry-collector`, `trace-viewer`); el perfil `obs` pasa a `observability` (T-005).
 - ADR-0009 queda reemplazado por ADR-0011.

@@ -408,7 +408,7 @@
       "id": "T-010",
       "titulo": "Vincular Centinela SEIA ↔ SMA y decidir ADR-0001",
       "descripcion": "Notebook que une RCA y procesos SMA de una faena; con el resultado se acepta o ajusta ADR-0001.",
-      "columna": "por-hacer",
+      "columna": "en-revision",
       "tipo": "spike",
       "prioridad": "Must",
       "fase": "F1 Investigación",
@@ -434,6 +434,20 @@
           "a": "por-hacer",
           "por": "ia",
           "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "por-hacer",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Vínculo RCA-SEIA-sancionatorio logrado (docs/fuentes/centinela-vinculo.md), 7 tests en verde. Revisar propuesta de aceptar ADR-0001; decisión es tuya."
         }
       ]
     },

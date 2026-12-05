@@ -1,0 +1,1300 @@
+<!doctype html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" ">
+    <title>SNIFA - Sistema Nacional de Información de Fiscalización Ambiental</title>
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <link rel="stylesheet" type="text/css" href="/Content/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="/Content/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/Content/jquery-ui.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" type="text/css" href="/Content/jquery.multiselect.css" />
+    <link rel="stylesheet" type="text/css" href="/Content/snifa.css">
+    <link rel="stylesheet" type="text/css" href="/Content/color.css">
+    <link rel="stylesheet" type="text/css" href="/Content/estilos.css">
+    <link rel="stylesheet" type="text/css" href="/Content/mytable_estilos.css" />
+    <link rel="stylesheet" type="text/css" href="/Content/head-footer.css">
+    <link rel="stylesheet" type="text/css" href="/Content/clases-nuevas.css">
+    <link rel="stylesheet" type="text/css" href="/Scripts/bootstrap-select-1.12.4/css/bootstrap-select.min.css">
+    <link rel="stylesheet" type="text/css" href="/Content/loading.css">
+
+    <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css">
+    <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
+    <style>
+        *:focus, *:active {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+    </style>
+
+
+    
+    <script src="/Scripts/jquery/jquery-2.2.4.js"></script>
+    <script src="/Scripts/jquery-ui.js"></script>
+    <script src="/Scripts/bootstrap.min.js"></script>
+    <script src="/Scripts/jquery.dataTables.editable.js"></script>
+    <script src="/Scripts/jquery.dataTables.columnFilter.js"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+    <script src="/Scripts/funciones.js"></script>
+    <script type="text/javascript" src="/Scripts/jquery.multiselect.js"></script>
+    <script type="text/javascript" src="/Scripts/responsive-tabs.js"></script>
+
+
+    <script src="/Scripts/export/tableExport.js"></script>
+    <script src="/Scripts/export/jquery.base64.js"></script>
+    <script src="/Scripts/export/jspdf/libs/sprintf.js"></script>
+    <script src="/Scripts/export/jspdf/jspdf.js"></script>
+    <script src="/Scripts/export/jspdf/libs/base64.js"></script>
+
+    <script type="text/javascript" src="/Scripts/bootstrap-select-1.12.4/js/bootstrap-select.min.js"></script>
+    <script type="text/javascript" src="/Scripts/bootstrap-select-1.12.4/js/i18n/defaults-es_CL.js"></script>
+    <script src="/Scripts/jquery.fileDownload.js" type="text/javascript"></script>
+
+
+    <!-- Hotjar Tracking Code for SNIFA -->    
+    <script>
+        (function (h, o, t, j, a, r) {
+            h.hj = h.hj || function () { (h.hj.q = h.hj.q || []).push(arguments) };
+            h._hjSettings = { hjid: 6514256, hjsv: 6 };
+            a = o.getElementsByTagName('head')[0];
+            r = o.createElement('script'); r.async = 1;
+            r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
+            a.appendChild(r);
+        })(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
+    </script>
+
+    
+    
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="js/html5shiv.min.js"></script>
+    <script src="js/respond.min.js"></script>
+    <![endif]-->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H7DTM3S58G"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-H7DTM3S58G');
+    </script>
+
+
+</head>
+
+<body onload="InitMap()">
+    <div id="cargandoInformacionPdC" class="modal" style="z-index: 999999999;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div style="text-align: center; margin: 20px;">
+                        <div style="position: relative;  margin: auto; padding: 10px; height: 100px; width: 120px;">
+                            <div style="padding: 20px; width: 100px;">
+                                <img src="/Images/icono-sma.svg" class="ld ld-bounce" />
+                            </div>
+                        </div>
+                        <b>Cargando información ...</b><br />
+                        Esta descarga podría demorar dependiendo de la cantidad de archivos reportados, favor espere.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="cargandoInformacion" class="modal" style="z-index: 999999999;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div style="text-align: center; margin: 20px;">
+                        <div style="position: relative;  margin: auto; padding: 10px; height: 100px; width: 120px;">
+                            <div style="padding: 20px; width: 100px;">
+                                <img src="/Images/icono-sma.svg" class="ld ld-bounce" />
+                            </div>
+                        </div>
+                        <b>Cargando información ...</b>                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="sombra"></div>
+    <div class="menu-mobile">
+        <div class="cerrar-menu-mobile">
+            <i class="fa fa-times"></i>
+        </div>
+        <ul>
+            <li><a href="/">Inicio</a></li>
+            <li class="active"><a href="/Fiscalizacion">Fiscalizaciones</a></li>
+            <li><a href="/Sancionatorio">Procedimientos sancionatorios</a></li>
+            <li><a href="/MedidaProvisional">Medidas provisionales</a></li>
+            <li><a href="/RequerimientoIngreso">Requerimientos de Ingreso</a></li>
+            <li><a href="/RegistroPublico">Registro Sanciones</a></li>
+            <li><a href="/UnidadFiscalizable">Catastro Unidades fiscalizables</a></li>
+            
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Normativa Ambiental <i class="fa fa-angle-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="/Instrumento/Index/1">Resoluciones de Calificación Ambiental</a></li>
+                    <li><a href="/Instrumento/Tipo/4">Planes de Prevención y Descontaminación Ambiental</a></li>
+                    <li><a href="/Instrumento/Tipo/2">Normas de Emisión</a></li>
+                    <li><a href="/Instrumento/Tipo/3">Normas de Calidad</a></li>
+                    <li><a href="/ProgramaCumplimiento">Programas de Cumplimiento</a></li>
+                    <li><a href="/Instrumento/NormativaAmbiental">Otros Instrumentos</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Otros Documentos<i class="fa fa-angle-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="/Resolucion/Programa">Programas y subprogramas de fiscalización</a></li>
+                    <li><a href="/Resolucion/Instruccion">Instrucciones y requerimientos de caracter general</a></li>
+
+                    
+                    <li><a href="/PlanReparacion">Planes de Reparación</a></li>
+
+                    <li><a href="/DictamenContraloria/Contraloria">Dictámenes de Contraloría</a></li>
+                    <li><a href="/SentenciaTribunal/Tribunal">Sentencias de Tribunales</a></li>
+                    
+                    <li><a href="/CaducidadRCA">Caducidad y acreditación de vigencia de RCA</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Seguimiento & Datos <i class="fa fa-angle-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="/SeguimientoAmbiental">Seguimiento Ambiental</a></li>
+                    <li><a href="/Estadisticas">Estadísticas</a></li>
+                    <li><a href="/DatosAbiertos">Datos Abiertos</a></li>
+                </ul>
+            </li>
+            
+            <li><a href="http://www.sma.gob.cl">Ir al sitio SMA</a></li>
+        </ul>
+    </div><!-- /.navbar-collapse -->
+    <!-- /.container-fluid -->
+    <header>
+        <div class="container">
+            <div class="boton-menu-mobile">
+                <i class="fa fa-bars"></i>
+            </div>
+            <div class="logo">
+                <a href="/"><img src="/images/snifa-logo.png" alt="" /></a>
+            </div>
+        </div>    
+        <nav class="navbar navbar-default snifamenu">
+
+            <!-- Brand and toggle get grouped for better mobile display -->
+            <div class="navbar-header container">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="textmenu">MENÚ PRINCIPAL</span>
+                </button>
+            </div>
+
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav">
+                    <li><a href="/">Inicio</a></li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="uno"><a href="/Fiscalizacion">Fiscalizaciones</a></li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="dos"><a href="/Sancionatorio">Procedimientos<br /> sancionatorios</a></li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="tres"><a href="/MedidaProvisional">Medidas<br /> provisionales</a></li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="nueve"><a href="/RequerimientoIngreso">Requerimientos<br /> de Ingreso</a></li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="cuatro"><a href="/RegistroPublico">Registro<br /> sanciones</a></li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="cinco"><a href="/UnidadFiscalizable">Catastro Unidades<br /> fiscalizables</a></li>
+                    
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="seis" class="dropdown-submenu">
+                        <a href="/Instrumento/NormativaAmbiental" class="dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">Normativa<br /> Ambiental<i class="fa fa-angle-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/Instrumento">Resoluciones de Calificación Ambiental</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/Instrumento/Tipo/4">Planes de Prevención y Descontaminación Ambiental</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/Instrumento/Tipo/2">Normas de Emisión</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/Instrumento/Tipo/3">Normas de Calidad</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/ProgramaCumplimiento">Programas de cumplimiento</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/Instrumento/NormativaAmbiental">Otros Instrumentos</a></li>
+                        </ul>
+                    </li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="siete" class="dropdown-submenu">
+                        <a href="/Resolucion/Programa" class="dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">Otros<br /> documentos <i class="fa fa-angle-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/Resolucion/Programa">Programas y subprogramas de fiscalización</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/Resolucion/Instruccion">Instrucciones y requerimientos de caracter general</a></li>
+                            
+                            
+                            <li class="divider"></li>
+                            <li><a href="/PlanReparacion">Planes de Reparación</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/DictamenContraloria/Contraloria">Dictámenes de Contraloría</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/SentenciaTribunal/Tribunal">Sentencias de Tribunales</a></li>
+                            
+                            <li class="divider"></li>
+                            <li><a href="/CaducidadRCA">Caducidad y acreditación de vigencia de RCA</a></li>
+                        </ul>
+                    </li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="ocho" class="dropdown-submenu">
+                        <a href="#" class="dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">Seguimiento &<br /> Datos <i class="fa fa-angle-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/SeguimientoAmbiental">Seguimiento Ambiental</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/Estadisticas">Estadísticas</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/DatosAbiertos">Datos Abiertos</a></li>
+                        </ul>
+                    </li>
+                    
+                </ul>
+            </div><!-- /.navbar-collapse -->
+            <!-- /.container-fluid -->
+        </nav>
+    </header>
+
+    <div class="clearfix"></div>
+
+    <div class="container contenido">
+
+       
+
+
+<script>
+    $("#cargandoInformacion").modal({
+        backdrop: 'static',
+        show: false
+    });
+    var $modal = $("#cargandoInformacion");
+    $modal.modal('show');
+</script>
+
+<!--CAMBIO LFI-->
+<div class="volver-busqueda tipo-ps">
+    <a href="/Sancionatorio"><img src="/images/f-ps.png" /> Volver a la Búsqueda</a>
+</div>
+<!--FIN CAMBIO LFI-->
+<div class="categoria3">
+    <div class="row">
+        <div class="col-md-12">
+            <!--CAMBIO LFI class titulo-->
+            <div class="hidden-mobile panel titulo panel-default">
+                <div class="panel-body">
+                    <div class="titulo-categoria">
+                        <img src="/images/ic3.png" /> Procedimientos Sancionatorios
+                    </div>
+                </div>
+            </div>
+            <div class="item-mobile item3 titulo-interior hidden-desktop">
+                <a href="/Sancionatorio">
+                    <div>
+                        <img src="/images/ic3b.png" />
+                        <span>Procedimientos Sancionatorios</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<!--CAMBIO LFI-->
+<div class="tipo-ps">
+
+
+
+<div class="row">
+        <div class="col-md-4">
+            <div class="panel panel-default panel-expediente panel-expediente1">
+                <div class="panel-body sin-padding">
+                    <h3>Expediente: D-254-2022</h3>
+                    <h4><i class='fa fa-calendar'></i> <b>Fecha Inicio :</b> <i>06-12-2022</i></h4>
+                    <h4><i class='fa fa-calendar-check-o'></i> <b>Fecha Término: </b> <i>13-01-2026</i></h4>
+                    <h4><i class='fa fa-signal'></i> <b>Estado: </b> <i>Terminado - Sanción</i></h4>
+                    <h4><i class='fa fa-usd'></i> <b>Multa:</b> <i>809 U.T.A.</i> / <b>Estado Pago :</b> <i class='pagada fa fa-check-circle fa-lg'></i><i> Pagada</i></h4>
+                    <h4><i class='fa fa-link'></i> <i><a href='http://snifa.sma.gob.cl/RegistroPublico/Ficha/3134'>Ir a Registro Público Sanción</a></i></h4>
+                    <h4> </h4>
+                    <h4></h4>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="panel panel-default panel-expediente">
+                <div class="panel-body panel-u-f">
+                    <div class="row">
+                        <div class="col-md-6 hidden-mobile">
+                            <div class="box-unidad-fiscalizable">
+                                <h4><i class="fa fa-building"></i> Unidad fiscalizable</h4>
+                                <ul>
+                                        <li>
+                                            <i class="fa fa-caret-right"></i> <a href="/UnidadFiscalizable/Ficha/11667">MINERA CENTINELA</a><br />
+                                            Sierra Gorda - Regi&#243;n de Antofagasta
+                                        </li>
+                                        <input type="hidden" id="tLat_11667" value="-22.96320227" />
+                                        <input type="hidden" id="tLng_11667" value="-69.07031557" />
+                                        <input type="hidden" id="tNombre_11667" value="MINERA CENTINELA" />
+                                </ul>
+                            </div>
+
+                                <div class="box-unidad-fiscalizable">
+                                    <h4><i class="fa fa-user"></i> Titular</h4>
+                                    <ul>
+                                            <li>
+                                                <i class="fa fa-caret-right"></i>MINERA CENTINELA<br />
+                                            </li>
+                                    </ul>
+                                </div>
+
+                        </div>
+
+                        
+                        <div class="col-md-6 hidden-mobile">
+                            <div class="mapa-expediente">
+                                <div id="dMapa" style="height: 250px;">
+                                        <img src="/MapasCache/11667.png" style="width:100%; height:250px; object-fit:cover; border:1px solid #CCC;" alt="Mapa de ubicacion" />                                 </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="col-md-6 hidden-desktop">
+                            <!--CAMBIO LFI-->
+                            <div class="btn-ver-mapa">
+                                <i class="fa fa-map-marker"></i> Ver mapa
+                            </div>
+                            <div class="clear"></div>
+                            <!--FIN CAMBIO-->
+                            <div class="mapa-expediente">
+                                <div id="dMapa-mobile" style="height: 250px;">
+                                        <img src="/MapasCache/11667.png" style="width:100%; height:250px; object-fit:cover; border:1px solid #CCC;" alt="Mapa de ubicacion" />                                 </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <div class="col-md-6 hidden-desktop">
+                            <div class="box-unidad-fiscalizable">
+                                <h4><i class="fa fa-building"></i> Unidad fiscalizable</h4>
+                                <ul>
+                                        <li>
+                                            <i class="fa fa-caret-right"></i> <a href="/UnidadFiscalizable/Ficha/11667">MINERA CENTINELA</a><br />
+                                            Sierra Gorda - Regi&#243;n de Antofagasta
+                                        </li>
+                                        <input type="hidden" id="tLat_11667" value="-22.96320227" />
+                                        <input type="hidden" id="tLng_11667" value="-69.07031557" />
+                                        <input type="hidden" id="tNombre_11667" value="MINERA CENTINELA" />
+                                </ul>
+                            </div>
+
+                                <div class="box-unidad-fiscalizable">
+                                    <h4><i class="fa fa-user"></i> Titular</h4>
+                                    <ul>
+                                            <li>
+                                                <i class="fa fa-caret-right"></i>MINERA CENTINELA<br />
+                                            </li>
+
+                                    </ul>
+                                </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</div>
+
+
+
+
+
+
+</div>
+<!--FIN CAMBIO-->
+<div class="row">
+    <div class="col-md-12">
+        <!--CAMBIO LFI-->
+        <div class="panel-ficha tipo-ps">
+        <!--FIN CAMBIO LFI -->
+        <div class="panel panel-default">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <ul class="nav nav-tabs responsive">
+                            <li class="active"><a data-toggle="tab" href="#documentos"><i class="fa fa-file-text-o"></i> Documentos (67)</a></li>
+                            <li><a data-toggle="tab" href="#instrumentos-considerados"><i class="fa fa-clipboard"></i> Hechos considerados (2)</a></li>
+                            <li><a data-toggle="tab" href="#fiscalizaciones-asociadas"><i class="fa fa-search"></i> Fiscalizaciones asociadas (2)</a></li>
+                            <li><a data-toggle="tab" href="#medidas-provisionales-asociadas"><i class="fa fa-hourglass-end"></i> Medidas provisionales<br /> asociadas (0)</a></li>
+                            <li><a data-toggle="tab" href="#sanciones"><i class="fa fa-eye"></i> Sanciones (2)</a></li>
+                        </ul>
+                        <div class="tab-content responsive">
+                            <div id="documentos" class="tab-pane fade in active">
+                                <table class="conBorde tabla-resultado-busqueda"> 
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 10%;">#</th>
+                                            <th>Nombre Documento</th>
+                                            <th style="width: 30%;">Tipo Documento</th>
+                                            <th style="width: 10%;">Fecha</th>
+                                            <th style="width: 10%;">Link</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                            <tr>
+                                                <td data-label="#">1</td>
+                                                <td data-label="Nombre Documento">Formulaci&#243;n de Cargos</td>
+                                                <td data-label="Tipo Documento">Formulaci&#243;n de Cargos</td>
+                                                <td data-label="Fecha">06-12-2022</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2060100056296" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">2</td>
+                                                <td data-label="Nombre Documento">1.1. Memo DSC 606 2022 Designa Fiscal</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">06-12-2022</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200056260" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">3</td>
+                                                <td data-label="Nombre Documento">1.2. Anexos FdC</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">06-12-2022</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200056256" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">4</td>
+                                                <td data-label="Nombre Documento">2. Acta de notificaci&#243;n personal</td>
+                                                <td data-label="Tipo Documento">Notificaci&#243;n Formulaci&#243;n de Cargos</td>
+                                                <td data-label="Fecha">06-12-2022</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2063400056283" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">5</td>
+                                                <td data-label="Nombre Documento">2.1. Notificaci&#243;n RE 1 GLV</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">14-12-2022</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200056901" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">6</td>
+                                                <td data-label="Nombre Documento">CEN Ampliaci&#243;nPlazo firmado final</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">15-12-2022</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200056490" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">7</td>
+                                                <td data-label="Nombre Documento">Centinela poderes generales escritura 01.03.22 Not. HQM firma electr&#243;nica avanzada 498203.1</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">15-12-2022</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200056491" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">8</td>
+                                                <td data-label="Nombre Documento">4. RE 2  Resuelve solicitud de ampliaci&#243;n de plazo</td>
+                                                <td data-label="Tipo Documento">Resuelve Solicitud Ampliaci&#243;n de Plazos (Descargos y PDC Presentaci&#243;n)</td>
+                                                <td data-label="Fecha">16-12-2022</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2064800056509" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">9</td>
+                                                <td data-label="Nombre Documento">4.1. Notificaci&#243;n RE 2   MCEN</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">22-12-2022</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200064237" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">10</td>
+                                                <td data-label="Nombre Documento">4.2. Notificaci&#243;n RE 2   Dte</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">22-12-2022</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200064238" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">11</td>
+                                                <td data-label="Nombre Documento">5. Formulario reunion asistencia</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">27-12-2022</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200056842" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">12</td>
+                                                <td data-label="Nombre Documento">Acompana poder</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">27-12-2022</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200056838" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">13</td>
+                                                <td data-label="Nombre Documento">6.1. CEN PoderNotarial</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">27-12-2022</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200056843" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">14</td>
+                                                <td data-label="Nombre Documento">7. Acta Reunion por Videoconferencia PDC</td>
+                                                <td data-label="Tipo Documento">Registro de Asistencia al Cumplimiento</td>
+                                                <td data-label="Fecha">28-12-2022</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2065000056844" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">15</td>
+                                                <td data-label="Nombre Documento">8. Descargos Centinela Rol D 254 2022 09012023 Firmado</td>
+                                                <td data-label="Tipo Documento">Descargos</td>
+                                                <td data-label="Fecha">09-01-2023</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2060500057088" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">16</td>
+                                                <td data-label="Nombre Documento">8.1. Anexos SMA  09.01.23 .part1</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">09-01-2023</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200063330" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">17</td>
+                                                <td data-label="Nombre Documento">8.1. Anexos SMA  09.01.23 .part2</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">09-01-2023</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200063333" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">18</td>
+                                                <td data-label="Nombre Documento">8.1. Anexos SMA  09.01.23 .part3</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">09-01-2023</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200063337" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">19</td>
+                                                <td data-label="Nombre Documento">8.1. Anexos SMA  09.01.23 .part4</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">09-01-2023</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200063338" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">20</td>
+                                                <td data-label="Nombre Documento">8.1. Anexos SMA  09.01.23 .part5</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">09-01-2023</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200063339" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">21</td>
+                                                <td data-label="Nombre Documento">RE 3   Tiene presente Descargos y resuelve sobre diligencias probatorias solicitadas</td>
+                                                <td data-label="Tipo Documento">Resoluci&#243;n tiene presente descargos</td>
+                                                <td data-label="Fecha">09-08-2023</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2066300063328" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">22</td>
+                                                <td data-label="Nombre Documento">9.1. Notificaci&#243;n RE 3   MCEN</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">16-08-2023</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200064235" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">23</td>
+                                                <td data-label="Nombre Documento">9.2. Notificaci&#243;n RE 3   Dte</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">16-08-2023</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200064236" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">24</td>
+                                                <td data-label="Nombre Documento">10. Centinela Designa Peritos y Apoderados  C</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">05-10-2023</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200065258" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">25</td>
+                                                <td data-label="Nombre Documento">10.1. DesignaPeritos</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">05-10-2023</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200065260" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">26</td>
+                                                <td data-label="Nombre Documento">11. T&#233;ngase presente 06 10 23</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">06-10-2023</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200065313" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">27</td>
+                                                <td data-label="Nombre Documento">11.1. Anexo T&#233;ngase presente</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">06-10-2023</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200065314" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">28</td>
+                                                <td data-label="Nombre Documento">RE 4   Provee presentaciones que indica C</td>
+                                                <td data-label="Tipo Documento">Resoluci&#243;n tiene presente</td>
+                                                <td data-label="Fecha">10-10-2023</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2066600065337" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">29</td>
+                                                <td data-label="Nombre Documento">12.1. Notificaci&#243;n RE 4 MCEN Interesado</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">12-10-2023</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200070594" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">30</td>
+                                                <td data-label="Nombre Documento">RE 5   Incorpora acta inspecci&#243;n personal C</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">17-04-2024</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200070481" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">31</td>
+                                                <td data-label="Nombre Documento">14. Notificaci&#243;n RE 5 MCEN Interesada</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">22-04-2024</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200070592" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">32</td>
+                                                <td data-label="Nombre Documento">15. Ampliaci&#243;n Res. 5 D 254 2022 firmado</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">25-04-2024</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200070688" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">33</td>
+                                                <td data-label="Nombre Documento">16. RE 6  Resuelve ampliaci&#243;n plazo C</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">26-04-2024</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200070700" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">34</td>
+                                                <td data-label="Nombre Documento">16.1. Notificaci&#243;n RE 6   MINCEN Interesado</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">06-05-2024</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200070875" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">35</td>
+                                                <td data-label="Nombre Documento">17. Evac&#250;a traslado Res N&#176;5 D 254 2022 06 05 24</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">06-05-2024</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200070923" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">36</td>
+                                                <td data-label="Nombre Documento">17.1. Anexos Evac&#250;a traslado RE 5</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">06-05-2024</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200070924" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">37</td>
+                                                <td data-label="Nombre Documento">18. ESCRITO MINERA CENTINELA 17 DE JULIO</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">17-07-2024</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200076464" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">38</td>
+                                                <td data-label="Nombre Documento">18.1. Centinela TP incendio julio 2024</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">17-07-2024</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200076469" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">39</td>
+                                                <td data-label="Nombre Documento">19. ESCRITO MINERA CENTINELA 26 DE JULIO</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">26-07-2024</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200076473" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">40</td>
+                                                <td data-label="Nombre Documento">19.1. Centinela acceso La Cascada</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">26-07-2024</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200076474" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">41</td>
+                                                <td data-label="Nombre Documento">20. CARTA MINERA CENTINELA 21 DE NOVIEMBRE</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">21-11-2024</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200076883" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">42</td>
+                                                <td data-label="Nombre Documento">20.1. ITASCA NOT 4028.015.24 Inspecci&#243;n LE 1 R2  1</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">25-11-2024</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200076884" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">43</td>
+                                                <td data-label="Nombre Documento">Memo DSC N&#176;559/2025 Reasigna Fiscal Instructora</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">23-07-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200085005" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">44</td>
+                                                <td data-label="Nombre Documento">Res. Ex. N&#176;7 Requiere informaci&#243;n que indica</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">11-09-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200086872" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">45</td>
+                                                <td data-label="Nombre Documento">Anexos Respuesta requerimiento informaci&#243;n 1</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">11-09-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200090091" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">46</td>
+                                                <td data-label="Nombre Documento">Anexos respuesta requerimiento informaci&#243;n 2</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">11-09-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200090092" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">47</td>
+                                                <td data-label="Nombre Documento">Anexos respuesta requerimiento informaci&#243;n 3</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">11-09-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200090093" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">48</td>
+                                                <td data-label="Nombre Documento">Anexos respuesta requerimiento de informaci&#243;n 4</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">11-09-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200090094" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">49</td>
+                                                <td data-label="Nombre Documento">Notificaci&#243;n req. info. titular</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">23-09-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200086873" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">50</td>
+                                                <td data-label="Nombre Documento">notificaci&#243;n req. info. interesado</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">23-09-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200086874" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">51</td>
+                                                <td data-label="Nombre Documento">Solicitud ampliaci&#243;n de plazo titular</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">24-09-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200086875" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">52</td>
+                                                <td data-label="Nombre Documento">Res. Ex. N&#176;8 Resuelve solicitud de ampliaci&#243;n de plazo</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">24-09-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200087644" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">53</td>
+                                                <td data-label="Nombre Documento">Notificaci&#243;n ampliaci&#243;n plazo titular</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">26-09-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200087648" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">54</td>
+                                                <td data-label="Nombre Documento">Notificaci&#243;n ampliaci&#243;n plazo interesado</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">30-09-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200087649" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">55</td>
+                                                <td data-label="Nombre Documento">Responde Requerimiento info Res. N&#176;7</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">06-10-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200089958" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">56</td>
+                                                <td data-label="Nombre Documento">Acompa&#241;a informe t&#233;cnico</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">28-10-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200089959" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">57</td>
+                                                <td data-label="Nombre Documento">Anexo Informe Experto</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">28-10-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200089960" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">58</td>
+                                                <td data-label="Nombre Documento">Res. Ex. N&#176; 9 Cierre investigaci&#243;n</td>
+                                                <td data-label="Tipo Documento">T&#233;rmino de la Investigaci&#243;n</td>
+                                                <td data-label="Fecha">23-12-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2062100089961" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">59</td>
+                                                <td data-label="Nombre Documento">Dictamen</td>
+                                                <td data-label="Tipo Documento">Dictamen</td>
+                                                <td data-label="Fecha">29-12-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2060600090042" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">60</td>
+                                                <td data-label="Nombre Documento">Notificaci&#243;n cierre de investigaci&#243;n interesado</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">29-12-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200090067" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">61</td>
+                                                <td data-label="Nombre Documento">Notificaci&#243;n cierre de investigaci&#243;n titular</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">29-12-2025</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200090068" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">62</td>
+                                                <td data-label="Nombre Documento">Res. Ex. N&#176; 46/2026 Resuelve procedimiento sancionatorio</td>
+                                                <td data-label="Tipo Documento">Resoluci&#243;n Sancionatoria</td>
+                                                <td data-label="Fecha">13-01-2026</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2060800090501" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">63</td>
+                                                <td data-label="Nombre Documento">Notificaci&#243;n por carta certificada de Res. Ex. N&#176; 46/2026 a titular</td>
+                                                <td data-label="Tipo Documento">Notificaci&#243;n de Resoluci&#243;n Sancionatoria al Titular</td>
+                                                <td data-label="Fecha">23-01-2026</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2063500091085" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">64</td>
+                                                <td data-label="Nombre Documento">Minera Centinela acredita pago de multa</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">29-01-2026</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200091084" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">65</td>
+                                                <td data-label="Nombre Documento">Res. Ex. N&#176; 1793/2026 acredita pago de multa</td>
+                                                <td data-label="Tipo Documento">Resoluci&#243;n Acredita Pago de Multa Total</td>
+                                                <td data-label="Fecha">19-06-2026</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061700095318" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">66</td>
+                                                <td data-label="Nombre Documento">Notificaci&#243;n por carta certificada a titular Res. Ex. N&#176; 1793/2026</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">24-06-2026</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200095550" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td data-label="#">67</td>
+                                                <td data-label="Nombre Documento">Notificaci&#243;n por carta certificada a interesado Res. Ex. N&#176; 1793/2026</td>
+                                                <td data-label="Tipo Documento">Otros</td>
+                                                <td data-label="Fecha">24-06-2026</td>
+                                                <td data-label="Link">
+                                                    <a href="/General/Descargar/2061200095553" target="_blank"><i class="fa fa-download"></i> Descargar</a>
+                                                </td>
+                                            </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div id="instrumentos-considerados" class="tab-pane fade in">
+                                    <table class="conBorde tabla-resultado-busqueda">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 2%">#</th>
+                                                <th style="width: 50%">Hecho</th>
+                                                
+                                                <th style="width: 18%">Instrumento Infringido</th>
+                                                <th style="width: 17%">Infracción<br />(Art.35 LOSMA)</th>
+                                                <th style="width: 13%">Clasificación<br />(Art. 36 LOSMA)</th>                                                
+
+                                                
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    
+
+                                                    <td data-label="#">1</td>
+                                                    <td data-label="Hecho">No haber efectuado el monitoreo de recursos h&#237;dricos en los t&#233;rminos establecidos en el Estudio de Impacto Ambiental del proyecto “El Tesoro” y en el programa de monitoreo adicional, puesto que:
+1.	No existen registros del pozo de exploraci&#243;n LE-1. 
+2.	No efectu&#243; mediciones de caudal en la vertiente “La Cascada” en la frecuencia exigida.</td>
+                                                    
+                                                    <td data-label="Instrumento Infringido" >
+RCA:31/1997<br/><a href="http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=322" target="_blank" title="Link SEIA"><i class="fa fa-globe"></i>Link Detalle </a><br/>                                                    </td>
+
+                                                    <td data-label="Infracción (Art.35 LOSMA)">
+a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificaci&#243;n ambiental                                                    </td>
+                                                    <td data-label="Clasificación (Art. 36 LOSMA)"><b>Leves</b><br /><i style="font-size: small">
+Hecho, actos u omisiones que contravengan cualquier precepto o medida obligatorios y que no constituyan infracci&#243;n grav&#237;sima o grave, de acuerdo con lo previsto en los n&#250;meros anteriores.                                                    </i></td>
+                                                </tr>
+                                                <tr>
+                                                    
+
+                                                    <td data-label="#">2</td>
+                                                    <td data-label="Hecho">No se inform&#243; a la autoridad ni adopt&#243; las acciones necesarias para controlar y mitigar los impactos ambientales no previstos, asociados a la disminuci&#243;n de ejemplares de Telmatobius dankoi.</td>
+                                                    
+                                                    <td data-label="Instrumento Infringido" >
+RCA:31/1997<br/><a href="http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=322" target="_blank" title="Link SEIA"><i class="fa fa-globe"></i>Link Detalle </a><br/>                                                    </td>
+
+                                                    <td data-label="Infracción (Art.35 LOSMA)">
+a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificaci&#243;n ambiental                                                    </td>
+                                                    <td data-label="Clasificación (Art. 36 LOSMA)"><b>Grav&#237;simas</b><br /><i style="font-size: small">
+a) Hayan causado da&#241;o ambiental, no susceptible de reparaci&#243;n.                                                    </i></td>
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                            <div id="fiscalizaciones-asociadas" class="tab-pane fade in">
+                                    <table class="conBorde tabla-resultado-busqueda">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Expediente de fiscalización</th>
+                                                <th>Año actividad</th>
+                                                
+                                                <th style="width: 10%;">Detalle</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                            <tr>
+                                                <td class="td-contador" data-label="#">1</td>
+                                                <td data-label="Expediente de fiscalización">DFZ-2015-568-II-RCA-IA</td>
+                                                <td data-label="Año actividad">2015</td>
+                                                
+                                                <td data-label="Detalle">
+                                                    <span></span>
+                                                    <a href="/Fiscalizacion/Ficha/1001940"><i class="fa fa-plus-circle"></i> Ver detalle</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="td-contador" data-label="#">2</td>
+                                                <td data-label="Expediente de fiscalización">DFZ-2021-2161-II-RCA</td>
+                                                <td data-label="Año actividad">2021</td>
+                                                
+                                                <td data-label="Detalle">
+                                                    <span></span>
+                                                    <a href="/Fiscalizacion/Ficha/1051384"><i class="fa fa-plus-circle"></i> Ver detalle</a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                            <div id="medidas-provisionales-asociadas" class="tab-pane fade in">
+                                    <div class="alert alert-info" role="alert">
+                                        No se registran medidas provisionales asociadas.
+                                    </div>
+                            </div>
+                            <div id="sanciones" class="tab-pane fade in">
+                                    <table class="conBorde tabla-resultado-busqueda">
+                                        <thead>
+                                            <tr>
+                                                <th style="width: 2%">#</th>
+                                                <th style="width: 40%">Hecho</th>
+                                                
+                                                <th style="width: 10%">Instrumento Infringido</th>
+                                                <th style="width: 17%">Infracción<br />(Art.35 LOSMA)</th>
+                                                <th style="width: 13%">Clasificación<br />(Art. 36 LOSMA)</th>
+                                                <th style="width: 13%">Sanción</th>
+                                                <th style="width: 5%">Multa <br />(UTA)</th>
+
+                                                
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                    
+
+                                                    <td data-label="#">1</td>
+                                                    <td data-label="Hecho">No haber efectuado el monitoreo de recursos h&#237;dricos en los t&#233;rminos establecidos en el Estudio de Impacto Ambiental del proyecto “El Tesoro” y en el programa de monitoreo adicional, puesto que:
+1.	No existen registros del pozo de exploraci&#243;n LE-1. 
+2.	No efectu&#243; mediciones de caudal en la vertiente “La Cascada” en la frecuencia exigida.</td>
+                                                    
+                                                    <td data-label="Instrumento Infringido">
+RCA:31/1997<br/><a href="http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=322" target="_blank" title="Link SEIA"><i class="fa fa-globe"></i>Link Detalle </a><br/>                                                    </td>
+
+                                                    <td data-label="Infracción (Art.35 LOSMA)">a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificaci&#243;n ambiental</td>
+                                                    <td data-label="Clasificación (Art. 36 LOSMA)"><b>Leves</b><br /><i style="font-size: small">Hecho, actos u omisiones que contravengan cualquier precepto o medida obligatorios y que no constituyan infracci&#243;n grav&#237;sima o grave, de acuerdo con lo previsto en los n&#250;meros anteriores.</i></td>
+                                                    <td data-label="Sanción">Multa de una a diez mil U.T.A.</td>
+                                                    <td data-label="Multa">
+                                                            <i>809</i>
+
+                                                    </td>
+
+
+                                                </tr>
+                                                <tr>
+                                                    
+
+                                                    <td data-label="#">2</td>
+                                                    <td data-label="Hecho">No se inform&#243; a la autoridad ni adopt&#243; las acciones necesarias para controlar y mitigar los impactos ambientales no previstos, asociados a la disminuci&#243;n de ejemplares de Telmatobius dankoi.</td>
+                                                    
+                                                    <td data-label="Instrumento Infringido">
+RCA:31/1997<br/><a href="http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=322" target="_blank" title="Link SEIA"><i class="fa fa-globe"></i>Link Detalle </a><br/>                                                    </td>
+
+                                                    <td data-label="Infracción (Art.35 LOSMA)">a) El incumplimiento de las condiciones, normas y medidas establecidas en las resoluciones de calificaci&#243;n ambiental</td>
+                                                    <td data-label="Clasificación (Art. 36 LOSMA)"><b>Grav&#237;simas</b><br /><i style="font-size: small">a) Hayan causado da&#241;o ambiental, no susceptible de reparaci&#243;n.</i></td>
+                                                    <td data-label="Sanción">Absoluci&#243;n</td>
+                                                    <td data-label="Multa">
+                                                            <i>No aplica</i>
+
+                                                    </td>
+
+
+                                                </tr>
+                                            
+                                        </tbody>
+                                    </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!--CAMBIO LFI-->
+        </div>
+        <!--FIN CAMBIO LFI-->
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function() {
+        setTimeout(function() {
+            $modal.modal('hide');
+            menuActivo("dos");
+        }, 1000);
+    });
+</script>
+    </div> <!--termina container principal-->
+
+   
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 datos-pie">
+                    <img src="/images/logo-pie.png" alt="" class="logo-pie" />
+                    <div class="info-pie">
+                        <span>Superintendencia del Medio Ambiente Gobierno de Chile</span>
+                        <p>
+                            Teatinos 280, pisos 7, 8 y 9, Santiago, Chile<br />
+                            Tel: +56 2 2617 1800
+                        </p>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="col-md-6 nav_footer hidden-mobile">
+                    <ul>
+                        <li>
+                            <a href="https://transparencia.sma.gob.cl/doc/ssi/PoliticaGeneraldeSeguridadInformacion.pdf" target="_blank">
+                                <i class="fa fa-lock fa-2x hidden-xs"></i>
+                                Política de seguridad de la información
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://portal.sma.gob.cl" class="ir-sma" target="_blank">
+                                <i class="fa fa-home fa-2x hidden-xs"></i>
+                                Portal SMA
+                            </a>
+                        </li>
+                        <li>
+                            
+                            <a href="/Home/Novedades">
+                                <i class="fa fa-info-circle fa-2x hidden-xs"></i>
+                                Últimas novedades SNIFA
+                            </a>
+                        </li>
+                        <li>
+                            
+                            <a href="/Home/PreguntasFrecuentes">
+                                <i class="fa fa-question-circle fa-2x hidden-xs"></i>
+                                Preguntas frecuentes
+                            </a>
+                        </li>
+                    </ul>
+
+                        
+                    <div class="clearfix"></div>
+                </div>
+                <div class="col-md-12 hidden-desktop">
+                    <a href="http://www.sma.gob.cl" class="ir-sma" target="_blank">
+                        <i class="fa fa-home fa-2x"></i> Ir al sitio SMA
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </footer>
+    <script type="text/javascript">
+        (function ($) {
+            fakewaffle.responsiveTabs(['md', 'sm', 'xs']);
+        })(jQuery);
+    </script>
+
+</body>
+</html>
