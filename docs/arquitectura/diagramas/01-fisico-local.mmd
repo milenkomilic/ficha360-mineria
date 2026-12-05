@@ -13,7 +13,7 @@ flowchart TB
     end
     subgraph BACK["Red back · interna, sin acceso desde la web"]
       DB[("Base de datos<br/>servicio: database<br/>PostgreSQL + PostGIS + pgvector · puerto 5432")]
-      FILES[("Almacén de archivos<br/>servicio: file-storage<br/>MinIO compatible S3 · puertos 9000 y 9001")]
+      FILES[("Almacén de archivos<br/>servicio: file-storage<br/>SeaweedFS compatible S3 · puerto 9000")]
       PUI["Panel de pipelines<br/>servicio: pipeline-ui<br/>Dagster UI · puerto 3070"]
       SCHED["Programador de tareas<br/>servicio: pipeline-scheduler<br/>Dagster daemon"]
       COLLECT["Recolector de datos públicos<br/>servicio: data-collector<br/>conectores SEIA y SMA"]
@@ -32,7 +32,6 @@ flowchart TB
 
   BROWSER -->|"127.0.0.1:3000"| WEBAPP
   BROWSER -->|"127.0.0.1:3070"| PUI
-  BROWSER -.->|"127.0.0.1:9001 consola"| FILES
   EDITOR -->|"docker compose"| DOCKER
 
   WEBAPP -->|"REST/JSON"| API

@@ -1,0 +1,53 @@
+name: ficha360
+
+# Red "back": interna, sin salida a Internet. Red "dev-access": solo existe para publicar
+# puertos en 127.0.0.1 en el sandbox local (Docker no publica puertos de redes internas).
+# En producción desaparece: el acceso lo da el balanceador (ver diagrama-fisico.md §3).
+networks:
+  back:
+    internal: true
+  dev-access: {}
+
+volumes:
+  db_data:
+  files_data:
+
+services:
+  database:
+    profiles: [core]
+    build: ./infra/database
+    image: ficha360/database:local
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?defina POSTGRES_USER en .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD en .env}
+      POSTGRES_DB: ${POSTGRES_DB:?defina POSTGRES_DB en .env}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    networks: [back, dev-access]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Almacén compatible con S3 (ADR-0004). MinIO dejó de publicar imágenes oficiales,
+  # por eso se usa SeaweedFS (Apache 2.0). El resto del sistema solo habla API S3.
+  file-storage:
+    profiles: [core]
+    image: chrislusf/seaweedfs:4.56
+    command: server -dir=/data -ip.bind=0.0.0.0 -s3 -s3.port=9000 -master.volumeSizeLimitMB=1024
+    environment:
+      AWS_ACCESS_KEY_ID: ${FILES_ACCESS_KEY:?defina FILES_ACCESS_KEY en .env}
+      AWS_SECRET_ACCESS_KEY: ${FILES_SECRET_KEY:?defina FILES_SECRET_KEY en .env}
+    volumes:
+      - files_data:/data
+    ports:
+      - "127.0.0.1:9000:9000"
+    networks: [back, dev-access]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null --server-response http://127.0.0.1:9000/ 2>&1 | grep -qE 'HTTP/1.1 (200|403|404)'"]
+      interval: 5s
+      timeout: 3s
+      retries: 12

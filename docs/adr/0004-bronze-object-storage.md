@@ -9,7 +9,7 @@ La trazabilidad (RNF-01) exige conservar el documento original de cada dato para
 
 ## Opciones consideradas
 1. **Sistema de archivos local:** simple, pero no portable y sin versionado.
-2. **Object storage con la API S3:** MinIO en local y S3 (o equivalente) en producción, con la misma interfaz.
+2. **Object storage con la API S3:** SeaweedFS en local (MinIO dejó de publicar imágenes oficiales) y S3 (o equivalente) en producción, con la misma interfaz.
 
 ## Decisión
 Opción 2. Clave de objeto: `bronze/<fuente>/<YYYY>/<MM>/<DD>/<sha256>.<ext>`, con metadatos `url` y `fecha_captura`. El código solo usa la API S3 configurada por `S3_ENDPOINT_URL`.

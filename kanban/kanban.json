@@ -507,7 +507,7 @@
       "id": "T-013",
       "titulo": "Esqueleto monorepo + docker compose (core)",
       "descripcion": "Carpetas ingestion/api/web/ai/infra/tests; docker-compose con los servicios database (PostgreSQL + PostGIS + pgvector, imagen propia) y file-storage (MinIO), perfil core. Usar los nombres del glosario de diagrama-fisico.md.",
-      "columna": "backlog",
+      "columna": "en-revision",
       "tipo": "infra",
       "prioridad": "Must",
       "fase": "F2 Esqueleto",
@@ -535,6 +535,20 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Compose core levantado y healthy; extensiones postgis 3.6 y vector 0.8; S3 autenticado; puertos solo 127.0.0.1. Cambios: SeaweedFS en vez de MinIO, base 16-3.6, red dev-access (ver ADR-0008)."
         }
       ]
     },

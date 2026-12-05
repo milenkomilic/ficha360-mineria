@@ -13,7 +13,7 @@ Cada componente tiene un **nombre en español** (qué es), un **servicio de comp
 | Aplicación web | `web-app` | Next.js (TypeScript) | Las pantallas que ve el usuario: buscador, ficha, mapa, chat | Cambias algo visual o una pantalla | 3000 |
 | API del backend + asistente IA | `backend-api` | FastAPI (Python) | Entrega los datos a la web y orquesta el asistente con citas | Cambias una regla de negocio, un endpoint o el comportamiento de la IA | 8000 |
 | Base de datos | `database` | PostgreSQL + PostGIS (mapas) + pgvector (búsqueda semántica) | Guarda los datos limpios (Silver/Gold), las geometrías y los vectores | Cambias el modelo de datos (migraciones) | 5432 |
-| Almacén de archivos | `file-storage` | MinIO (compatible con S3) | Guarda los documentos originales descargados (Bronze), sin modificarlos | Necesitas revisar o reprocesar un documento original | 9000 (API), 9001 (consola) |
+| Almacén de archivos | `file-storage` | SeaweedFS (compatible con S3) | Guarda los documentos originales descargados (Bronze), sin modificarlos | Necesitas revisar o reprocesar un documento original | 9000 (API S3) |
 | Recolector de datos públicos | `data-collector` | Código Python ejecutado por Dagster | Descarga y lee las fuentes (SEIA, SMA…) y las transforma en datos | Agregas una fuente o una fuente cambió de formato | — |
 | Programador de tareas | `pipeline-scheduler` | Dagster daemon | Dispara el recolector a la hora programada (p. ej., cada día) | Cambias la frecuencia de actualización | — |
 | Panel de pipelines | `pipeline-ui` | Dagster UI | Pantalla para ver qué se ejecutó, qué falló y relanzar | Una actualización de datos falló | 3070 |
@@ -46,7 +46,7 @@ flowchart TB
     end
     subgraph BACK["Red back · interna, sin acceso desde la web"]
       DB[("Base de datos<br/>servicio: database<br/>PostgreSQL + PostGIS + pgvector · puerto 5432")]
-      FILES[("Almacén de archivos<br/>servicio: file-storage<br/>MinIO compatible S3 · puertos 9000 y 9001")]
+      FILES[("Almacén de archivos<br/>servicio: file-storage<br/>SeaweedFS compatible S3 · puerto 9000")]
       PUI["Panel de pipelines<br/>servicio: pipeline-ui<br/>Dagster UI · puerto 3070"]
       SCHED["Programador de tareas<br/>servicio: pipeline-scheduler<br/>Dagster daemon"]
       COLLECT["Recolector de datos públicos<br/>servicio: data-collector<br/>conectores SEIA y SMA"]
@@ -65,7 +65,6 @@ flowchart TB
 
   BROWSER -->|"127.0.0.1:3000"| WEBAPP
   BROWSER -->|"127.0.0.1:3070"| PUI
-  BROWSER -.->|"127.0.0.1:9001 consola"| FILES
   EDITOR -->|"docker compose"| DOCKER
 
   WEBAPP -->|"REST/JSON"| API
@@ -96,7 +95,7 @@ flowchart TB
 - **Red back interna:** la base de datos y el almacén de archivos no son alcanzables desde la aplicación web. Solo la API, el recolector y los servicios de pipelines acceden a ellos.
 - **Salida a internet** solo desde el recolector (fuentes públicas) y la API (modelo de IA).
 - **Secretos** en `.env`, que no se versiona. Se publica `.env.example` con valores ficticios.
-- **Base de datos con imagen propia:** `postgis/postgis:16-3.4` + paquete `postgresql-16-pgvector`. La imagen oficial de PostGIS no incluye pgvector (verificar las versiones en T-013).
+- **Base de datos con imagen propia:** `postgis/postgis:16-3.6` + paquete `postgresql-16-pgvector`. La imagen oficial de PostGIS no incluye pgvector (verificar las versiones en T-013).
 - Los servicios de pipelines guardan su historial en la misma base de datos, pero en una base `dagster` separada.
 
 ### Perfiles de compose: levantar solo lo necesario (ahorra RAM)

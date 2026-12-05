@@ -202,7 +202,7 @@ Todo registro → DocumentoFuente (url, fecha_captura, hash, fuente)
 | 001 | Producto: Ficha 360° de Cumplimiento por Faena | §2 |
 | 002 | Monolito modular (API) y workers de ingesta separados | Simplicidad para 1 persona, con fronteras claras |
 | 003 | PostgreSQL + PostGIS + pgvector | Un solo motor para datos relacionales, geo y vectoriales |
-| 004 | Bronze en almacenamiento compatible con S3 (MinIO en local) | Reprocesamiento y auditoría |
+| 004 | Bronze en almacenamiento compatible con S3 (SeaweedFS en local) | Reprocesamiento y auditoría |
 | 005 | Orquestación con Dagster | Linaje de assets y observabilidad de datos sin infraestructura extra |
 | 006 | Python 3.12 + FastAPI · Next.js + TypeScript · MapLibre | Ecosistema de datos e IA |
 | 007 | LLM con Claude detrás de una interfaz propia; RAG con citas obligatorias | Calidad con documentos largos; evita el lock-in |

@@ -12,7 +12,7 @@ Se necesitan datos relacionales (faenas, procesos), geoespaciales (faenas, relav
 2. **PostgreSQL 16 con PostGIS y pgvector:** un solo motor, con búsqueda de texto completo nativa.
 
 ## Decisión
-Opción 2. Imagen local propia basada en `postgis/postgis:16-3.4` más el paquete `postgresql-16-pgvector` (versiones a verificar en T-013). Bases separadas: `ficha360` (aplicación) y `dagster` (orquestador).
+Opción 2. Imagen local propia basada en `postgis/postgis:16-3.6` más el paquete `postgresql-16-pgvector` (versiones a verificar en T-013). Bases separadas: `ficha360` (aplicación) y `dagster` (orquestador).
 
 ## Consecuencias
 - **Positivas:** una sola tecnología; joins entre geo, relacional y vector; servicios administrados disponibles (por ejemplo, RDS).

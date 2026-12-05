@@ -23,11 +23,14 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 - Parser de SNIFA y vinculador RCA ↔ sancionatorio con tests (`ingestion/snifa/`, T-010).
 
+- `docker-compose.yml` perfil `core` (database + file-storage), `.env.example`, carpetas `api/ web/ ai/ infra/` (T-013).
+
 ### Cambiado
 - Componentes con nombres genéricos y servicios compose descriptivos (`web-app`, `backend-api`, `database`, `file-storage`, `data-collector`, `pipeline-scheduler`, `pipeline-ui`, `telemetry-collector`, `trace-viewer`); el perfil `obs` pasa a `observability` (T-005).
 - ADR-0009 queda reemplazado por ADR-0011.
 
 ### Corregido
+- `file-storage` usa SeaweedFS (MinIO ya no publica imágenes) y la base usa `postgis:16-3.6` (la 3.4 tenía un repositorio retirado) (T-013).
 - Diagrama de secuencia roto por un `;` dentro de un mensaje.
 - Los diagramas fallaban al abrirse en visores de Mermaid: ahora cada uno es un `.mmd` independiente (T-006).
 
