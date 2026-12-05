@@ -1402,6 +1402,78 @@
           "nota": "Borrador en docs/fuentes/consulta-sea-oirs.md; no enviado, con campos [NOMBRE]/[CORREO] vacíos."
         }
       ]
+    },
+    {
+      "id": "T-034",
+      "titulo": "Spike Sernageomin: depósitos de relaves",
+      "descripcion": "Verificar la plataforma pública de relaves de Sernageomin y crear docs/fuentes/sernageomin-relaves.md. Delegada a Haiku (cola).",
+      "columna": "en-progreso",
+      "tipo": "spike",
+      "prioridad": "Should",
+      "fase": "F1 Investigación",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0001"
+      ],
+      "criterios": [
+        "Ficha de fuente en docs/fuentes/ sin inventar datos",
+        "Viabilidad técnica y legal documentada"
+      ],
+      "depende_de": [],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada para la cola de Haiku"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Delegada a Haiku (docs/prompts/cola/)"
+        }
+      ]
+    },
+    {
+      "id": "T-035",
+      "titulo": "Spike DGA: derechos de agua y datos hidrológicos",
+      "descripcion": "Verificar fuentes públicas de la DGA y crear docs/fuentes/dga.md. Delegada a Haiku (cola).",
+      "columna": "en-progreso",
+      "tipo": "spike",
+      "prioridad": "Should",
+      "fase": "F1 Investigación",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0001"
+      ],
+      "criterios": [
+        "Ficha de fuente en docs/fuentes/ sin inventar datos",
+        "Viabilidad técnica y legal documentada"
+      ],
+      "depende_de": [],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada para la cola de Haiku"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Delegada a Haiku (docs/prompts/cola/)"
+        }
+      ]
     }
   ]
 }
