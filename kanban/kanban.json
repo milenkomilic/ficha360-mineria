@@ -1283,6 +1283,20 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Haiku inspeccionó las carpetas Drive de SNIFA (docs/fuentes/sma-snifa.md en haiku/work). Pendiente de fusión. Desviación a corregir antes del conector: no fijó user-agent ni la pausa de 3 s (CLAUDE.md §2.7). Commit aaf7ea5."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Haiku (cola)"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Haiku listó las 8 carpetas Drive de SNIFA: CSV/XLSX completos de unidades, fiscalizaciones y sancionatorios. Columnas y licencia siguen (verificar). Recomienda Drive como fuente primaria."
         }
       ]
     },
@@ -1320,6 +1334,20 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Haiku documentó las vías legítimas de acceso al SEIA (docs/fuentes/seia.md §6 en haiku/work). Pendiente de fusión. Recomendación: solicitud Ley 20.285 y exportación manual. Commit 1ba11df."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Haiku (cola)"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Haiku: 8 vías evaluadas; recomienda solicitud por Ley 20.285 y exportación manual del e-SEIA. Licencia cc-nc de datos.gob.cl no confirmada por revisión."
         }
       ]
     },
@@ -1358,6 +1386,20 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Haiku redactó la carta OIRS en docs/fuentes/consulta-sea-oirs.md (haiku/work). NO enviada; requiere aprobación del usuario y completar [CIUDAD], [FECHA], [NOMBRE], [CORREO]. Commit 84d0d57."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Haiku (cola)"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Borrador en docs/fuentes/consulta-sea-oirs.md; no enviado, con campos [NOMBRE]/[CORREO] vacíos."
         }
       ]
     }
