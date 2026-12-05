@@ -22,16 +22,30 @@ def link(unit_html: str, sanction_html: str) -> list[dict[str, Any]]:
     return rows
 
 
-def to_markdown(rows: list[dict[str, Any]]) -> str:
-    out = ["| RCA | Año | Proyecto | Titular | Expediente SEIA | Sancionatorio |", "|---|---|---|---|---|---|"]
+def to_markdown(rows: list[dict[str, Any]], meta: dict[str, str] | None = None) -> str:
+    """Tabla Markdown. Con `meta` (fuente, url, fecha_captura, hash) cada fila lleva su trazabilidad."""
+    cabecera = ["RCA", "Año", "Proyecto", "Titular", "Expediente SEIA", "Sancionatorio"]
+    if meta is not None:
+        cabecera += ["Fuente", "URL", "Fecha de captura", "Hash"]
+    out = ["| " + " | ".join(cabecera) + " |", "|" + "---|" * len(cabecera)]
     for r in sorted(rows, key=lambda r: r["rca_anio"]):
         seia = SEIA_URL.format(r["seia_expediente_id"]) if r["seia_expediente_id"] else "(sin enlace)"
-        out.append(
-            f"| {r['rca']} | {r['rca_anio']} | {r['nombre']} | {r['titular']} | {seia} | {r['sancionatorio'] or ''} |"
-        )
+        celdas = [r["rca"], r["rca_anio"], r["nombre"], r["titular"], seia, r["sancionatorio"] or ""]
+        if meta is not None:
+            celdas += [meta["fuente"], meta["url"], meta["fecha_captura"], meta["hash"]]
+        out.append("| " + " | ".join(str(c) for c in celdas) + " |")
     return "\n".join(out)
 
 
 if __name__ == "__main__":
-    unit, sanction = (Path(p).read_text(encoding="utf-8") for p in sys.argv[1:3])
-    print(to_markdown(link(unit, sanction)))
+    import hashlib
+
+    unit_path, sanction_path = Path(sys.argv[1]), Path(sys.argv[2])
+    unit, sanction = unit_path.read_text(encoding="utf-8"), sanction_path.read_text(encoding="utf-8")
+    meta = {
+        "fuente": "SNIFA",
+        "url": "https://snifa.sma.gob.cl/UnidadFiscalizable/Ficha/11667",
+        "fecha_captura": "2026-12-04",
+        "hash": hashlib.sha256(unit_path.read_bytes()).hexdigest(),
+    }
+    print(to_markdown(link(unit, sanction), meta=meta))

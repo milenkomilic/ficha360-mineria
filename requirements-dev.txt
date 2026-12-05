@@ -13,3 +13,4 @@ requests
 types-requests
 fastapi
 httpx
+uvicorn
