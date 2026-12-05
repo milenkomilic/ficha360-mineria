@@ -1,6 +1,8 @@
 """Parsers for SNIFA (SMA) HTML pages. Pure functions: HTML string in, dicts out."""
+
 import html
 import re
+from typing import Any
 
 _ROW = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
 _CELL = re.compile(r"<t[dh][^>]*>(.*?)</t[dh]>", re.S)
@@ -27,7 +29,7 @@ def _iso_date(dmy: str) -> str:
     return f"{year}-{month}-{day}"
 
 
-def parse_rca_search(page: str) -> list[dict]:
+def parse_rca_search(page: str) -> list[dict[str, Any]]:
     """Rows of the RCA search result (POST /Instrumento/Resultado)."""
     rows = []
     for row in _ROW.findall(page):
@@ -53,7 +55,7 @@ def parse_rca_search(page: str) -> list[dict]:
     return rows
 
 
-def parse_instruments(page: str) -> list[dict]:
+def parse_instruments(page: str) -> list[dict[str, Any]]:
     """Instruments table of a unidad fiscalizable page (/UnidadFiscalizable/Ficha/<id>)."""
     rows = []
     for row in _ROW.findall(page):
@@ -73,11 +75,13 @@ def parse_instruments(page: str) -> list[dict]:
     return rows
 
 
-def parse_sanction_case(page: str) -> dict:
+def parse_sanction_case(page: str) -> dict[str, Any]:
     """Header of a sanction proceeding page (/Sancionatorio/Ficha/<id>)."""
     lines = [
         line.strip()
-        for line in html.unescape(_TAG.sub("\n", re.sub(r"<(script|style)[^>]*>.*?</\1>", "", page, flags=re.S))).split("\n")
+        for line in html.unescape(_TAG.sub("\n", re.sub(r"<(script|style)[^>]*>.*?</\1>", "", page, flags=re.S))).split(
+            "\n"
+        )
         if line.strip()
     ]
 
@@ -85,7 +89,7 @@ def parse_sanction_case(page: str) -> dict:
         return lines[lines.index(label) + 1]
 
     return {
-        "expediente": next(l.split(":", 1)[1].strip() for l in lines if l.startswith("Expediente:")),
+        "expediente": next(line.split(":", 1)[1].strip() for line in lines if line.startswith("Expediente:")),
         "fecha_inicio": _iso_date(after("Fecha Inicio :")),
         "fecha_termino": _iso_date(after("Fecha Término:")),
         "estado": after("Estado:"),

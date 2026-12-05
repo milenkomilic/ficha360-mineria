@@ -25,6 +25,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 - `docker-compose.yml` perfil `core` (database + file-storage), `.env.example`, carpetas `api/ web/ ai/ infra/` (T-013).
 
+- Pre-commit (gitleaks, ruff, mypy estricto, pytest, validador de kanban) y `pyproject.toml` (T-014).
+
 ### Cambiado
 - Componentes con nombres genéricos y servicios compose descriptivos (`web-app`, `backend-api`, `database`, `file-storage`, `data-collector`, `pipeline-scheduler`, `pipeline-ui`, `telemetry-collector`, `trace-viewer`); el perfil `obs` pasa a `observability` (T-005).
 - ADR-0009 queda reemplazado por ADR-0011.

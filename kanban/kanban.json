@@ -556,7 +556,7 @@
       "id": "T-014",
       "titulo": "Pre-commit: ruff, mypy, gitleaks",
       "descripcion": "Hooks locales de calidad y detección de secretos.",
-      "columna": "backlog",
+      "columna": "en-revision",
       "tipo": "infra",
       "prioridad": "Must",
       "fase": "F2 Esqueleto",
@@ -577,6 +577,20 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "pre-commit con gitleaks, ruff, mypy estricto, pytest y validador de kanban. Probado: un secreto falso fue bloqueado por gitleaks."
         }
       ]
     },

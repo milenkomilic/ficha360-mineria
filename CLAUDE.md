@@ -87,6 +87,9 @@ Se agregarán más adelante (ADR-0002): `ingestion/`, `api/`, `web/`, `ai/`, `in
 | Para qué | Comando |
 |---|---|
 | Abrir el tablero (editable, guarda al instante) | `python kanban/server.py` → http://127.0.0.1:8765 |
+| Instalar los hooks (una vez) | `pip install pre-commit ruff mypy pytest && pre-commit install` |
+| Tests / tipos / estilo | `python -m pytest -q` · `python -m mypy` · `ruff check .` |
+| Levantar la base y el almacén | `docker compose --profile core up -d` (copiar antes `.env.example` a `.env`) |
 | Validar el kanban | `python kanban/validate.py` |
 | Sincronizar los diagramas `.mmd` → `.md` | `python tools/diagramas/sync.py` (`--check` para solo verificar) |
 | Validar la sintaxis Mermaid | `node tools/diagramas/check.mjs` (la primera vez: `cd tools/diagramas && npm install`) |
