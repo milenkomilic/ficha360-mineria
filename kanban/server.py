@@ -29,7 +29,23 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from validate import COLUMNS, validate  # noqa: E402
+import importlib  # noqa: E402
+
+import validate as _validate_module  # noqa: E402
+from validate import COLUMNS  # noqa: E402
+
+_VALIDATE_FILE = Path(_validate_module.__file__)
+_validate_mtime = _VALIDATE_FILE.stat().st_mtime
+
+
+def validate(board):  # type: ignore[no-untyped-def]
+    """Run the validator, reloading validate.py first if it changed (rules edited while the server runs)."""
+    global _validate_mtime
+    mtime = _VALIDATE_FILE.stat().st_mtime
+    if mtime != _validate_mtime:
+        importlib.reload(_validate_module)
+        _validate_mtime = mtime
+    return _validate_module.validate(board)
 
 BASE_DIR = Path(__file__).parent
 BOARD_PATH = BASE_DIR / "kanban.json"
