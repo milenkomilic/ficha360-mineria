@@ -1,0 +1,30 @@
+flowchart LR
+  subgraph FUENTES["1. Fuentes públicas"]
+    SNIFA["SNIFA (SMA)<br/>RCA, fiscalizaciones,<br/>sancionatorios · HOY"]
+    OTRAS["Sernageomin y DGA<br/>relaves y agua · PLANIFICADO"]
+    SEIAM["SEIA<br/>descarga manual o por<br/>solicitud formal · MANUAL"]
+  end
+  subgraph PLAT["2. La plataforma (lo que se construye)"]
+    COL["Recolector<br/>pausas, originales guardados"]
+    GOLD[("Base de datos<br/>una ficha por faena<br/>cada dato con su fuente")]
+    IA["Asistente de IA<br/>responde citando la fuente<br/>PLANIFICADO"]
+    ALERT["Alertas<br/>cambios en una faena<br/>PLANIFICADO"]
+  end
+  subgraph USO["3. Lo que ve el cliente"]
+    BUSCA["Buscar faena"]
+    FICHA["Ficha 360°<br/>línea de tiempo, multas,<br/>fiscalizaciones, RCA · HOY"]
+    COMP["Comparar faenas<br/>PLANIFICADO"]
+    INFORME["Informe descargable<br/>con fuentes PLANIFICADO"]
+  end
+  SNIFA --> COL
+  OTRAS -.-> COL
+  SEIAM -.-> GOLD
+  COL --> GOLD
+  GOLD --> FICHA
+  GOLD --> IA
+  GOLD --> ALERT
+  BUSCA --> FICHA
+  FICHA --> COMP
+  FICHA --> INFORME
+  IA --> FICHA
+  ALERT -.-> FICHA

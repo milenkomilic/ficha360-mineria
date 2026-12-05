@@ -1715,6 +1715,191 @@
           "nota": "Creada desde el alcance pendiente de T-018 (programas de cumplimiento)."
         }
       ]
+    },
+    {
+      "id": "T-037",
+      "titulo": "Modelo de negocio y registro de supuestos",
+      "descripcion": "Qué se vende, a quién, cómo se cobra (estructura, sin precios inventados), riesgos y supuestos verificables. Entrega: docs/producto/modelo-de-negocio.md.",
+      "columna": "en-revision",
+      "tipo": "investigacion",
+      "prioridad": "Must",
+      "fase": "F1 Investigación",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0001"
+      ],
+      "criterios": [
+        "Cada supuesto marcado y con forma de verificarlo",
+        "Riesgo de uso comercial de los datos documentado"
+      ],
+      "depende_de": [
+        "T-030"
+      ],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada a pedido del usuario: ver resultados, modelo de negocio y cómo funciona el servicio"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Documento listo para revisión: docs/producto/modelo-de-negocio.md (supuestos S-01..S-06, riesgos; sin precios ni cifras de mercado inventadas)."
+        }
+      ]
+    },
+    {
+      "id": "T-038",
+      "titulo": "Cómo funciona el servicio: recorrido y mock-up",
+      "descripcion": "Diagrama del servicio de punta a punta (hoy vs planificado) y un día de uso con persona proxy. Entrega: docs/arquitectura/experiencia-servicio.md y diagrama 06.",
+      "columna": "en-revision",
+      "tipo": "docs",
+      "prioridad": "Must",
+      "fase": "F1 Investigación",
+      "estimacion": "S",
+      "refs": [
+        "ADR-0001"
+      ],
+      "criterios": [
+        "Diagrama Mermaid validado",
+        "Cada paso marcado Hoy o Planificado"
+      ],
+      "depende_de": [
+        "T-011"
+      ],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada a pedido del usuario: ver resultados, modelo de negocio y cómo funciona el servicio"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Diagrama 06 validado con check.mjs y documento docs/arquitectura/experiencia-servicio.md con pasos Hoy/Planificado."
+        }
+      ]
+    },
+    {
+      "id": "T-039",
+      "titulo": "Demo visual: mostrar la data de forma hermosa y creativa",
+      "descripcion": "Panel visual de la ficha con datos reales de Centinela: línea de tiempo animada, multas y fiscalizaciones por año, mapa de las RCA, comparativo entre faenas. Solo datos reales o supuestos claramente marcados. Pedido directo del usuario.",
+      "columna": "backlog",
+      "tipo": "feature",
+      "prioridad": "Must",
+      "fase": "F2 Producto",
+      "estimacion": "L",
+      "refs": [
+        "ADR-0001",
+        "ADR-0006"
+      ],
+      "criterios": [
+        "Cada dato visible lleva su fuente o la etiqueta SUPUESTO",
+        "E2E Playwright del recorrido",
+        "Capturas en docs/"
+      ],
+      "depende_de": [
+        "T-022"
+      ],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada a pedido del usuario: ver resultados, modelo de negocio y cómo funciona el servicio"
+        }
+      ]
+    },
+    {
+      "id": "T-040",
+      "titulo": "Mapa de faenas con MapLibre y geometría",
+      "descripcion": "Ubicar las faenas en un mapa (coordenadas desde SNIFA si existen, si no (verificar)) y mostrar RCA y sanciones por zona.",
+      "columna": "backlog",
+      "tipo": "feature",
+      "prioridad": "Should",
+      "fase": "F2 Producto",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0006"
+      ],
+      "criterios": [
+        "Cada faena con geometría y su fuente",
+        "Mapa en la ficha"
+      ],
+      "depende_de": [
+        "T-022"
+      ],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada a pedido del usuario: ver resultados, modelo de negocio y cómo funciona el servicio"
+        }
+      ]
+    },
+    {
+      "id": "T-041",
+      "titulo": "Consulta a la SMA por licencia de uso comercial",
+      "descripcion": "Borrador de la consulta formal a la SMA sobre reutilización comercial de los datos de SNIFA. La envía el usuario.",
+      "columna": "backlog",
+      "tipo": "investigacion",
+      "prioridad": "Should",
+      "fase": "F1 Investigación",
+      "estimacion": "S",
+      "refs": [
+        "ADR-0001"
+      ],
+      "criterios": [
+        "Borrador en docs/fuentes/consulta-sma.md",
+        "Respuesta registrada en sma-snifa.md"
+      ],
+      "depende_de": [
+        "T-030"
+      ],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada a pedido del usuario: ver resultados, modelo de negocio y cómo funciona el servicio"
+        }
+      ]
     }
   ]
 }
