@@ -6,3 +6,8 @@ sqlalchemy
 alembic
 psycopg[binary]
 testcontainers
+boto3
+pydantic
+boto3-stubs[s3]
+requests
+types-requests

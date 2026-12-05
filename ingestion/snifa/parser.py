@@ -29,8 +29,14 @@ def _iso_date(dmy: str) -> str:
     return f"{year}-{month}-{day}"
 
 
+class FormatChangedError(ValueError):
+    """The page no longer has the structure the parser expects (SNIFA changed its HTML)."""
+
+
 def parse_rca_search(page: str) -> list[dict[str, Any]]:
     """Rows of the RCA search result (POST /Instrumento/Resultado)."""
+    if "Resoluci" not in page or "<table" not in page:
+        raise FormatChangedError("RCA search page: expected results table not found")
     rows = []
     for row in _ROW.findall(page):
         cells = _cells(row)

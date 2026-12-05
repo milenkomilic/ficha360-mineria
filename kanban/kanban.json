@@ -483,7 +483,7 @@
       "id": "T-011",
       "titulo": "Personas proxy (3) desde fuentes públicas",
       "descripcion": "Construir perfiles de usuario desde ofertas laborales públicas, memorias y reportes de sostenibilidad.",
-      "columna": "en-progreso",
+      "columna": "en-revision",
       "tipo": "investigacion",
       "prioridad": "Should",
       "fase": "F1 Investigación",
@@ -509,6 +509,13 @@
           "a": "en-progreso",
           "por": "ia",
           "nota": "Delegada a Haiku (prompt en docs/prompts/T-011-personas-proxy.md)"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Entregado: docs/fuentes/personas-proxy.md. 3 personas (P1 permisos, P2 ingeniería de permisos, P3 reportabilidad ambiental) con tareas, dolores, cómo ayuda la ficha y URL abiertas. Pendiente: persona de analista ESG de inversión (Moneda Patria respondió 410). P3 se basa en un aviso cerrado (2023). Revisar si la salvedad de P3 basta."
         }
       ]
     },
@@ -516,7 +523,7 @@
       "id": "T-012",
       "titulo": "Verificar cifras de evidencia en fuentes oficiales",
       "descripcion": "Contrastar las cifras de PROYECTO_BASE §1.1 (prensa/gremios) con la SMA y la CNEP.",
-      "columna": "en-progreso",
+      "columna": "en-revision",
       "tipo": "investigacion",
       "prioridad": "Should",
       "fase": "F1 Investigación",
@@ -542,6 +549,13 @@
           "a": "en-progreso",
           "por": "ia",
           "nota": "Delegada a Haiku (prompt en docs/prompts/T-012-verificar-cifras.md)"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Entregado: docs/fuentes/verificacion-cifras.md. 1 verificada con fuente oficial (809 UTA, SNIFA), 2 solo con prensa, 1 corregida (monitoreo del EIA, no de la RCA), 1 no encontrada en la fuente citada (122 trámites / US$ 2.000 MM), 4 sin verificar. Revisar: si se corrige PROYECTO_BASE §1.1."
         }
       ]
     },
@@ -749,8 +763,8 @@
     {
       "id": "T-017",
       "titulo": "Conector SNIFA (Bronze → Silver) con golden files",
-      "descripcion": "Reemplaza al conector SEIA directo (bloqueado por anti-bot, ver T-008). Obtiene RCA, fiscalizaciones y sancionatorios desde SNIFA, guarda originales en Bronze y datos validados en Silver. Reusa ingestion/snifa/parser.py.",
-      "columna": "backlog",
+      "descripcion": "Conector SNIFA para la búsqueda de RCA: cliente con pausas, original a Bronze (S3), validación a Silver con cuarentena. Reemplaza al conector SEIA directo (bloqueado, ver T-008). Fiscalizaciones y sancionatorios pasan a T-018.",
+      "columna": "en-revision",
       "tipo": "feature",
       "prioridad": "Must",
       "fase": "F3 Ingesta",
@@ -784,13 +798,27 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Reorientada de SEIA a SNIFA tras T-008"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Cliente cortés + Bronze S3 + contrato Silver (pydantic) + cuarentena; 20 tests; corrida real: 5 RCA de Centinela válidas, original guardado en SeaweedFS. Alcance: solo búsqueda de RCA."
         }
       ]
     },
     {
       "id": "T-018",
-      "titulo": "Conector SMA/SNIFA (Bronze → Silver)",
-      "descripcion": "Ídem para fiscalizaciones, procesos sancionatorios y programas de cumplimiento.",
+      "titulo": "Conector SNIFA: fiscalizaciones, sancionatorios y programas de cumplimiento",
+      "descripcion": "Extiende el conector de T-017 a las fichas de unidad fiscalizable, fiscalización y sancionatorio (parsers ya existen en ingestion/snifa/parser.py), con contrato Silver y carga a las tablas Gold.",
       "columna": "backlog",
       "tipo": "feature",
       "prioridad": "Must",
@@ -805,11 +833,10 @@
         "Golden files de los snapshots"
       ],
       "depende_de": [
-        "T-009",
-        "T-016"
+        "T-017"
       ],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -817,6 +844,13 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Reorientada: T-017 cubre la búsqueda de RCA; T-018 el resto de SNIFA"
         }
       ]
     },
@@ -1204,6 +1238,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Haiku leyó términos del e-SEIA, política de sea.gob.cl y SNIFA (citas verificadas por la IA). Pendiente a mano: seia.sea.gob.cl responde 500 y las carpetas Drive de SNIFA. Hallazgo clave: uso comercial del contenido de www.sea.gob.cl requiere permiso escrito (OIRS)."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "en-revision",
+          "por": "usuario",
+          "nota": "Decisión del usuario: se omite seia.sea.gob.cl (responde en blanco o 500 a los scripts). Queda fuera de este criterio. Términos de sea.gob.cl y SNIFA: revisados."
         }
       ]
     },
@@ -1211,7 +1252,7 @@
       "id": "T-031",
       "titulo": "Inspeccionar datos abiertos de SNIFA (carpetas Drive)",
       "descripcion": "Abrir las carpetas de DatosAbiertos: formato, campos, tamaño y frecuencia de fiscalizaciones y sancionatorios históricos; comparar con el HTML.",
-      "columna": "backlog",
+      "columna": "en-revision",
       "tipo": "spike",
       "prioridad": "Must",
       "fase": "F1 Investigación",
@@ -1235,6 +1276,13 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada tras los spikes T-008 y T-009"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Haiku inspeccionó las carpetas Drive de SNIFA (docs/fuentes/sma-snifa.md en haiku/work). Pendiente de fusión. Desviación a corregir antes del conector: no fijó user-agent ni la pausa de 3 s (CLAUDE.md §2.7). Commit aaf7ea5."
         }
       ]
     },
@@ -1242,7 +1290,7 @@
       "id": "T-032",
       "titulo": "Vía legítima para documentos de RCA en el SEIA",
       "descripcion": "El SEIA bloquea con anti-bot. Evaluar solicitud formal al SEA, datos abiertos o paneles descargables, sin evadir bloqueos.",
-      "columna": "backlog",
+      "columna": "en-revision",
       "tipo": "investigacion",
       "prioridad": "Should",
       "fase": "F1 Investigación",
@@ -1265,6 +1313,13 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada tras los spikes T-008 y T-009"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Haiku documentó las vías legítimas de acceso al SEIA (docs/fuentes/seia.md §6 en haiku/work). Pendiente de fusión. Recomendación: solicitud Ley 20.285 y exportación manual. Commit 1ba11df."
         }
       ]
     },
@@ -1272,7 +1327,7 @@
       "id": "T-033",
       "titulo": "Consultar al SEA (OIRS) por reutilización comercial de datos",
       "descripcion": "La política de www.sea.gob.cl exige permiso escrito del SEA para copiar su contenido con fines comerciales. Redactar la consulta (la envía el usuario) sobre reutilización de datos de expedientes SEIA y SNIFA, antes de cualquier uso comercial.",
-      "columna": "backlog",
+      "columna": "en-revision",
       "tipo": "investigacion",
       "prioridad": "Should",
       "fase": "F1 Investigación",
@@ -1296,6 +1351,13 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada tras T-030: restricción de uso comercial"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Haiku redactó la carta OIRS en docs/fuentes/consulta-sea-oirs.md (haiku/work). NO enviada; requiere aprobación del usuario y completar [CIUDAD], [FECHA], [NOMBRE], [CORREO]. Commit 84d0d57."
         }
       ]
     }
