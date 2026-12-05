@@ -31,6 +31,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 - Conector SNIFA: cliente con pausas, capa Bronze en S3, contrato Silver con cuarentena y detección de cambio de formato (T-017).
 
+- Parsers de unidad fiscalizable, fiscalización y sancionatorio y carga idempotente a Gold (`ingestion/snifa/gold.py`) con tests de integración (T-018).
+
 ### Cambiado
 - Componentes con nombres genéricos y servicios compose descriptivos (`web-app`, `backend-api`, `database`, `file-storage`, `data-collector`, `pipeline-scheduler`, `pipeline-ui`, `telemetry-collector`, `trace-viewer`); el perfil `obs` pasa a `observability` (T-005).
 - ADR-0009 queda reemplazado por ADR-0011.

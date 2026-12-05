@@ -20,3 +20,4 @@ testpaths = ["tests"]
 
 [tool.ruff.lint.per-file-ignores]
 "kanban/*" = ["E501"]
+"ingestion/snifa/gold.py" = ["E501"]

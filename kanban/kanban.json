@@ -867,8 +867,8 @@
     {
       "id": "T-018",
       "titulo": "Conector SNIFA: fiscalizaciones, sancionatorios y programas de cumplimiento",
-      "descripcion": "Extiende el conector de T-017 a las fichas de unidad fiscalizable, fiscalización y sancionatorio (parsers ya existen en ingestion/snifa/parser.py), con contrato Silver y carga a las tablas Gold.",
-      "columna": "backlog",
+      "descripcion": "Parsers de unidad fiscalizable, fiscalización y sancionatorio, y carga idempotente a las tablas Gold con procedencia. Probado con Testcontainers sobre los fixtures de Minera Centinela. Pendiente (fuera de este alcance): descarga automática de fichas con el cliente cortés y CSV de datos abiertos.",
+      "columna": "en-revision",
       "tipo": "feature",
       "prioridad": "Must",
       "fase": "F3 Ingesta",
@@ -900,6 +900,20 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Reorientada: T-017 cubre la búsqueda de RCA; T-018 el resto de SNIFA"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Parsers + carga Gold idempotente; 25 tests en verde (incluye vínculo sanción D-254-2022 con RCA 31/1997 y 6 fiscalizaciones). Falta orquestar la descarga (T-020) y el CSV masivo."
         }
       ]
     },
