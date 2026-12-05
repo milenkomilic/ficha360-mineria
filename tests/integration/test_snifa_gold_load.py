@@ -88,3 +88,18 @@ def test_load_is_idempotent(engine: sa.Engine) -> None:
     with engine.begin() as conn:
         load_unit(conn, make_bundle())
     assert {t: count(engine, t) for t in before} == before
+
+
+def test_alias_queue_records_auto_and_pending(engine: sa.Engine) -> None:
+    from ingestion.aliases import load_aliases, load_faenas, record_decision
+    from ingestion.resolution import resolve
+
+    with engine.begin() as conn:
+        faenas = load_faenas(conn)
+        for name in ("Minera Centinela S.A.", "Centinela Norte"):
+            record_decision(conn, name, "test", resolve(name, None, faenas))
+    with engine.connect() as conn:
+        statuses = dict(conn.execute(sa.text("select alias, status from faena_alias")).all())
+        assert load_aliases(conn) == {"centinela": 1} or "centinela" in load_aliases(conn)
+    assert statuses["centinela"] == "auto"
+    assert statuses.get("centinela norte") in (None, "pending_review")

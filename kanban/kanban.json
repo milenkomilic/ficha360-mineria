@@ -921,7 +921,7 @@
       "id": "T-019",
       "titulo": "Resolución de entidades faena ↔ expedientes",
       "descripcion": "Tabla maestra faena_alias, reglas de vinculación y set dorado de ~100 pares.",
-      "columna": "backlog",
+      "columna": "en-revision",
       "tipo": "feature",
       "prioridad": "Must",
       "fase": "F3 Ingesta",
@@ -937,7 +937,7 @@
         "T-018"
       ],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -945,6 +945,20 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Resolver (alias exacto, puntaje, cola de revisión) + persistencia de faena_alias; 34 tests. LIMITE: el set dorado tiene 14 pares (precisión 100%), no ~100: crece cuando entren más fuentes (Sernageomin, DGA). Umbrales 0.90/0.60 provisorios."
         }
       ]
     },

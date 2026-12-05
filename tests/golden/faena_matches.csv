@@ -1,0 +1,15 @@
+# name_in_source,comuna,expected   (expected: faena name, or NEW when no faena should match). Test inputs, not product data.
+MINERA CENTINELA,Sierra Gorda,Minera Centinela
+Minera Centinela S.A.,Sierra Gorda,Minera Centinela
+CENTINELA (Antofagasta Minerals),Sierra Gorda,Minera Centinela
+Minera Centinela,,Minera Centinela
+MINERA  ESCONDIDA LTDA,Antofagasta,Minera Escondida
+Escondida,Antofagasta,Minera Escondida
+Minera Spence,Sierra Gorda,Minera Spence
+SPENCE S.A.,Sierra Gorda,Minera Spence
+Radomiro Tomic,Calama,Radomiro Tomic
+División Radomiro Tomic,Calama,Radomiro Tomic
+LINEA DE TRANSMISION CENTINELA PANIMAVIDA,Panimávida,NEW
+CES PUNTA CENTINELA ISLA TRANQUI,Queilén,NEW
+Minera Gabriela Mistral,Sierra Gorda,Minera Gabriela Mistral
+Planta Solar Desierto,Calama,NEW
