@@ -1,12 +1,9 @@
 import { notFound } from "next/navigation";
+import FineStory from "../../../components/FineStory";
+import Timeline from "../../../components/Timeline";
+import YearBars from "../../../components/YearBars";
 import { getFicha, getTimeline, type Fuente } from "../../../lib/api";
-
-const TYPE_LABEL: Record<string, string> = {
-  rca: "RCA",
-  inspection: "Fiscalización",
-  sanction_start: "Sancionatorio",
-  sanction_end: "Sancionatorio",
-};
+import { countByYear } from "../../../lib/derive";
 
 function Source({ fuente }: { fuente: Fuente }) {
   return (
@@ -21,41 +18,48 @@ export default async function FichaPage({ params }: { params: Promise<{ id: stri
   const ficha = await getFicha(id);
   if (!ficha) notFound();
   const timeline = await getTimeline(id);
+  const years = countByYear(timeline);
+  const totalFine = ficha.proceedings.reduce((sum, p) => sum + (p.fine_utas ?? 0), 0);
+  const unpaid = ficha.proceedings.filter((p) => p.paid === false).length;
 
   return (
     <>
       <p>
         <a href="/">← Buscar otra faena</a>
       </p>
-      <h1>{ficha.faena.name}</h1>
-      <p className="muted">
-        {ficha.faena.region} · {ficha.faena.commodity ?? "sin categoría"} · Unidad fiscalizable SNIFA {ficha.faena.snifa_unit_id}
-      </p>
-      <div className="card" data-testid="summary">
-        <strong>{ficha.rcas.length}</strong> RCA · <strong>{ficha.inspections.length}</strong> fiscalizaciones ·{" "}
-        <strong>{ficha.proceedings.length}</strong> procedimiento(s) sancionatorio(s)
+      <section className="hero">
+        <div className="muted">{ficha.faena.region} · {ficha.faena.commodity ?? "sin categoría"} · SNIFA {ficha.faena.snifa_unit_id}</div>
+        <h1>{ficha.faena.name}</h1>
+        <div className="stats" data-testid="summary">
+          <div className="stat"><span className="num rca">{ficha.rcas.length}</span><span>RCA aprobadas</span></div>
+          <div className="stat"><span className="num inspection">{ficha.inspections.length}</span><span>fiscalizaciones</span></div>
+          <div className="stat"><span className="num sanction">{ficha.proceedings.length}</span><span>procedimiento(s) sancionatorio(s)</span></div>
+          <div className="stat"><span className="num sanction">{totalFine.toLocaleString("es-CL")}</span><span>UTA en multas{unpaid ? ` (${unpaid} sin pagar)` : " (todas pagadas)"}</span></div>
+        </div>
+      </section>
+
+      <h2>Su historia, a escala</h2>
+      <p className="muted">Cada punto es un hecho real con su fuente: pasa el cursor para ver el detalle.</p>
+      <div className="panel"><Timeline events={timeline} /></div>
+
+      <h2>Actividad por año</h2>
+      <div className="panel">
+        <YearBars rows={years} />
+        <div className="legend"><span className="k rca" />RCA <span className="k inspection" />Fiscalizaciones <span className="k sanction" />Sancionatorio</div>
       </div>
 
-      <h2>Procedimientos sancionatorios</h2>
+      <h2>La historia de la multa</h2>
       {ficha.proceedings.length === 0 && <p className="muted">Sin procedimientos registrados.</p>}
       {ficha.proceedings.map((p) => (
-        <div className="card" key={p.expediente} data-testid="proceeding">
-          <strong>{p.expediente}</strong> · {p.status}
-          <div>
-            Multa: {p.fine_utas ?? "s/d"} UTA {p.paid ? "(pagada)" : ""} · {p.started_on} → {p.ended_on ?? "en curso"}
-          </div>
-          {p.infringed_rcas.length > 0 && <div>RCA infringida(s): {p.infringed_rcas.join(", ")}</div>}
-          <div className="muted">
-            <Source fuente={p.fuente} />
-          </div>
+        <div key={p.expediente} data-testid="proceeding">
+          <FineStory p={p} />
         </div>
       ))}
 
-      <h2>Línea de tiempo</h2>
+      <h2>Línea de tiempo detallada</h2>
       <ol className="timeline" data-testid="timeline">
         {timeline.map((e, i) => (
           <li key={i} className={e.type}>
-            <span className="badge">{TYPE_LABEL[e.type] ?? e.type}</span>
             <strong>{e.date.slice(0, 10)}</strong> {e.label} · <Source fuente={e.fuente} />
           </li>
         ))}

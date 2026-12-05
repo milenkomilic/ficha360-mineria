@@ -21,6 +21,12 @@ Consolida en una sola vista por faena minera la información **pública y verifi
 
 El tablero del proyecto (`kanban/`) es la fuente de verdad del avance.
 
+## Cómo se ve
+![Inicio](docs/capturas/01-inicio.png)
+![Ficha 360° de Minera Centinela](docs/capturas/02-ficha.png)
+
+Datos reales de Minera Centinela tomados de SNIFA; cada hecho enlaza a su fuente oficial.
+
 ## Empezar
 Requisitos: Docker Desktop, Python 3.12 y Git.
 

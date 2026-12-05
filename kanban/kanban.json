@@ -1810,7 +1810,7 @@
       "id": "T-039",
       "titulo": "Demo visual: mostrar la data de forma hermosa y creativa",
       "descripcion": "Panel visual de la ficha con datos reales de Centinela: línea de tiempo animada, multas y fiscalizaciones por año, mapa de las RCA, comparativo entre faenas. Solo datos reales o supuestos claramente marcados. Pedido directo del usuario.",
-      "columna": "backlog",
+      "columna": "en-revision",
       "tipo": "feature",
       "prioridad": "Must",
       "fase": "F2 Producto",
@@ -1836,6 +1836,20 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada a pedido del usuario: ver resultados, modelo de negocio y cómo funciona el servicio"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Demo lista: cd web && npx playwright test -> 4 passed; capturas docs/capturas/01-inicio.png y 02-ficha.png revisadas a ojo; todos los datos son reales (SNIFA) con enlace a su fuente; las funciones aún no hechas se rotulan Planificado. Falta: mapa (T-040) y comparativo (T-024)."
         }
       ]
     },

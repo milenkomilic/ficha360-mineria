@@ -29,7 +29,7 @@ async function get<T>(path: string): Promise<T | null> {
   return (await response.json()) as T;
 }
 
-export const searchFaenas = (q: string) =>
+export const searchFaenas = (q = "") =>
   get<FaenaSummary[]>(`/faenas?q=${encodeURIComponent(q)}`).then((r) => r ?? []);
 export const getFicha = (id: string) => get<Ficha>(`/faenas/${encodeURIComponent(id)}`);
 export const getTimeline = (id: string) =>

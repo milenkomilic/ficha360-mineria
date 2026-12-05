@@ -21,7 +21,7 @@ def _source(row: Any) -> dict[str, Any]:
 
 @app.get("/faenas")
 def search_faenas(
-    q: str = Query(min_length=2, max_length=80), engine: sa.Engine = Depends(get_engine)
+    q: str = Query(default="", max_length=80), engine: sa.Engine = Depends(get_engine)
 ) -> list[dict[str, Any]]:
     with engine.connect() as conn:
         rows = conn.execute(
