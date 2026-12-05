@@ -317,7 +317,7 @@
       "id": "T-008",
       "titulo": "Spike SEIA: proyecto y RCA de Minera Centinela",
       "descripcion": "Explorar cómo obtener del SEIA los proyectos, RCA y documentos de una faena. Guardar snapshots como fixtures.",
-      "columna": "por-hacer",
+      "columna": "en-revision",
       "tipo": "spike",
       "prioridad": "Must",
       "fase": "F1 Investigación",
@@ -341,6 +341,20 @@
           "a": "por-hacer",
           "por": "ia",
           "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "por-hacer",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio del spike SEIA"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Ficha seia.md: SEIA directo bloqueado por anti-bot (no evadido); RCA y expedientes SEIA de Centinela obtenidos vía SNIFA. Revisar conclusión y pendientes (términos de uso)."
         }
       ]
     },
@@ -348,7 +362,7 @@
       "id": "T-009",
       "titulo": "Spike SMA/SNIFA: fiscalizaciones y sancionatorios de Centinela",
       "descripcion": "Verificar si la SMA ofrece datos abiertos descargables o si hay que extraerlos de SNIFA; obtener los procesos de Centinela.",
-      "columna": "por-hacer",
+      "columna": "en-revision",
       "tipo": "spike",
       "prioridad": "Must",
       "fase": "F1 Investigación",
@@ -373,6 +387,20 @@
           "a": "por-hacer",
           "por": "ia",
           "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "por-hacer",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio; hallazgos previos durante T-008"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Ficha sma-snifa.md: unidad fiscalizable 11667; sancionatorio D-254-2022 (809 UTA, pagada). Pendiente verificar licencia y contenido de las carpetas Drive."
         }
       ]
     },

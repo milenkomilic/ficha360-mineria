@@ -1,0 +1,1006 @@
+<!doctype html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" ">
+    <title>SNIFA - Sistema Nacional de Información de Fiscalización Ambiental</title>
+    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
+    <link rel="stylesheet" type="text/css" href="/Content/bootstrap.min.css">
+    <link rel="stylesheet" type="text/css" href="/Content/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/Content/jquery-ui.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css">
+    <link rel="stylesheet" type="text/css" href="/Content/jquery.multiselect.css" />
+    <link rel="stylesheet" type="text/css" href="/Content/snifa.css">
+    <link rel="stylesheet" type="text/css" href="/Content/color.css">
+    <link rel="stylesheet" type="text/css" href="/Content/estilos.css">
+    <link rel="stylesheet" type="text/css" href="/Content/mytable_estilos.css" />
+    <link rel="stylesheet" type="text/css" href="/Content/head-footer.css">
+    <link rel="stylesheet" type="text/css" href="/Content/clases-nuevas.css">
+    <link rel="stylesheet" type="text/css" href="/Scripts/bootstrap-select-1.12.4/css/bootstrap-select.min.css">
+    <link rel="stylesheet" type="text/css" href="/Content/loading.css">
+
+    <link rel="stylesheet" href="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.css" type="text/css">
+    <script src="https://atlas.microsoft.com/sdk/javascript/mapcontrol/2/atlas.min.js"></script>
+    <style>
+        *:focus, *:active {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+    </style>
+
+
+    
+    <script src="/Scripts/jquery/jquery-2.2.4.js"></script>
+    <script src="/Scripts/jquery-ui.js"></script>
+    <script src="/Scripts/bootstrap.min.js"></script>
+    <script src="/Scripts/jquery.dataTables.editable.js"></script>
+    <script src="/Scripts/jquery.dataTables.columnFilter.js"></script>
+    <script src="https://cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+    <script src="/Scripts/funciones.js"></script>
+    <script type="text/javascript" src="/Scripts/jquery.multiselect.js"></script>
+    <script type="text/javascript" src="/Scripts/responsive-tabs.js"></script>
+
+
+    <script src="/Scripts/export/tableExport.js"></script>
+    <script src="/Scripts/export/jquery.base64.js"></script>
+    <script src="/Scripts/export/jspdf/libs/sprintf.js"></script>
+    <script src="/Scripts/export/jspdf/jspdf.js"></script>
+    <script src="/Scripts/export/jspdf/libs/base64.js"></script>
+
+    <script type="text/javascript" src="/Scripts/bootstrap-select-1.12.4/js/bootstrap-select.min.js"></script>
+    <script type="text/javascript" src="/Scripts/bootstrap-select-1.12.4/js/i18n/defaults-es_CL.js"></script>
+    <script src="/Scripts/jquery.fileDownload.js" type="text/javascript"></script>
+
+
+    <!-- Hotjar Tracking Code for SNIFA -->    
+    <script>
+        (function (h, o, t, j, a, r) {
+            h.hj = h.hj || function () { (h.hj.q = h.hj.q || []).push(arguments) };
+            h._hjSettings = { hjid: 6514256, hjsv: 6 };
+            a = o.getElementsByTagName('head')[0];
+            r = o.createElement('script'); r.async = 1;
+            r.src = t + h._hjSettings.hjid + j + h._hjSettings.hjsv;
+            a.appendChild(r);
+        })(window, document, 'https://static.hotjar.com/c/hotjar-', '.js?sv=');
+    </script>
+
+    
+    
+    <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!--[if lt IE 9]>
+    <script src="js/html5shiv.min.js"></script>
+    <script src="js/respond.min.js"></script>
+    <![endif]-->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-H7DTM3S58G"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-H7DTM3S58G');
+    </script>
+
+
+</head>
+
+<body onload="InitMap()">
+    <div id="cargandoInformacionPdC" class="modal" style="z-index: 999999999;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div style="text-align: center; margin: 20px;">
+                        <div style="position: relative;  margin: auto; padding: 10px; height: 100px; width: 120px;">
+                            <div style="padding: 20px; width: 100px;">
+                                <img src="/Images/icono-sma.svg" class="ld ld-bounce" />
+                            </div>
+                        </div>
+                        <b>Cargando información ...</b><br />
+                        Esta descarga podría demorar dependiendo de la cantidad de archivos reportados, favor espere.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="cargandoInformacion" class="modal" style="z-index: 999999999;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div style="text-align: center; margin: 20px;">
+                        <div style="position: relative;  margin: auto; padding: 10px; height: 100px; width: 120px;">
+                            <div style="padding: 20px; width: 100px;">
+                                <img src="/Images/icono-sma.svg" class="ld ld-bounce" />
+                            </div>
+                        </div>
+                        <b>Cargando información ...</b>                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="sombra"></div>
+    <div class="menu-mobile">
+        <div class="cerrar-menu-mobile">
+            <i class="fa fa-times"></i>
+        </div>
+        <ul>
+            <li><a href="/">Inicio</a></li>
+            <li class="active"><a href="/Fiscalizacion">Fiscalizaciones</a></li>
+            <li><a href="/Sancionatorio">Procedimientos sancionatorios</a></li>
+            <li><a href="/MedidaProvisional">Medidas provisionales</a></li>
+            <li><a href="/RequerimientoIngreso">Requerimientos de Ingreso</a></li>
+            <li><a href="/RegistroPublico">Registro Sanciones</a></li>
+            <li><a href="/UnidadFiscalizable">Catastro Unidades fiscalizables</a></li>
+            
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Normativa Ambiental <i class="fa fa-angle-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="/Instrumento/Index/1">Resoluciones de Calificación Ambiental</a></li>
+                    <li><a href="/Instrumento/Tipo/4">Planes de Prevención y Descontaminación Ambiental</a></li>
+                    <li><a href="/Instrumento/Tipo/2">Normas de Emisión</a></li>
+                    <li><a href="/Instrumento/Tipo/3">Normas de Calidad</a></li>
+                    <li><a href="/ProgramaCumplimiento">Programas de Cumplimiento</a></li>
+                    <li><a href="/Instrumento/NormativaAmbiental">Otros Instrumentos</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Otros Documentos<i class="fa fa-angle-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="/Resolucion/Programa">Programas y subprogramas de fiscalización</a></li>
+                    <li><a href="/Resolucion/Instruccion">Instrucciones y requerimientos de caracter general</a></li>
+
+                    
+                    <li><a href="/PlanReparacion">Planes de Reparación</a></li>
+
+                    <li><a href="/DictamenContraloria/Contraloria">Dictámenes de Contraloría</a></li>
+                    <li><a href="/SentenciaTribunal/Tribunal">Sentencias de Tribunales</a></li>
+                    
+                    <li><a href="/CaducidadRCA">Caducidad y acreditación de vigencia de RCA</a></li>
+                </ul>
+            </li>
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Seguimiento & Datos <i class="fa fa-angle-down"></i></a>
+                <ul class="dropdown-menu">
+                    <li><a href="/SeguimientoAmbiental">Seguimiento Ambiental</a></li>
+                    <li><a href="/Estadisticas">Estadísticas</a></li>
+                    <li><a href="/DatosAbiertos">Datos Abiertos</a></li>
+                </ul>
+            </li>
+            
+            <li><a href="http://www.sma.gob.cl">Ir al sitio SMA</a></li>
+        </ul>
+    </div><!-- /.navbar-collapse -->
+    <!-- /.container-fluid -->
+    <header>
+        <div class="container">
+            <div class="boton-menu-mobile">
+                <i class="fa fa-bars"></i>
+            </div>
+            <div class="logo">
+                <a href="/"><img src="/images/snifa-logo.png" alt="" /></a>
+            </div>
+        </div>    
+        <nav class="navbar navbar-default snifamenu">
+
+            <!-- Brand and toggle get grouped for better mobile display -->
+            <div class="navbar-header container">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="textmenu">MENÚ PRINCIPAL</span>
+                </button>
+            </div>
+
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav">
+                    <li><a href="/">Inicio</a></li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="uno"><a href="/Fiscalizacion">Fiscalizaciones</a></li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="dos"><a href="/Sancionatorio">Procedimientos<br /> sancionatorios</a></li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="tres"><a href="/MedidaProvisional">Medidas<br /> provisionales</a></li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="nueve"><a href="/RequerimientoIngreso">Requerimientos<br /> de Ingreso</a></li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="cuatro"><a href="/RegistroPublico">Registro<br /> sanciones</a></li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="cinco"><a href="/UnidadFiscalizable">Catastro Unidades<br /> fiscalizables</a></li>
+                    
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="seis" class="dropdown-submenu">
+                        <a href="/Instrumento/NormativaAmbiental" class="dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">Normativa<br /> Ambiental<i class="fa fa-angle-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/Instrumento">Resoluciones de Calificación Ambiental</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/Instrumento/Tipo/4">Planes de Prevención y Descontaminación Ambiental</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/Instrumento/Tipo/2">Normas de Emisión</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/Instrumento/Tipo/3">Normas de Calidad</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/ProgramaCumplimiento">Programas de cumplimiento</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/Instrumento/NormativaAmbiental">Otros Instrumentos</a></li>
+                        </ul>
+                    </li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="siete" class="dropdown-submenu">
+                        <a href="/Resolucion/Programa" class="dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">Otros<br /> documentos <i class="fa fa-angle-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/Resolucion/Programa">Programas y subprogramas de fiscalización</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/Resolucion/Instruccion">Instrucciones y requerimientos de caracter general</a></li>
+                            
+                            
+                            <li class="divider"></li>
+                            <li><a href="/PlanReparacion">Planes de Reparación</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/DictamenContraloria/Contraloria">Dictámenes de Contraloría</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/SentenciaTribunal/Tribunal">Sentencias de Tribunales</a></li>
+                            
+                            <li class="divider"></li>
+                            <li><a href="/CaducidadRCA">Caducidad y acreditación de vigencia de RCA</a></li>
+                        </ul>
+                    </li>
+                    <li class="separador"><i class="fa fa-circle"></i></li>
+                    <li id="ocho" class="dropdown-submenu">
+                        <a href="#" class="dropdown-toggle" role="button" aria-haspopup="true" aria-expanded="false">Seguimiento &<br /> Datos <i class="fa fa-angle-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="/SeguimientoAmbiental">Seguimiento Ambiental</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/Estadisticas">Estadísticas</a></li>
+                            <li class="divider"></li>
+                            <li><a href="/DatosAbiertos">Datos Abiertos</a></li>
+                        </ul>
+                    </li>
+                    
+                </ul>
+            </div><!-- /.navbar-collapse -->
+            <!-- /.container-fluid -->
+        </nav>
+    </header>
+
+    <div class="clearfix"></div>
+
+    <div class="container contenido">
+
+       
+<style type="text/css">
+    .texto-ambiental{ height: auto;}
+ </style>
+
+<div id="js-spinner" style="position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.85);z-index:1060;display:flex;align-items:center;justify-content:center;">
+    <div style="text-align: center;">
+        <i class="fa fa-spinner fa-pulse fa-5x"></i><br/><br/> Cargando información ...
+    </div>
+</div>
+
+<!--CAMBIO LFI-->
+<div class="volver-busqueda tipo-verde">
+    <a href="/Instrumento"><img src="/images/f-verde.png" /> Volver a la Búsqueda</a>
+</div>
+<!--FIN CAMBIO LFI-->
+
+<!--CAMBIO LFI-->
+<div class="tipo-verde">
+<!--FIN CAMBIO-->
+
+<div class="row row-blanco">
+    <!--CAMBIO LFI-->
+    <div class="titulo-dictamenes">
+        Registro de Resoluciones de Calificación Ambiental
+    </div>
+    <!--FIN CAMBIO-->
+    <div class="col-md-6">
+        <!--CAMBIO LFI class panel-ocultar-->
+        <div class="panel panel-default panel-ambiental panel-ocultar">
+            <div class="panel-body">
+                <div class="titulo-categoria-ambiental">
+                    <img src="/images/ic7.png"/>
+                    <h3><span>Registro de</span> Resolución de Calificación Ambiental
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="panel panel-default">
+            <div class="panel-body">
+               <!--CAMBIO LFI texto-ambiental2 texto-rca-->
+                <div class="texto-ambiental texto-ambiental2 texto-rca">
+                    <p>Esta sección presenta información relativa a las Resoluciones de Calificación Ambiental (RCA) calificadas favorablemente.</p>
+                    <p>La RCA es un documento administrativo que se obtiene una vez culminado el proceso de evaluación de impacto ambiental, que coordina el Servicio de Evaluación Ambiental (SEA). Este documento establece las condiciones, exigencias o medidas que el titular asociado a un proyecto o actividad deberá cumplir durante su ejecución.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--CAMBIO LFI-->
+<div class="busqueda-oculta">
+<!--FIN CAMBIO LFI-->
+<div class="row">
+    <div class="col-md-12">
+        <button class="btn btn-default btn-mostrar-busqueda" type="button"><i class="fa fa-plus"></i> Mostrar Búsqueda</button>
+        <button class="btn btn-default btn-ocultar-busqueda" type="button"><i class="fa fa-minus"></i> Ocultar Búsqueda</button>
+    </div>
+</div>
+<!--CAMBIO LFI-->
+</div>
+<!--FIN CAMBIO-->
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="panel panel-default panel-busqueda-realizada">
+            <div class="panel-body">
+                <div class="row">
+                    <div class="col-md-8">
+
+                        <h3>Búsqueda realizada:</h3>
+
+
+<form action="/Instrumento/Resultado" class="form-horizontal" id="formBuscarRca" method="post">                            <div class="form-group">
+                                <label class="col-sm-5 control-label" for="nombre">
+                                    Nombre Titular o Proyecto
+                                </label>
+                                <div class="col-sm-7">
+                                    <input placeholder="" id="nombre" name="nombre" class="form-control" value="Minera Centinela">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-5 control-label" for="region">Región de la Autoridad que emitio el documento</label>
+                                <div class="col-sm-7">
+                                    <select class="form-control multiple" id="region" multiple="multiple" name="region"><option value="1">Regi&#243;n de Arica y Parinacota</option>
+<option value="2">Regi&#243;n de Tarapac&#225;</option>
+<option selected="selected" value="3">Regi&#243;n de Antofagasta</option>
+<option value="4">Regi&#243;n de Atacama</option>
+<option value="5">Regi&#243;n de Coquimbo</option>
+<option value="6">Regi&#243;n de Valpara&#237;so</option>
+<option value="7">Regi&#243;n Metropolitana</option>
+<option value="8">Regi&#243;n del Libertador General Bernardo O&#39;Higgins</option>
+<option value="9">Regi&#243;n del Maule</option>
+<option value="17">Regi&#243;n de &#209;uble</option>
+<option value="10">Regi&#243;n del Biob&#237;o</option>
+<option value="11">Regi&#243;n de la Araucan&#237;a</option>
+<option value="12">Regi&#243;n de Los R&#237;os</option>
+<option value="13">Regi&#243;n de los Lagos</option>
+<option value="14">Regi&#243;n de Ays&#233;n del General Carlos Ib&#225;&#241;ez del Campo</option>
+<option value="15">Regi&#243;n de Magallanes y la Ant&#225;rtica Chilena</option>
+<option value="16">Interregional</option>
+</select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-5 control-label" for="numero">
+                                    Número RCA - año
+                                </label>
+                                <div class="col-sm-7">
+                                    <input placeholder="" id="numero" name="numero" class="form-control">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-5 control-label" for="idSea">
+                                    Nro. Expediente SEIA
+                                </label>
+                                <div class="col-sm-7">
+                                    <input placeholder="" id="idSea" name="idSea" class="form-control soloNumeros">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-5 control-label" for="via">Vía de Ingreso</label>
+                                <div class="col-sm-7">
+                                    <select class="form-control" id="via" name="via"><option value="">-</option>
+<option value="1">DIA</option>
+<option value="2">EIA</option>
+</select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-5 control-label" for="tipologia">Tipología</label>
+                                <div class="col-sm-7">
+                                    <select class="form-control" id="tipologia" name="tipologia"><option value="">-</option>
+<option value="1">A - Acueductos, embalses o tranques y sifones</option>
+<option value="2">B - L&#237;neas de transmisi&#243;n el&#233;ctrica de alto voltaje y sus subestaciones</option>
+<option value="3">C - Centrales generadoras de energ&#237;a mayores a 3 MW</option>
+<option value="4">D - Reactores y establecimientos nucleares e instalaciones relacionadas</option>
+<option value="5">E - Aeropuertos, terminales de buses, camiones y ferrocarriles, v&#237;as f&#233;rreas, estaciones de servicio, autopistas y los caminos p&#250;blicos que puedan afectar &#225;reas protegidas</option>
+<option value="6">F - Puertos, v&#237;as de navegaci&#243;n, astilleros y terminales mar&#237;timos</option>
+<option value="7">G - Proyectos de desarrollo urbano o tur&#237;stico, en zonas no comprendidas en alguno de los planes evaluados estrat&#233;gicamente de conformidad a lo establecido en el p&#225;rrafo 1&#186; bis del T&#237;tulo II de la Ley</option>
+<option value="8">H - Planes regionales de desarrollo urbano, planes intercomunales, planes reguladores comunales y planes seccionales.</option>
+<option value="9">H - Proyectos industriales o inmobiliarios que se ejecuten en zonas declaradas latentes o saturadas</option>
+<option value="10">I - Proyectos de desarrollo minero, incluidos los de carb&#243;n, petr&#243;leo y gas, comprendiendo las prospecciones, explotaciones, plantas procesadoras y disposici&#243;n de residuos est&#233;riles, as&#237; como la extracci&#243;n industrial de &#225;ridos, turba o greda</option>
+<option value="11">J - Oleoductos, gasoductos, ductos mineros u otros an&#225;logos</option>
+<option value="12">K - Instalaciones fabriles, tales como metal&#250;rgicas, qu&#237;micas, textiles, productoras de materiales para la construcci&#243;n, de equipos y productos met&#225;licos y curtiembres, de dimensiones industriales</option>
+<option value="13">L - Agroindustrias, mataderos, planteles y establos de crianza, lecher&#237;a y engorda de animales, de dimensiones industriales</option>
+<option value="14">M - Proyectos de desarrollo o explotaci&#243;n forestal en suelos fr&#225;giles o terrenos cubiertos de bosque nativo, industrias de celulosa, pasta de papel y papel, plantas astiladoras, madereras y aserraderos</option>
+<option value="15">N - Proyectos de explotaci&#243;n intensiva, cultivo y plantas procesadoras de recusros hidrobiol&#243;gicos</option>
+<option value="16">&#209; - Producci&#243;n, almacenamiento, transporte, disposici&#243;n o reutilizaci&#243;n habituales de sustancias t&#243;xicas, explosivas, radioactivas, inflamables, corrosivas o reactivas</option>
+<option value="17">O - Proyectos de saneamiento ambiental, tales como sistemas de alcantarillado y agua potable, plantas de tratamiento de agua o de residuos s&#243;lidos de origen domiciliario, rellenos sanitarios, emisarios submarinos, sistemas de tratamiento y disposici&#243;n de residuos industriales l&#237;quidos o s&#243;lidos</option>
+<option value="18">P - Ejecuci&#243;n de obras, programas o actividades en parques nacionales, reservas nacionales, monumentos naturales, reservas de zonas v&#237;rgenes, santuarios de la naturaleza, parques marinos, reservas marinas o en cualesquiera otra &#225;rea colocada bajo protecci&#243;n oficial</option>
+<option value="19">Q - Aplicaci&#243;n masiva de productos qu&#237;micos en &#225;reas urbanas o zonas rurales pr&#243;ximas a centros poblados o cuerpos de agua</option>
+<option value="20">R - Cotos de caza</option>
+<option value="21">R - Ejecuci&#243;n de obras, programas o actividades en parques nacionales, reservas nacionales, monumentos naturales, reservas de zonas v&#237;rgenes, santuarios de la naturaleza, parques marinos, reservas marinas o en cualesquiera otra &#225;rea colocada bajo protecci&#243;n oficial, en los casos en que la legislaci&#243;n respectiva lo permita</option>
+<option value="22">S - Obras que se concesionen para construir y explorar el subsuelo de los bienes nacionales de uso p&#250;blico</option>
+<option value="23">S - Cotos de caza</option>
+<option value="24">T - Ingreso voluntario</option>
+<option value="25">T - Obras que se concesionen para construir y explorar el subsuelo de los bienes nacionales de uso p&#250;blico</option>
+<option value="26">U - Ingreso voluntario</option>
+</select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-5 control-label" for="fase">Fase del proyecto</label>
+                                <div class="col-sm-7">
+                                    <select class="form-control" id="fase" name="fase"><option value="">-</option>
+<option value="6">Caducada</option>
+<option value="4">Cerrada o abandonada</option>
+<option value="2">En fase de operaci&#243;n</option>
+<option value="3">Iniciada la fase de cierre o abandono</option>
+<option value="1">Iniciada la fase de construcci&#243;n</option>
+<option value="8">Inicio de ejecuci&#243;n de proyecto (Res. Exenta SMA 860/2025)</option>
+<option value="0">No iniciada la fase de construcci&#243;n</option>
+<option value="7">Revocada</option>
+<option value="5">Sin Asignar</option>
+</select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-5 control-label" for="fiscalizacion">¿Tiene fiscalizaciones asociadas?</label>
+                                <div class="col-sm-7">
+                                    <select class="form-control" id="fiscalizacion" name="fiscalizacion"><option value="">-</option>
+<option value="1">SI</option>
+<option value="0">NO</option>
+</select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="col-sm-5 control-label" for="sancion">¿Tiene procesos sancionatorios asociados?</label>
+                                <div class="col-sm-7">
+                                    <select class="form-control" id="sancion" name="sancion"><option value="">-</option>
+<option value="1">SI</option>
+<option value="0">NO</option>
+</select>
+                                </div>
+                            </div>
+                            <button class="btn btn-default pull-right" type="button" onclick="limpiar()">Reiniciar Búsqueda</button>
+                            <button class="btn btn-default pull-right" type="button" onclick="buscar()">Buscar</button>
+                            <div class="clearfix"></div>
+</form>                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="panel panel-default panel-ambiental sin-padding">
+            <div class="panel-body">
+                <div class="tabla-scroll">
+                    <div>
+                        <!--CAMBIO LFI reordenamiento de columnas-->
+                        <table id="tResultado" class="conBorde tabla-rca">
+                            <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre/Título</th>
+                                <th class="th-uf">Unidad Fiscalizable</th>
+                                <th>Titular</th>
+                                <th>Región</th>
+                                <th>Número</th>
+                                <th>Año</th>
+                                <th>Detalle</th>
+                                <th></th>
+                                
+                                <!--OCULTOS
+                                <th style="width: 3%;">Vía de ingreso</th>
+                                <th style="width: 3%;">Tipología</th>
+                                <th>Fase del proyecto</th>
+                                <th>Fiscalizado</th>
+                                <th>Sancionado</th>
+                                -->
+                                
+                            </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td data-label="Nombre Título">INTEGRACION MINERA CENTINELA</td>
+                                    <td data-label="Unidad Fiscalizable" class="td-uf">
+                                        <ul class="fa-ul"><li><i class="fa fa-building"></i><a href="/UnidadFiscalizable/Ficha/11667"> MINERA CENTINELA</a></li></ul>
+                                    </td>
+                                    <td data-label="Titular"><ul class="fa-ul"><li><i class="fa fa-user"></i> MINERA CENTINELA</li></ul></td>
+                                    <td data-label="Región">Regi&#243;n de Antofagasta</td>
+                                    <td data-label="Número">215                                               </td>
+                                    <td data-label="Año">2015      </td>
+                                    <td data-label="Detalle" class="td-seia">
+                                        <a href="http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2130056928" target="_blank"><img src="/images/enlace.png"/> seia.sea.gob.cl/</a>
+                                    </td>
+                                    <td class="td-ver-detalle">
+                                        <div class="tabla-ver-detalle">
+                                           <i class="fa fa-plus-circle" aria-hidden="true"></i> VER DETALLE
+                                        </div>
+                                        <div class="tabla-cerrar-detalle">
+                                           <i class="fa fa-minus-circle" aria-hidden="true"></i> CERRAR DETALLE
+                                        </div>
+                                    </td>
+                                   
+
+                                    <!--OCULTO
+                                    <td>DIA                                           </td>
+                                    <td>
+                                                <p title="" data-placement="top" data-toggle="tooltip" data-original-title="Proyectos de desarrollo minero, incluidos los de carb&#243;n, petr&#243;leo y gas, comprendiendo las prospecciones, explotaciones, plantas procesadoras y disposici&#243;n de residuos est&#233;riles, as&#237; como la extracci&#243;n industrial de &#225;ridos, turba o greda">I</p>
+
+                                    </td>
+                                    <td>En fase de operaci&#243;n</td>
+                                    <td>                                            NO
+                                    </td>
+                                    <td>                                            NO
+</td>
+                                        -->
+                                    <td class="td-oculto">
+                                        <div class="detalle-oculto">
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Vía de Ingreso: </div>
+                                                 <div class="item-oculto2">
+DIA                                                        </div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Tipología: </div>
+                                                 <div class="item-oculto2">
+                                                                <p title="" data-placement="top" data-toggle="tooltip" data-original-title="Proyectos de desarrollo minero, incluidos los de carb&#243;n, petr&#243;leo y gas, comprendiendo las prospecciones, explotaciones, plantas procesadoras y disposici&#243;n de residuos est&#233;riles, as&#237; como la extracci&#243;n industrial de &#225;ridos, turba o greda">I</p>
+
+                                                 </div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Fase del Proyecto: </div>
+                                                 <div class="item-oculto2">En fase de operaci&#243;n</div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Fiscalización: </div>
+                                                 <div class="item-oculto2">
+                                                        NO
+                                                 </div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Sancionado: </div>
+                                                 <div class="item-oculto2">
+                                                            NO
+                                                 </div>
+                                             </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td data-label="Nombre Título">DESARROLLO MINERA CENTINELA</td>
+                                    <td data-label="Unidad Fiscalizable" class="td-uf">
+                                        <ul class="fa-ul"><li><i class="fa fa-building"></i><a href="/UnidadFiscalizable/Ficha/11667"> MINERA CENTINELA</a></li></ul>
+                                    </td>
+                                    <td data-label="Titular"><ul class="fa-ul"><li><i class="fa fa-user"></i> MINERA CENTINELA</li></ul></td>
+                                    <td data-label="Región">Regi&#243;n de Antofagasta</td>
+                                    <td data-label="Número">436                                               </td>
+                                    <td data-label="Año">2016      </td>
+                                    <td data-label="Detalle" class="td-seia">
+                                        <a href="http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2130502645" target="_blank"><img src="/images/enlace.png"/> seia.sea.gob.cl/</a>
+                                    </td>
+                                    <td class="td-ver-detalle">
+                                        <div class="tabla-ver-detalle">
+                                           <i class="fa fa-plus-circle" aria-hidden="true"></i> VER DETALLE
+                                        </div>
+                                        <div class="tabla-cerrar-detalle">
+                                           <i class="fa fa-minus-circle" aria-hidden="true"></i> CERRAR DETALLE
+                                        </div>
+                                    </td>
+                                   
+
+                                    <!--OCULTO
+                                    <td>EIA                                           </td>
+                                    <td>
+                                                <p title="" data-placement="top" data-toggle="tooltip" data-original-title="Proyectos de desarrollo minero, incluidos los de carb&#243;n, petr&#243;leo y gas, comprendiendo las prospecciones, explotaciones, plantas procesadoras y disposici&#243;n de residuos est&#233;riles, as&#237; como la extracci&#243;n industrial de &#225;ridos, turba o greda">I</p>
+
+                                    </td>
+                                    <td>En fase de operaci&#243;n</td>
+                                    <td>                                            SI
+                                    </td>
+                                    <td>                                            NO
+</td>
+                                        -->
+                                    <td class="td-oculto">
+                                        <div class="detalle-oculto">
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Vía de Ingreso: </div>
+                                                 <div class="item-oculto2">
+EIA                                                        </div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Tipología: </div>
+                                                 <div class="item-oculto2">
+                                                                <p title="" data-placement="top" data-toggle="tooltip" data-original-title="Proyectos de desarrollo minero, incluidos los de carb&#243;n, petr&#243;leo y gas, comprendiendo las prospecciones, explotaciones, plantas procesadoras y disposici&#243;n de residuos est&#233;riles, as&#237; como la extracci&#243;n industrial de &#225;ridos, turba o greda">I</p>
+
+                                                 </div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Fase del Proyecto: </div>
+                                                 <div class="item-oculto2">En fase de operaci&#243;n</div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Fiscalización: </div>
+                                                 <div class="item-oculto2">
+                                                        SI
+                                                 </div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Sancionado: </div>
+                                                 <div class="item-oculto2">
+                                                            NO
+                                                 </div>
+                                             </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td data-label="Nombre Título">ACTUALIZACION PROYECTO DESARROLLO MINERA CENTINELA</td>
+                                    <td data-label="Unidad Fiscalizable" class="td-uf">
+                                        <ul class="fa-ul"><li><i class="fa fa-building"></i><a href="/UnidadFiscalizable/Ficha/11667"> MINERA CENTINELA</a></li></ul>
+                                    </td>
+                                    <td data-label="Titular"><ul class="fa-ul"><li><i class="fa fa-user"></i> MINERA CENTINELA</li></ul></td>
+                                    <td data-label="Región">Regi&#243;n de Antofagasta</td>
+                                    <td data-label="Número">0058                                              </td>
+                                    <td data-label="Año">2019      </td>
+                                    <td data-label="Detalle" class="td-seia">
+                                        <a href="http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2140811184" target="_blank"><img src="/images/enlace.png"/> seia.sea.gob.cl/</a>
+                                    </td>
+                                    <td class="td-ver-detalle">
+                                        <div class="tabla-ver-detalle">
+                                           <i class="fa fa-plus-circle" aria-hidden="true"></i> VER DETALLE
+                                        </div>
+                                        <div class="tabla-cerrar-detalle">
+                                           <i class="fa fa-minus-circle" aria-hidden="true"></i> CERRAR DETALLE
+                                        </div>
+                                    </td>
+                                   
+
+                                    <!--OCULTO
+                                    <td>DIA                                           </td>
+                                    <td>
+                                                <p title="" data-placement="top" data-toggle="tooltip" data-original-title="Proyectos de desarrollo minero, incluidos los de carb&#243;n, petr&#243;leo y gas, comprendiendo las prospecciones, explotaciones, plantas procesadoras y disposici&#243;n de residuos est&#233;riles, as&#237; como la extracci&#243;n industrial de &#225;ridos, turba o greda">I</p>
+
+                                    </td>
+                                    <td>En fase de operaci&#243;n</td>
+                                    <td>                                            SI
+                                    </td>
+                                    <td>                                            NO
+</td>
+                                        -->
+                                    <td class="td-oculto">
+                                        <div class="detalle-oculto">
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Vía de Ingreso: </div>
+                                                 <div class="item-oculto2">
+DIA                                                        </div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Tipología: </div>
+                                                 <div class="item-oculto2">
+                                                                <p title="" data-placement="top" data-toggle="tooltip" data-original-title="Proyectos de desarrollo minero, incluidos los de carb&#243;n, petr&#243;leo y gas, comprendiendo las prospecciones, explotaciones, plantas procesadoras y disposici&#243;n de residuos est&#233;riles, as&#237; como la extracci&#243;n industrial de &#225;ridos, turba o greda">I</p>
+
+                                                 </div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Fase del Proyecto: </div>
+                                                 <div class="item-oculto2">En fase de operaci&#243;n</div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Fiscalización: </div>
+                                                 <div class="item-oculto2">
+                                                        SI
+                                                 </div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Sancionado: </div>
+                                                 <div class="item-oculto2">
+                                                            NO
+                                                 </div>
+                                             </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td data-label="Nombre Título">PROYECTO POLO SUR Y OPTIMIZACION MINERA CENTINELA</td>
+                                    <td data-label="Unidad Fiscalizable" class="td-uf">
+                                        <ul class="fa-ul"><li><i class="fa fa-building"></i><a href="/UnidadFiscalizable/Ficha/11667"> MINERA CENTINELA</a></li></ul>
+                                    </td>
+                                    <td data-label="Titular"><ul class="fa-ul"><li><i class="fa fa-user"></i> MINERA CENTINELA</li></ul></td>
+                                    <td data-label="Región">Regi&#243;n de Antofagasta</td>
+                                    <td data-label="Número">0267                                              </td>
+                                    <td data-label="Año">2021      </td>
+                                    <td data-label="Detalle" class="td-seia">
+                                        <a href="http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2147474041" target="_blank"><img src="/images/enlace.png"/> seia.sea.gob.cl/</a>
+                                    </td>
+                                    <td class="td-ver-detalle">
+                                        <div class="tabla-ver-detalle">
+                                           <i class="fa fa-plus-circle" aria-hidden="true"></i> VER DETALLE
+                                        </div>
+                                        <div class="tabla-cerrar-detalle">
+                                           <i class="fa fa-minus-circle" aria-hidden="true"></i> CERRAR DETALLE
+                                        </div>
+                                    </td>
+                                   
+
+                                    <!--OCULTO
+                                    <td>DIA                                           </td>
+                                    <td>
+                                                <p title="" data-placement="top" data-toggle="tooltip" data-original-title="Proyectos de desarrollo minero, incluidos los de carb&#243;n, petr&#243;leo y gas, comprendiendo las prospecciones, explotaciones, plantas procesadoras y disposici&#243;n de residuos est&#233;riles, as&#237; como la extracci&#243;n industrial de &#225;ridos, turba o greda">I</p>
+
+                                    </td>
+                                    <td>En fase de operaci&#243;n</td>
+                                    <td>                                            NO
+                                    </td>
+                                    <td>                                            NO
+</td>
+                                        -->
+                                    <td class="td-oculto">
+                                        <div class="detalle-oculto">
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Vía de Ingreso: </div>
+                                                 <div class="item-oculto2">
+DIA                                                        </div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Tipología: </div>
+                                                 <div class="item-oculto2">
+                                                                <p title="" data-placement="top" data-toggle="tooltip" data-original-title="Proyectos de desarrollo minero, incluidos los de carb&#243;n, petr&#243;leo y gas, comprendiendo las prospecciones, explotaciones, plantas procesadoras y disposici&#243;n de residuos est&#233;riles, as&#237; como la extracci&#243;n industrial de &#225;ridos, turba o greda">I</p>
+
+                                                 </div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Fase del Proyecto: </div>
+                                                 <div class="item-oculto2">En fase de operaci&#243;n</div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Fiscalización: </div>
+                                                 <div class="item-oculto2">
+                                                        NO
+                                                 </div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Sancionado: </div>
+                                                 <div class="item-oculto2">
+                                                            NO
+                                                 </div>
+                                             </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td data-label="Nombre Título">PROYECTO MODIFICACION Y CONTINUIDAD OPERACIONAL RAJO MIRADOR Y EL LLANO CON AUMENTO DE CAPACIDAD DEPOSITO RIPIOS TESORO. MINERA CENTINELA</td>
+                                    <td data-label="Unidad Fiscalizable" class="td-uf">
+                                        <ul class="fa-ul"><li><i class="fa fa-building"></i><a href="/UnidadFiscalizable/Ficha"> </a></li></ul>
+                                    </td>
+                                    <td data-label="Titular"><ul class="fa-ul"><li><i class="fa fa-user"></i> MINERA CENTINELA</li></ul></td>
+                                    <td data-label="Región">Regi&#243;n de Antofagasta</td>
+                                    <td data-label="Número">20260200168                                       </td>
+                                    <td data-label="Año">2026      </td>
+                                    <td data-label="Detalle" class="td-seia">
+                                        <a href="http://seia.sea.gob.cl/expediente/ficha/fichaPrincipal.php?id_expediente=2163763372" target="_blank"><img src="/images/enlace.png"/> seia.sea.gob.cl/</a>
+                                    </td>
+                                    <td class="td-ver-detalle">
+                                        <div class="tabla-ver-detalle">
+                                           <i class="fa fa-plus-circle" aria-hidden="true"></i> VER DETALLE
+                                        </div>
+                                        <div class="tabla-cerrar-detalle">
+                                           <i class="fa fa-minus-circle" aria-hidden="true"></i> CERRAR DETALLE
+                                        </div>
+                                    </td>
+                                   
+
+                                    <!--OCULTO
+                                    <td>DIA                                           </td>
+                                    <td>
+                                                <p title="" data-placement="top" data-toggle="tooltip" data-original-title="Proyectos de desarrollo minero, incluidos los de carb&#243;n, petr&#243;leo y gas, comprendiendo las prospecciones, explotaciones, plantas procesadoras y disposici&#243;n de residuos est&#233;riles, as&#237; como la extracci&#243;n industrial de &#225;ridos, turba o greda">I</p>
+
+                                    </td>
+                                    <td>No iniciada la fase de construcci&#243;n</td>
+                                    <td>                                            NO
+                                    </td>
+                                    <td>                                            NO
+</td>
+                                        -->
+                                    <td class="td-oculto">
+                                        <div class="detalle-oculto">
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Vía de Ingreso: </div>
+                                                 <div class="item-oculto2">
+DIA                                                        </div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Tipología: </div>
+                                                 <div class="item-oculto2">
+                                                                <p title="" data-placement="top" data-toggle="tooltip" data-original-title="Proyectos de desarrollo minero, incluidos los de carb&#243;n, petr&#243;leo y gas, comprendiendo las prospecciones, explotaciones, plantas procesadoras y disposici&#243;n de residuos est&#233;riles, as&#237; como la extracci&#243;n industrial de &#225;ridos, turba o greda">I</p>
+
+                                                 </div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Fase del Proyecto: </div>
+                                                 <div class="item-oculto2">No iniciada la fase de construcci&#243;n</div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Fiscalización: </div>
+                                                 <div class="item-oculto2">
+                                                        NO
+                                                 </div>
+                                             </div>
+
+                                             <div class="item-oculto">
+                                                 <div class="item-oculto1">Sancionado: </div>
+                                                 <div class="item-oculto2">
+                                                            NO
+                                                 </div>
+                                             </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        </div>
+                </div>
+            </div>
+        </div>
+       <!--CAMBIO LFI -->
+       <p class="texto-seccion-mobile">
+        Esta sección presenta información relativa a las Resoluciones de Calificación Ambiental (RCA) calificadas favorablemente.<br />
+        La RCA es un documento administrativo que se obtiene una vez culminado el proceso de evaluación de impacto ambiental, que coordina el Servicio de Evaluación Ambiental (SEA). Este documento establece las condiciones, exigencias o medidas que el titular asociado a un proyecto o actividad deberá cumplir durante su ejecución.
+       </p>
+       <!-- FIN CAMBIO LFI -->
+    </div>
+</div>
+
+
+<script>
+    
+    $('.soloNumeros').keyup(function () {
+        this.value = this.value.replace(/[^0-9\.]/g, '');
+    });
+
+    function buscar() {
+        var nombre = $("#nombre").val();
+        var region = $("#region").val();
+        var numero = $("#numero").val();
+        var idSea = $("#idSea").val();
+        var via = $("#via").val();
+        var tipologia = $("#tipologia").val();
+        var fase = $("#fase").val();
+        var fiscalizacion = $("#fiscalizacion").val();
+        var sancion = $("#sancion").val();
+
+        if (nombre === "" && numero === "" && idSea === "" && via === "" && tipologia === "" && fase === "" && fiscalizacion === "" && sancion === "" && region === null) {
+            $('#myModal').modal();
+        } else {
+            $('#formBuscarRca').submit();
+        }
+    }
+
+    function limpiar() {
+        $("#nombre").val("");
+        $("#numero").val("");
+        $("#idSea").val("");
+        $("#via").val("");
+        $("#tipologia").val("");
+        $("#fase").val("");
+        $("#fiscalizacion").val("");
+        $("#sancion").val("");
+        $("#region").multiselect("uncheckAll");
+    }
+
+    $(document).ready(function() {
+        $('#js-spinner').hide();
+        menuActivo("seis");
+        try { $('#tResultado').dataTable(); } catch (e) { }        
+        $('[data-toggle="tooltip"]').tooltip();
+    });
+</script>
+
+
+
+
+    </div> <!--termina container principal-->
+
+   
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 datos-pie">
+                    <img src="/images/logo-pie.png" alt="" class="logo-pie" />
+                    <div class="info-pie">
+                        <span>Superintendencia del Medio Ambiente Gobierno de Chile</span>
+                        <p>
+                            Teatinos 280, pisos 7, 8 y 9, Santiago, Chile<br />
+                            Tel: +56 2 2617 1800
+                        </p>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="col-md-6 nav_footer hidden-mobile">
+                    <ul>
+                        <li>
+                            <a href="https://transparencia.sma.gob.cl/doc/ssi/PoliticaGeneraldeSeguridadInformacion.pdf" target="_blank">
+                                <i class="fa fa-lock fa-2x hidden-xs"></i>
+                                Política de seguridad de la información
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="https://portal.sma.gob.cl" class="ir-sma" target="_blank">
+                                <i class="fa fa-home fa-2x hidden-xs"></i>
+                                Portal SMA
+                            </a>
+                        </li>
+                        <li>
+                            
+                            <a href="/Home/Novedades">
+                                <i class="fa fa-info-circle fa-2x hidden-xs"></i>
+                                Últimas novedades SNIFA
+                            </a>
+                        </li>
+                        <li>
+                            
+                            <a href="/Home/PreguntasFrecuentes">
+                                <i class="fa fa-question-circle fa-2x hidden-xs"></i>
+                                Preguntas frecuentes
+                            </a>
+                        </li>
+                    </ul>
+
+                        
+                    <div class="clearfix"></div>
+                </div>
+                <div class="col-md-12 hidden-desktop">
+                    <a href="http://www.sma.gob.cl" class="ir-sma" target="_blank">
+                        <i class="fa fa-home fa-2x"></i> Ir al sitio SMA
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </footer>
+    <script type="text/javascript">
+        (function ($) {
+            fakewaffle.responsiveTabs(['md', 'sm', 'xs']);
+        })(jQuery);
+    </script>
+
+</body>
+</html>
