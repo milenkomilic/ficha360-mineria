@@ -457,7 +457,7 @@
       "id": "T-010",
       "titulo": "Vincular Centinela SEIA ↔ SMA y decidir ADR-0001",
       "descripcion": "Notebook que une RCA y procesos SMA de una faena; con el resultado se acepta o ajusta ADR-0001.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "spike",
       "prioridad": "Must",
       "fase": "F1 Investigación",
@@ -504,6 +504,14 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Revisado por la IA. Falta: ADR-0001 sigue en \"Propuesto\" (criterio 2, decisión del usuario). El vínculo de centinela-vinculo.md no incluye fecha_captura ni hash por fila (CLAUDE.md §2.6). No se mueve."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "ia",
+          "nota": "Cerrada por la IA con permiso del usuario (regla CLAUDE.md §2.10).",
+          "evidencia": "Criterio 1 (tabla con trazabilidad): docs/fuentes/centinela-vinculo.md regenerado con ingestion/snifa/link_unit.py; 34 filas con Fuente=SNIFA, URL, Fecha de captura=2026-12-04 y Hash sha256 de tests/fixtures/snifa/unidad_fiscalizable_11667_instrumentos.html (457da2e5...6adb6773c). Prueba: pytest tests/ingestion/test_snifa_link.py -> 2 passed (incluye test_markdown_table_carries_traceability_columns). Criterio 2 (ADR-0001): docs/adr/0001-producto-ficha-360.md pasa a Aceptado, aprobado por el usuario 2026-12-05. Verificación general: python tools/verificar.py -> Kanban OK, Diagramas OK, Pruebas OK, Ruff OK. Sancionatorio D-254-2022 vinculado a RCA 31/1997 (test_sanction_links_to_el_tesoro_rca_1997)."
         }
       ]
     },
@@ -928,6 +936,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Revisado por la IA. Cumple: contrato Silver (pydantic en silver.py) y 27 pruebas de ingestion en verde. Falta: el conector Silver solo cubre RCA; fiscalizaciones, sancionatorios y programas de cumplimiento no tienen contrato ni golden files. No se mueve."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Avance: contratos Silver para sancionatorios (SancionRecord) y fiscalizaciones (FiscalizacionRecord) en ingestion/snifa/silver.py, con 7 pruebas nuevas en tests/ingestion/test_silver_contracts.py que usan los fixtures reales como golden files. Verificado: tools/verificar.py en verde (pruebas de ingestion: 34 passed). Falta: programas de cumplimiento no tienen parser, fixture ni contrato. Se crea T-036 para cerrarlo. No se mueve a hecho."
         }
       ]
     },
@@ -1065,7 +1080,7 @@
       "id": "T-022",
       "titulo": "UI: buscador, ficha 360° y línea de tiempo",
       "descripcion": "Next.js + MapLibre; cada dato con enlace a la fuente.",
-      "columna": "backlog",
+      "columna": "en-revision",
       "tipo": "feature",
       "prioridad": "Must",
       "fase": "F4 Producto",
@@ -1081,7 +1096,7 @@
         "T-021"
       ],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -1089,6 +1104,20 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Criterio E2E cumplido: cd web && npx playwright test -> 2 passed (busca centinela, abre la ficha, ve D-254-2022 809 UTA 31/1997, enlace a snifa.sma.gob.cl, línea de tiempo); tsc y next build sin errores. Listo para que el usuario la apruebe. Fuera de criterio: mapa MapLibre (faenas sin geometría)."
         }
       ]
     },
@@ -1654,6 +1683,36 @@
           "a": "hecho",
           "por": "usuario",
           "nota": "Aprobada por el usuario por texto (2026-12-05): \"aprueba las que corresponda\". Ficha dga.md revisada por la IA."
+        }
+      ]
+    },
+    {
+      "id": "T-036",
+      "titulo": "Conector SNIFA: programas de cumplimiento (parser, contrato Silver y golden files)",
+      "descripcion": "Extraer los programas de cumplimiento de SNIFA desde las fichas de sancionatorio, con contrato Silver, cuarentena y golden files de fixtures reales.",
+      "columna": "backlog",
+      "tipo": "feature",
+      "prioridad": "Must",
+      "fase": "F3 Ingesta",
+      "estimacion": "M",
+      "refs": [],
+      "criterios": [
+        "Parser de programas de cumplimiento con fixture real",
+        "Contrato Silver con cuarentena",
+        "Golden files en tests/fixtures/snifa/"
+      ],
+      "depende_de": [
+        "T-018"
+      ],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el alcance pendiente de T-018 (programas de cumplimiento)."
         }
       ]
     }

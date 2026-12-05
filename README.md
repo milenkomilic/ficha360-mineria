@@ -16,7 +16,8 @@ Consolida en una sola vista por faena minera la información **pública y verifi
 | Datos | PostgreSQL + PostGIS + pgvector, modelo Gold con procedencia obligatoria (fuente, URL, fecha y hash) |
 | Resolución de entidades | Alias de faena, puntaje y cola de revisión manual |
 | API | FastAPI: búsqueda, ficha y línea de tiempo |
-| Pendiente | Interfaz web, orquestación con Dagster, asistente de IA, otras fuentes |
+| Interfaz web | Next.js: buscador, ficha 360° y línea de tiempo, con enlace a la fuente en cada dato |
+| Pendiente | Mapa, orquestación con Dagster, asistente de IA, otras fuentes |
 
 El tablero del proyecto (`kanban/`) es la fuente de verdad del avance.
 
@@ -41,6 +42,12 @@ python -m uvicorn api.app:app --host 127.0.0.1 --port 8000
 ```
 
 Prueba rápida: `curl "http://127.0.0.1:8000/faenas?q=centinela"`.
+
+```bash
+# 5. Interfaz web en http://127.0.0.1:3000 (necesita la API del paso 4)
+cd web && npm install && npm run build && npm run start
+npx playwright install chromium && npm run e2e   # prueba E2E del flujo principal
+```
 
 ## Desarrollo
 ```bash
@@ -74,7 +81,8 @@ kanban/       tablero (index.html), servidor, validador y kanban.json
 docs/         ADR, arquitectura, fichas de fuente, bitácora, prompts
 tests/        unitarios, de integración, fixtures reales y set dorado
 tools/        diagramas y cola de trabajo para modelos livianos
-web/ ai/      reservados para la interfaz y el asistente de IA
+web/          interfaz Next.js + prueba E2E con Playwright
+ai/           reservado para el asistente de IA
 ```
 
 ## Documentación

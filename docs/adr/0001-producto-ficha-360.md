@@ -1,6 +1,6 @@
 # ADR-0001: Producto — Ficha 360° de Cumplimiento por Faena
 
-- **Estado:** Propuesto (se confirma o reformula al cerrar T-010)
+- **Estado:** Aceptado (2026-12-05, aprobado por el usuario al cerrar T-010; evidencia en `docs/fuentes/centinela-vinculo.md`)
 - **Fecha:** 2026-12-04
 - **Tarjetas:** T-008, T-009, T-010
 
