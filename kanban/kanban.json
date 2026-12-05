@@ -1527,6 +1527,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Haiku entregó el spike de relaves de Sernageomin en haiku/work. Pendiente de revisión y fusión. Commit bc00758."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "IA corrigió: el error TLS era de la herramienta de Haiku; robots.txt verificado. Falta ubicar la URL oficial de la plataforma (404) y formatos. Sigue en revisión."
         }
       ]
     },
@@ -1534,7 +1541,7 @@
       "id": "T-035",
       "titulo": "Spike DGA: derechos de agua y datos hidrológicos",
       "descripcion": "Verificar fuentes públicas de la DGA y crear docs/fuentes/dga.md. Delegada a Haiku (cola).",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "spike",
       "prioridad": "Should",
       "fase": "F1 Investigación",
@@ -1570,6 +1577,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Haiku entregó el spike de DGA en haiku/work. Pendiente de revisión y fusión. Commit 9aae540."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Aprobada por el usuario por texto (2026-12-05): \"aprueba las que corresponda\". Ficha dga.md revisada por la IA."
         }
       ]
     }

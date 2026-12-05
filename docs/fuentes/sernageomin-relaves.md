@@ -3,7 +3,7 @@
 - **Organismo:** Servicio Nacional de Geología y Minería (Sernageomin)
 - **Tarjeta:** T-034
 - **Fecha del spike:** 2026-12-05
-- **Conclusión:** No viable por ahora (provisional). No se pudo abrir ninguna página oficial de Sernageomin, así que no hay confirmación de acceso, términos, licencia ni campos. Se reevalúa cuando haya acceso a la fuente oficial.
+- **Conclusión:** **Pendiente (provisional: viable con restricciones, falta la URL oficial).** `www.sernageomin.cl` es accesible y su `robots.txt` permite el contenido. La URL de la plataforma que cita la prensa (`/plataforma-publica-de-relaves/`) devolvió 404 el 2026-12-05, y no se ha ubicado el enlace oficial ni los formatos de descarga.
 
 > **Nota sobre la verificación.** Todas las URLs de `www.sernageomin.cl` fallaron con el error `unable to verify the first certificate` (fallo de verificación del certificado TLS, sin respuesta HTTP). No se desactivó la verificación del certificado ni se usó ninguna vía alternativa. Lo que sigue en esta ficha que proviene de prensa está marcado como **prensa (no oficial)**. Todo lo demás no confirmado está marcado como `(verificar)`.
 
@@ -12,7 +12,7 @@
 |---|---|---|---|
 | HTML (plataforma) | https://www.sernageomin.cl/plataforma-publica-de-relaves/ | No | Error TLS (`unable to verify the first certificate`), sin HTTP status. 1 intento. |
 | HTML (catastro) | https://www.sernageomin.cl/catastro-relaves.html | No | Error TLS. URL tomada de la nota de MCH (prensa), no abierta. |
-| Texto legal (robots) | https://www.sernageomin.cl/robots.txt | No | Error TLS. No se pudo leer. |
+| Texto legal (robots) | https://www.sernageomin.cl/robots.txt | Sí | Verificado por la IA el 2026-12-05 con curl (HTTP 200): `User-agent: *`, `Disallow: /wp-admin/`, `Allow: /wp-admin/admin-ajax.php`, sin Crawl-delay. El error TLS que vio Haiku era de su herramienta, no del sitio. |
 | PDF oficial (manual SIMIN relaves externos) | https://www.sernageomin.cl/wp-content/uploads/2018/12/Manual_Simin_Relaves_Externos.pdf | No | Error TLS. Documento de 2018; URL tomada de un resultado de búsqueda, no abierta. |
 | Portal GeoMin (sitio general) | (verificar) | No verificado | Nombrado en prensa; ninguna URL confirmada. |
 | API (ArcGIS REST u otra) | (verificar) | No verificado | La prensa menciona un visor cartográfico desarrollado con Esri Chile. No hay evidencia de un endpoint público. |
@@ -28,7 +28,7 @@
 
 ## 2. Aspectos legales
 - **Términos de uso** (URL y extracto relevante): (verificar). No se pudo abrir ninguna página oficial. No hay extracto.
-- **robots.txt** (rutas permitidas o prohibidas): (verificar). No se pudo leer `https://www.sernageomin.cl/robots.txt`. Hasta confirmarlo, no se considera permitido ningún scraping.
+- **robots.txt** (rutas permitidas o prohibidas): solo bloquea `/wp-admin/`. No bloquea el contenido. Es una ausencia de restricción, no una autorización. Términos de uso y licencia: (verificar).
 - **Licencia de los datos:** (verificar). La prensa habla de "datos geoespaciales abiertos", pero no hay licencia citada (p. ej., Creative Commons o Ley de Transparencia). Confirmar en la fuente oficial antes de reutilizar.
 - **Datos personales** (cuáles y cómo se minimizan): (verificar). Se espera que los campos sean del depósito (ubicación, estado, geoquímica). No está confirmado si incluyen titular persona natural, RUT, contacto de responsable u otros datos personales. Regla propuesta: si aparecen, no se guardan en `data/bronze/` ni en la base; solo se conserva el identificador del depósito y los datos técnicos.
 - **Frecuencia de consulta acordada (throttling):** 3 s entre requests, sin bulk. No hay acuerdo formal con Sernageomin (verificar si existe alguno).
