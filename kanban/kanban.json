@@ -268,7 +268,7 @@
       "id": "T-006",
       "titulo": "Diagramas de flujo (datos, IA, desarrollo)",
       "descripcion": "Flujo de ingesta medallion con cuarentena, resolución de entidades, secuencia de consulta IA con citas y flujo de trabajo con HITL. Fuentes en docs/arquitectura/diagramas/*.mmd, sincronizadas a los .md con tools/diagramas/sync.py.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "docs",
       "prioridad": "Must",
       "fase": "F0 Fundaciones",
@@ -283,7 +283,7 @@
       ],
       "depende_de": [],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -298,6 +298,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Revisar que los flujos coincidan con lo conversado"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Aprobada por el usuario por texto (2026-12-05): \"aprueba las que corresponda\"; criterio de selección de la IA, T-010 queda pendiente del ADR-0001"
         }
       ]
     },
@@ -345,7 +352,7 @@
       "id": "T-008",
       "titulo": "Spike SEIA: proyecto y RCA de Minera Centinela",
       "descripcion": "Explorar cómo obtener del SEIA los proyectos, RCA y documentos de una faena. Guardar snapshots como fixtures.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "spike",
       "prioridad": "Must",
       "fase": "F1 Investigación",
@@ -361,7 +368,7 @@
       ],
       "depende_de": [],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -383,6 +390,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Ficha seia.md: SEIA directo bloqueado por anti-bot (no evadido); RCA y expedientes SEIA de Centinela obtenidos vía SNIFA. Revisar conclusión y pendientes (términos de uso)."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Aprobada por el usuario por texto (2026-12-05): \"aprueba las que corresponda\"; criterio de selección de la IA, T-010 queda pendiente del ADR-0001"
         }
       ]
     },
@@ -390,7 +404,7 @@
       "id": "T-009",
       "titulo": "Spike SMA/SNIFA: fiscalizaciones y sancionatorios de Centinela",
       "descripcion": "Verificar si la SMA ofrece datos abiertos descargables o si hay que extraerlos de SNIFA; obtener los procesos de Centinela.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "spike",
       "prioridad": "Must",
       "fase": "F1 Investigación",
@@ -407,7 +421,7 @@
       ],
       "depende_de": [],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -429,6 +443,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Ficha sma-snifa.md: unidad fiscalizable 11667; sancionatorio D-254-2022 (809 UTA, pagada). Pendiente verificar licencia y contenido de las carpetas Drive."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Aprobada por el usuario por texto (2026-12-05): \"aprueba las que corresponda\"; criterio de selección de la IA, T-010 queda pendiente del ADR-0001"
         }
       ]
     },
@@ -483,7 +504,7 @@
       "id": "T-011",
       "titulo": "Personas proxy (3) desde fuentes públicas",
       "descripcion": "Construir perfiles de usuario desde ofertas laborales públicas, memorias y reportes de sostenibilidad.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "investigacion",
       "prioridad": "Should",
       "fase": "F1 Investigación",
@@ -516,6 +537,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Entregado: docs/fuentes/personas-proxy.md. 3 personas (P1 permisos, P2 ingeniería de permisos, P3 reportabilidad ambiental) con tareas, dolores, cómo ayuda la ficha y URL abiertas. Pendiente: persona de analista ESG de inversión (Moneda Patria respondió 410). P3 se basa en un aviso cerrado (2023). Revisar si la salvedad de P3 basta."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Aprobada por el usuario por texto (2026-12-05): \"aprueba las que corresponda\"; criterio de selección de la IA, T-010 queda pendiente del ADR-0001"
         }
       ]
     },
@@ -523,7 +551,7 @@
       "id": "T-012",
       "titulo": "Verificar cifras de evidencia en fuentes oficiales",
       "descripcion": "Contrastar las cifras de PROYECTO_BASE §1.1 (prensa/gremios) con la SMA y la CNEP.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "investigacion",
       "prioridad": "Should",
       "fase": "F1 Investigación",
@@ -556,6 +584,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Entregado: docs/fuentes/verificacion-cifras.md. 1 verificada con fuente oficial (809 UTA, SNIFA), 2 solo con prensa, 1 corregida (monitoreo del EIA, no de la RCA), 1 no encontrada en la fuente citada (122 trámites / US$ 2.000 MM), 4 sin verificar. Revisar: si se corrige PROYECTO_BASE §1.1."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Aprobada por el usuario por texto (2026-12-05): \"aprueba las que corresponda\"; criterio de selección de la IA, T-010 queda pendiente del ADR-0001"
         }
       ]
     },
@@ -718,7 +753,7 @@
       "id": "T-016",
       "titulo": "Modelo de datos Gold + migraciones Alembic",
       "descripcion": "Tablas Titular, Faena, faena_alias, ProyectoSEIA, RCA, Fiscalizacion, ProcesoSancionatorio, Cargo, Sancion, DocumentoFuente.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "feature",
       "prioridad": "Must",
       "fase": "F2 Esqueleto",
@@ -735,7 +770,7 @@
         "T-013"
       ],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -757,6 +792,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Migración Alembic 0001 con 11 tablas Gold y procedencia obligatoria; 4 tests de integración con Testcontainers (upgrade, procedencia, constraint, downgrade reversible) en verde. Pendiente: modelos de la capa de aplicación (Compromiso/Componente de RCA, DepositoRelave van en fases posteriores)."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Aprobada por el usuario por texto (2026-12-05): \"aprueba las que corresponda\"; criterio de selección de la IA, T-010 queda pendiente del ADR-0001"
         }
       ]
     },
@@ -764,7 +806,7 @@
       "id": "T-017",
       "titulo": "Conector SNIFA (Bronze → Silver) con golden files",
       "descripcion": "Conector SNIFA para la búsqueda de RCA: cliente con pausas, original a Bronze (S3), validación a Silver con cuarentena. Reemplaza al conector SEIA directo (bloqueado, ver T-008). Fiscalizaciones y sancionatorios pasan a T-018.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "feature",
       "prioridad": "Must",
       "fase": "F3 Ingesta",
@@ -812,6 +854,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Cliente cortés + Bronze S3 + contrato Silver (pydantic) + cuarentena; 20 tests; corrida real: 5 RCA de Centinela válidas, original guardado en SeaweedFS. Alcance: solo búsqueda de RCA."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Aprobada por el usuario por texto (2026-12-05): \"aprueba las que corresponda\"; criterio de selección de la IA, T-010 queda pendiente del ADR-0001"
         }
       ]
     },
@@ -1199,7 +1248,7 @@
       "id": "T-030",
       "titulo": "Leer términos de uso y licencia de SEA y SMA",
       "descripcion": "Abrir en navegador los términos de uso, la política de datos y el robots.txt de seia.sea.gob.cl, www.sea.gob.cl y snifa.sma.gob.cl, y registrar lo que permiten.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "investigacion",
       "prioridad": "Must",
       "fase": "F1 Investigación",
@@ -1252,6 +1301,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Usuario leyó seia.sea.gob.cl/robots.txt: Disallow: / (todo). Acceso automatizado excluido; ficha seia.md actualizada."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Aprobada por el usuario por texto (2026-12-05): \"aprueba las que corresponda\"; criterio de selección de la IA, T-010 queda pendiente del ADR-0001"
         }
       ]
     },
@@ -1259,7 +1315,7 @@
       "id": "T-031",
       "titulo": "Inspeccionar datos abiertos de SNIFA (carpetas Drive)",
       "descripcion": "Abrir las carpetas de DatosAbiertos: formato, campos, tamaño y frecuencia de fiscalizaciones y sancionatorios históricos; comparar con el HTML.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "spike",
       "prioridad": "Must",
       "fase": "F1 Investigación",
@@ -1304,6 +1360,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Haiku listó las 8 carpetas Drive de SNIFA: CSV/XLSX completos de unidades, fiscalizaciones y sancionatorios. Columnas y licencia siguen (verificar). Recomienda Drive como fuente primaria."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Aprobada por el usuario por texto (2026-12-05): \"aprueba las que corresponda\"; criterio de selección de la IA, T-010 queda pendiente del ADR-0001"
         }
       ]
     },
@@ -1311,7 +1374,7 @@
       "id": "T-032",
       "titulo": "Vía legítima para documentos de RCA en el SEIA",
       "descripcion": "El SEIA bloquea con anti-bot. Evaluar solicitud formal al SEA, datos abiertos o paneles descargables, sin evadir bloqueos.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "investigacion",
       "prioridad": "Should",
       "fase": "F1 Investigación",
@@ -1355,6 +1418,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Haiku: 8 vías evaluadas; recomienda solicitud por Ley 20.285 y exportación manual del e-SEIA. Licencia cc-nc de datos.gob.cl no confirmada por revisión."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Aprobada por el usuario por texto (2026-12-05): \"aprueba las que corresponda\"; criterio de selección de la IA, T-010 queda pendiente del ADR-0001"
         }
       ]
     },
@@ -1362,7 +1432,7 @@
       "id": "T-033",
       "titulo": "Consultar al SEA (OIRS) por reutilización comercial de datos",
       "descripcion": "La política de www.sea.gob.cl exige permiso escrito del SEA para copiar su contenido con fines comerciales. Redactar la consulta (la envía el usuario) sobre reutilización de datos de expedientes SEIA y SNIFA, antes de cualquier uso comercial.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "investigacion",
       "prioridad": "Should",
       "fase": "F1 Investigación",
@@ -1407,6 +1477,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Borrador en docs/fuentes/consulta-sea-oirs.md; no enviado, con campos [NOMBRE]/[CORREO] vacíos."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Aprobada por el usuario por texto (2026-12-05): \"aprueba las que corresponda\"; criterio de selección de la IA, T-010 queda pendiente del ADR-0001"
         }
       ]
     },
@@ -1414,7 +1491,7 @@
       "id": "T-034",
       "titulo": "Spike Sernageomin: depósitos de relaves",
       "descripcion": "Verificar la plataforma pública de relaves de Sernageomin y crear docs/fuentes/sernageomin-relaves.md. Delegada a Haiku (cola).",
-      "columna": "en-progreso",
+      "columna": "en-revision",
       "tipo": "spike",
       "prioridad": "Should",
       "fase": "F1 Investigación",
@@ -1443,6 +1520,13 @@
           "a": "en-progreso",
           "por": "ia",
           "nota": "Delegada a Haiku (docs/prompts/cola/)"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Haiku entregó el spike de relaves de Sernageomin en haiku/work. Pendiente de revisión y fusión. Commit bc00758."
         }
       ]
     },
@@ -1450,7 +1534,7 @@
       "id": "T-035",
       "titulo": "Spike DGA: derechos de agua y datos hidrológicos",
       "descripcion": "Verificar fuentes públicas de la DGA y crear docs/fuentes/dga.md. Delegada a Haiku (cola).",
-      "columna": "en-progreso",
+      "columna": "en-revision",
       "tipo": "spike",
       "prioridad": "Should",
       "fase": "F1 Investigación",
@@ -1479,6 +1563,13 @@
           "a": "en-progreso",
           "por": "ia",
           "nota": "Delegada a Haiku (docs/prompts/cola/)"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Haiku entregó el spike de DGA en haiku/work. Pendiente de revisión y fusión. Commit 9aae540."
         }
       ]
     }

@@ -16,8 +16,8 @@ Medallion con cuarentena: los datos pasan por tres capas (original, limpio y lis
 <!-- diagrama:02-flujo-datos.mmd -->
 ```mermaid
 flowchart LR
-  SCHED["Programador de tareas<br/>ejecución diaria"] --> CONN["Recolector de datos<br/>conector SEIA o SMA"]
-  CONN --> ROBOTS{"¿robots.txt y<br/>términos de uso OK?"}
+  SCHED["Programador de tareas<br/>ejecución diaria"] --> CONN["Recolector de datos<br/>conector SNIFA (SMA)<br/>datos abiertos y fichas"]
+  CONN --> ROBOTS{"¿robots.txt y<br/>términos de uso OK?<br/>el SEIA está excluido"}
   ROBOTS -- "no" --> STOP["Detener y alertar<br/>revisión humana"]
   ROBOTS -- "sí" --> FETCH["Descarga con pausas<br/>y user-agent identificable"]
   FETCH --> HASH{"¿Documento nuevo<br/>o modificado?"}
