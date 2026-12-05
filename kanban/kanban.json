@@ -2,7 +2,7 @@
   "meta": {
     "proyecto": "Ficha 360° de Cumplimiento por Faena",
     "version_esquema": 1,
-    "actualizado": "2026-12-04",
+    "actualizado": "2026-12-05",
     "wip_en_progreso": 2,
     "regla_hitl": "La IA puede mover tarjetas hasta 'en-revision'. Solo el usuario las mueve a 'hecho'."
   },
@@ -455,7 +455,7 @@
       "id": "T-011",
       "titulo": "Personas proxy (3) desde fuentes públicas",
       "descripcion": "Construir perfiles de usuario desde ofertas laborales públicas, memorias y reportes de sostenibilidad.",
-      "columna": "por-hacer",
+      "columna": "en-progreso",
       "tipo": "investigacion",
       "prioridad": "Should",
       "fase": "F1 Investigación",
@@ -466,7 +466,7 @@
       ],
       "depende_de": [],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -474,6 +474,13 @@
           "a": "por-hacer",
           "por": "ia",
           "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "por-hacer",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Delegada a Haiku (prompt en docs/prompts/T-011-personas-proxy.md)"
         }
       ]
     },
@@ -481,7 +488,7 @@
       "id": "T-012",
       "titulo": "Verificar cifras de evidencia en fuentes oficiales",
       "descripcion": "Contrastar las cifras de PROYECTO_BASE §1.1 (prensa/gremios) con la SMA y la CNEP.",
-      "columna": "por-hacer",
+      "columna": "en-progreso",
       "tipo": "investigacion",
       "prioridad": "Should",
       "fase": "F1 Investigación",
@@ -492,7 +499,7 @@
       ],
       "depende_de": [],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -500,6 +507,13 @@
           "a": "por-hacer",
           "por": "ia",
           "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "por-hacer",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Delegada a Haiku (prompt en docs/prompts/T-012-verificar-cifras.md)"
         }
       ]
     },
@@ -685,14 +699,15 @@
     },
     {
       "id": "T-017",
-      "titulo": "Conector SEIA (Bronze → Silver) con golden files",
-      "descripcion": "Captura con rate limit y proveniencia; parser probado con fixtures del spike.",
+      "titulo": "Conector SNIFA (Bronze → Silver) con golden files",
+      "descripcion": "Reemplaza al conector SEIA directo (bloqueado por anti-bot, ver T-008). Obtiene RCA, fiscalizaciones y sancionatorios desde SNIFA, guarda originales en Bronze y datos validados en Silver. Reusa ingestion/snifa/parser.py.",
       "columna": "backlog",
       "tipo": "feature",
       "prioridad": "Must",
       "fase": "F3 Ingesta",
       "estimacion": "L",
       "refs": [
+        "ADR-0004",
         "RNF-01",
         "RNF-06"
       ],
@@ -701,11 +716,11 @@
         "Cuarentena ante cambios de formato"
       ],
       "depende_de": [
-        "T-008",
+        "T-009",
         "T-016"
       ],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -713,6 +728,13 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Reorientada de SEIA a SNIFA tras T-008"
         }
       ]
     },
@@ -1087,6 +1109,99 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-030",
+      "titulo": "Leer términos de uso y licencia de SEA y SMA",
+      "descripcion": "Abrir en navegador los términos de uso, la política de datos y el robots.txt de seia.sea.gob.cl, www.sea.gob.cl y snifa.sma.gob.cl, y registrar lo que permiten.",
+      "columna": "backlog",
+      "tipo": "investigacion",
+      "prioridad": "Must",
+      "fase": "F1 Investigación",
+      "estimacion": "S",
+      "refs": [
+        "ADR-0001"
+      ],
+      "criterios": [
+        "Extractos citados en docs/fuentes/seia.md y sma-snifa.md",
+        "Sección Aspectos legales sin (verificar)"
+      ],
+      "depende_de": [
+        "T-008",
+        "T-009"
+      ],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada tras los spikes T-008 y T-009"
+        }
+      ]
+    },
+    {
+      "id": "T-031",
+      "titulo": "Inspeccionar datos abiertos de SNIFA (carpetas Drive)",
+      "descripcion": "Abrir las carpetas de DatosAbiertos: formato, campos, tamaño y frecuencia de fiscalizaciones y sancionatorios históricos; comparar con el HTML.",
+      "columna": "backlog",
+      "tipo": "spike",
+      "prioridad": "Must",
+      "fase": "F1 Investigación",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0001"
+      ],
+      "criterios": [
+        "Ficha sma-snifa.md con formato y campos de los datos abiertos",
+        "Recomendación: Drive vs HTML"
+      ],
+      "depende_de": [
+        "T-009"
+      ],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada tras los spikes T-008 y T-009"
+        }
+      ]
+    },
+    {
+      "id": "T-032",
+      "titulo": "Vía legítima para documentos de RCA en el SEIA",
+      "descripcion": "El SEIA bloquea con anti-bot. Evaluar solicitud formal al SEA, datos abiertos o paneles descargables, sin evadir bloqueos.",
+      "columna": "backlog",
+      "tipo": "investigacion",
+      "prioridad": "Should",
+      "fase": "F1 Investigación",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0001"
+      ],
+      "criterios": [
+        "Opciones evaluadas y recomendación en docs/fuentes/seia.md"
+      ],
+      "depende_de": [
+        "T-008"
+      ],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada tras los spikes T-008 y T-009"
         }
       ]
     }
