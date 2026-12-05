@@ -43,6 +43,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Demo visual: inicio con explicación del servicio, ficha con cifras clave, línea de tiempo a escala, actividad por año e historia de la multa, con capturas en `docs/capturas/` (T-039).
 - Documentos de producto: `docs/producto/modelo-de-negocio.md` y `docs/arquitectura/experiencia-servicio.md` con diagrama 06 (T-037, T-038).
 
+- Validación rápida del producto con datos abiertos de SNIFA y comparación con INZAI (`docs/producto/validacion-rapida.md`, `tools/analysis/`).
+
 ### Cambiado
 - Componentes con nombres genéricos y servicios compose descriptivos (`web-app`, `backend-api`, `database`, `file-storage`, `data-collector`, `pipeline-scheduler`, `pipeline-ui`, `telemetry-collector`, `trace-viewer`); el perfil `obs` pasa a `observability` (T-005).
 - ADR-0009 queda reemplazado por ADR-0011.

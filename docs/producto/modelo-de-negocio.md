@@ -58,4 +58,4 @@ El referente declarado es [INZAI](https://inzai.cl/soluciones/) (PIA y SIGSA). *
 | S-03 | Se puede usar comercialmente la información de SNIFA | Respuesta de la SMA por escrito | Bloqueante |
 | S-04 | Se puede usar comercialmente la información del SEA | Respuesta del SEA (T-033) | Bloqueante |
 | S-05 | Las alertas tempranas tienen valor | Backtesting de casos testigo | Sin verificar |
-| S-06 | INZAI no cubre esta vista | Comparar funciones con fuentes abiertas | Sin verificar |
+| S-06 | INZAI no cubre esta vista | Comparar funciones con fuentes abiertas | **Falso para el uso corporativo** (ver [validación rápida](validacion-rapida.md)) |

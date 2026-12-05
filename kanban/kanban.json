@@ -1758,6 +1758,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Documento listo para revisión: docs/producto/modelo-de-negocio.md (supuestos S-01..S-06, riesgos; sin precios ni cifras de mercado inventadas)."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Actualizado: validación rápida en docs/producto/validacion-rapida.md; S-06 resuelto (INZAI sí cubre el uso corporativo); S-03 y S-04 siguen bloqueantes."
         }
       ]
     },
@@ -1912,6 +1919,35 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada a pedido del usuario: ver resultados, modelo de negocio y cómo funciona el servicio"
+        }
+      ]
+    },
+    {
+      "id": "T-042",
+      "titulo": "Decisión: seguir o congelar el proyecto (apuesta del comparador sectorial)",
+      "descripcion": "Según docs/producto/validacion-rapida.md el camino comercial corporativo está cubierto por INZAI. Decidir: (a) congelar como portafolio, o (b) validar el comparador sectorial para analistas ESG, aseguradoras o periodistas antes de más código.",
+      "columna": "backlog",
+      "tipo": "proceso",
+      "prioridad": "Must",
+      "fase": "F1 Investigación",
+      "estimacion": "S",
+      "refs": [
+        "ADR-0001"
+      ],
+      "criterios": [
+        "Decisión del usuario registrada en la bitácora",
+        "Si (b): al menos 3 señales públicas de que ese público busca o paga por esta información"
+      ],
+      "depende_de": [],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada tras la validación rápida"
         }
       ]
     }
