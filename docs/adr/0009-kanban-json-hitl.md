@@ -1,6 +1,6 @@
 # ADR-0009: Kanban en JSON como fuente de verdad, con revisión humana
 
-- **Estado:** Aceptado (acordado con el usuario el 2026-12-04)
+- **Estado:** Reemplazado por [ADR-0011](0011-kanban-editable-servidor-local.md) (la vista de solo lectura no permitía mover tarjetas)
 - **Fecha:** 2026-12-04
 - **Tarjetas:** T-003
 

@@ -1,0 +1,13 @@
+flowchart TB
+  REC["Registro SILVER<br/>ej.: proceso SMA con nombre de unidad fiscalizable"] --> EXACT{"¿Coincide un identificador<br/>estable en faena_alias?"}
+  EXACT -- "sí" --> LINK["Vincular a la Faena<br/>confianza alta"]
+  EXACT -- "no" --> RULES["Reglas: RUT del titular,<br/>nombre normalizado, comuna y región"]
+  RULES --> SCORE{"¿Puntaje sobre<br/>el umbral?"}
+  SCORE -- "sí" --> LINK2["Vincular<br/>confianza media"]
+  LINK2 --> ALIAS["Registrar alias nuevo"]
+  SCORE -- "no" --> QUEUE["Cola de revisión manual<br/>humano en el circuito"]
+  QUEUE --> DECIDE{"Decisión del usuario"}
+  DECIDE -- "es la faena X" --> ALIAS
+  DECIDE -- "es una faena nueva" --> NEW["Crear Faena"]
+  NEW --> ALIAS
+  ALIAS --> GOLDSET["Alimenta el set dorado<br/>métrica RNF-03"]

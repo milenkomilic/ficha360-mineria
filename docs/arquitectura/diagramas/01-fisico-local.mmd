@@ -1,0 +1,57 @@
+flowchart TB
+  subgraph HOST["Tu PC · Windows 11"]
+    BROWSER["Navegador<br/>(solo 127.0.0.1)"]
+    EDITOR["VS Code + Claude Code<br/>(repositorio git)"]
+  end
+
+  subgraph DOCKER["Docker Desktop sobre WSL2 · proyecto compose: ficha360"]
+    subgraph FRONT["Red front · lo que ve el usuario"]
+      WEBAPP["Aplicación web<br/>servicio: web-app<br/>Next.js · puerto 3000"]
+    end
+    subgraph BRIDGE["Puente front + back"]
+      API["API del backend + asistente IA<br/>servicio: backend-api<br/>FastAPI · puerto 8000"]
+    end
+    subgraph BACK["Red back · interna, sin acceso desde la web"]
+      DB[("Base de datos<br/>servicio: database<br/>PostgreSQL + PostGIS + pgvector · puerto 5432")]
+      FILES[("Almacén de archivos<br/>servicio: file-storage<br/>MinIO compatible S3 · puertos 9000 y 9001")]
+      PUI["Panel de pipelines<br/>servicio: pipeline-ui<br/>Dagster UI · puerto 3070"]
+      SCHED["Programador de tareas<br/>servicio: pipeline-scheduler<br/>Dagster daemon"]
+      COLLECT["Recolector de datos públicos<br/>servicio: data-collector<br/>conectores SEIA y SMA"]
+      TEL["Colector de telemetría<br/>servicio: telemetry-collector<br/>OpenTelemetry · puerto 4317"]
+      TRACES["Visor de trazas<br/>servicio: trace-viewer<br/>Jaeger · puerto 16686"]
+    end
+    VDB[/"Volumen: db_data"/]
+    VFILES[/"Volumen: files_data"/]
+    VPIPE[/"Volumen: pipeline_home"/]
+  end
+
+  subgraph NET["Internet · solo salida HTTPS"]
+    SRC["Fuentes públicas<br/>SEIA · SMA/SNIFA · Sernageomin · DGA"]
+    LLM["Modelo de IA<br/>Anthropic API · Claude"]
+  end
+
+  BROWSER -->|"127.0.0.1:3000"| WEBAPP
+  BROWSER -->|"127.0.0.1:3070"| PUI
+  BROWSER -.->|"127.0.0.1:9001 consola"| FILES
+  EDITOR -->|"docker compose"| DOCKER
+
+  WEBAPP -->|"REST/JSON"| API
+  API -->|"SQL"| DB
+  API -->|"lee documentos"| FILES
+  API -->|"HTTPS"| LLM
+
+  SCHED -->|"dispara ejecuciones"| COLLECT
+  PUI -->|"ejecución manual"| COLLECT
+  COLLECT -->|"HTTPS con pausas"| SRC
+  COLLECT -->|"guarda originales"| FILES
+  COLLECT -->|"guarda datos limpios"| DB
+  PUI --> DB
+  SCHED --> DB
+
+  API -.->|"métricas y trazas"| TEL
+  COLLECT -.->|"métricas y trazas"| TEL
+  TEL -.-> TRACES
+
+  DB --- VDB
+  FILES --- VFILES
+  SCHED --- VPIPE

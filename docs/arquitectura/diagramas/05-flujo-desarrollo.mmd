@@ -1,0 +1,15 @@
+flowchart LR
+  BL["Backlog<br/>kanban.json"] --> PH["Por hacer"]
+  PH --> CTX["Cargar contexto<br/>CLAUDE.md, ADR y tarjeta"]
+  CTX --> DES{"¿Cambia la<br/>arquitectura?"}
+  DES -- "sí" --> ADR["Skill adr y diagrama<br/>diseño antes de código"]
+  ADR --> TDD
+  DES -- "no" --> TDD["Skill tdd<br/>rojo, verde, refactor"]
+  SPK["Skill spike-fuente<br/>fuentes nuevas"] -.-> TDD
+  TDD --> REV["Skill revision<br/>checklist y seguridad"]
+  REV --> DOC["Skill doc-viva<br/>diagramas, changelog, bitácora"]
+  DOC --> ENR["En revisión<br/>la IA se detiene aquí"]
+  ENR --> HUM{"Revisión humana<br/>del usuario"}
+  HUM -- "pide cambios" --> TDD
+  HUM -- "aprueba" --> DONE["Hecho<br/>solo el usuario"]
+  DONE --> GIT["Commit y push<br/>GitHub privado"]

@@ -33,7 +33,7 @@
       "id": "T-001",
       "titulo": "Inicializar git y repositorio privado en GitHub",
       "descripcion": "Repositorio git local con .gitignore/.gitattributes y remoto privado en GitHub.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "infra",
       "prioridad": "Must",
       "fase": "F0 Fundaciones",
@@ -63,6 +63,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Revisar visibilidad privada del repo y .gitignore"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Aprobado por el usuario en la conversación"
         }
       ]
     },
@@ -103,18 +110,20 @@
     {
       "id": "T-003",
       "titulo": "Kanban HTML + kanban.json + validador",
-      "descripcion": "Tablero de solo lectura (index.html) sobre kanban.json como fuente de verdad; validate.py + hook de Claude Code.",
-      "columna": "en-revision",
+      "descripcion": "Tablero editable (index.html) servido por kanban/server.py, que guarda cada movimiento en kanban.json al instante; validate.py + hook de Claude Code.",
+      "columna": "hecho",
       "tipo": "proceso",
       "prioridad": "Must",
       "fase": "F0 Fundaciones",
       "estimacion": "M",
       "refs": [
-        "ADR-0009"
+        "ADR-0009",
+        "ADR-0011"
       ],
       "criterios": [
-        "El tablero carga el JSON vía http.server local",
-        "El validador rechaza movimientos de la IA a 'hecho'",
+        "Arrastrar una tarjeta guarda el movimiento en kanban.json con por=usuario",
+        "El tablero se resincroniza solo con cambios hechos por la IA",
+        "El validador rechaza movimientos inválidos y los de la IA a 'hecho'",
         "Hook PostToolUse valida cada edición"
       ],
       "depende_de": [],
@@ -134,6 +143,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Abrir el tablero y probar filtros/detalle"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Aprobado por el usuario; detalle final: tablero editable con guardado en tiempo real (server.py)"
         }
       ]
     },
@@ -190,7 +206,8 @@
       "criterios": [
         "Muestra redes front/back y binding a 127.0.0.1",
         "Tabla local → producción",
-        "Perfiles de compose por consumo de RAM"
+        "Perfiles de compose por consumo de RAM",
+        "Glosario con nombre genérico, servicio compose, tecnología y cuándo acudir a cada componente"
       ],
       "depende_de": [],
       "creada": "2026-12-04",
@@ -209,13 +226,27 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Validar puertos, perfiles y mapeo a nube"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-revision",
+          "a": "en-progreso",
+          "por": "usuario",
+          "nota": "Cambios solicitados: nombres genéricos y comprensibles para los componentes"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Nombres genéricos + glosario (nombre, servicio compose, tecnología, cuándo acudir); servicios renombrados"
         }
       ]
     },
     {
       "id": "T-006",
       "titulo": "Diagramas de flujo (datos, IA, desarrollo)",
-      "descripcion": "Flujo de ingesta medallion con cuarentena, resolución de entidades, secuencia de consulta IA con citas y flujo de trabajo con HITL.",
+      "descripcion": "Flujo de ingesta medallion con cuarentena, resolución de entidades, secuencia de consulta IA con citas y flujo de trabajo con HITL. Fuentes en docs/arquitectura/diagramas/*.mmd, sincronizadas a los .md con tools/diagramas/sync.py.",
       "columna": "en-revision",
       "tipo": "docs",
       "prioridad": "Must",
@@ -225,7 +256,9 @@
         "ADR-0007"
       ],
       "criterios": [
-        "4 diagramas Mermaid renderizables"
+        "4 diagramas de flujo como archivos .mmd independientes",
+        "node tools/diagramas/check.mjs: todos OK",
+        "Los .md se regeneran con sync.py (--check sin diferencias)"
       ],
       "depende_de": [],
       "creada": "2026-12-04",
@@ -431,7 +464,7 @@
     {
       "id": "T-013",
       "titulo": "Esqueleto monorepo + docker compose (core)",
-      "descripcion": "Carpetas ingestion/api/web/ai/infra/tests; compose con Postgres (PostGIS + pgvector, imagen propia) y MinIO.",
+      "descripcion": "Carpetas ingestion/api/web/ai/infra/tests; docker-compose con los servicios database (PostgreSQL + PostGIS + pgvector, imagen propia) y file-storage (MinIO), perfil core. Usar los nombres del glosario de diagrama-fisico.md.",
       "columna": "backlog",
       "tipo": "infra",
       "prioridad": "Must",

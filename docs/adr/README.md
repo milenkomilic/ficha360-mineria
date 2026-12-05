@@ -12,5 +12,6 @@ Cada decisión relevante queda en un archivo `NNNN-titulo.md` (plantilla: `0000-
 | [0006](0006-stack-aplicacion.md) | Stack: Python/FastAPI y Next.js/TypeScript | Propuesto |
 | [0007](0007-llm-claude-rag-citas.md) | LLM con Claude tras una abstracción; RAG con citas obligatorias | Propuesto |
 | [0008](0008-despliegue-compose-a-nube.md) | Docker Compose local, portable a la nube | Propuesto |
-| [0009](0009-kanban-json-hitl.md) | Kanban en JSON como fuente de verdad, con revisión humana | Aceptado (acordado 2026-12-04) |
+| [0009](0009-kanban-json-hitl.md) | Kanban en JSON como fuente de verdad, con revisión humana | Reemplazado por 0011 |
 | [0010](0010-idioma.md) | Idioma: código en inglés, documentación en español | Aceptado (acordado 2026-12-04) |
+| [0011](0011-kanban-editable-servidor-local.md) | Kanban editable con servidor local y guardado inmediato | Aceptado (pedido 2026-12-04) |

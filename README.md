@@ -15,7 +15,12 @@ Plataforma que consolida en una vista por faena minera la información **públic
 
 ## Kanban
 ```bash
-python -m http.server 8765 --bind 127.0.0.1 -d kanban
-# abrir http://127.0.0.1:8765
-python kanban/validate.py   # validar kanban.json
+python kanban/server.py      # abrir http://127.0.0.1:8765 · arrastra tarjetas: se guardan al instante en kanban.json
+python kanban/validate.py    # validar kanban.json
+```
+
+## Diagramas
+```bash
+python tools/diagramas/sync.py                         # copia docs/arquitectura/diagramas/*.mmd a los .md
+cd tools/diagramas && npm install && node check.mjs    # valida la sintaxis Mermaid
 ```

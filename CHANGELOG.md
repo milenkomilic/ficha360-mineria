@@ -13,6 +13,18 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - Diagramas de flujo de datos, de resolución de entidades, de la consulta a la IA y del flujo de desarrollo (T-006).
 - ADR 0001–0010 y su plantilla (T-007).
 - Plantilla de ficha de fuente y bitácora inicial.
+- `kanban/server.py`: tablero editable con arrastrar y soltar y guardado inmediato en `kanban.json`, con control de conflictos por etag (ADR-0011, T-003).
+- Diagramas como fuentes `.mmd` independientes, más `tools/diagramas/sync.py` (mmd → md) y `tools/diagramas/check.mjs` (validador Mermaid) (T-006).
+- Glosario de componentes en el diagrama físico (T-005).
+- Sección "Cómo retomar una sesión" en `CLAUDE.md`.
+
+### Cambiado
+- Componentes con nombres genéricos y servicios compose descriptivos (`web-app`, `backend-api`, `database`, `file-storage`, `data-collector`, `pipeline-scheduler`, `pipeline-ui`, `telemetry-collector`, `trace-viewer`); el perfil `obs` pasa a `observability` (T-005).
+- ADR-0009 queda reemplazado por ADR-0011.
+
+### Corregido
+- Diagrama de secuencia roto por un `;` dentro de un mensaje.
+- Los diagramas fallaban al abrirse en visores de Mermaid: ahora cada uno es un `.mmd` independiente (T-006).
 
 ### Seguridad
 - `.gitignore` excluye `.env`, `data/` y la configuración local de Claude (T-001).

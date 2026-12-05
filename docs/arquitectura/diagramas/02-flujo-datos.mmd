@@ -1,0 +1,18 @@
+flowchart LR
+  SCHED["Programador de tareas<br/>ejecución diaria"] --> CONN["Recolector de datos<br/>conector SEIA o SMA"]
+  CONN --> ROBOTS{"¿robots.txt y<br/>términos de uso OK?"}
+  ROBOTS -- "no" --> STOP["Detener y alertar<br/>revisión humana"]
+  ROBOTS -- "sí" --> FETCH["Descarga con pausas<br/>y user-agent identificable"]
+  FETCH --> HASH{"¿Documento nuevo<br/>o modificado?"}
+  HASH -- "no" --> SKIP["Registrar sin cambios"]
+  HASH -- "sí" --> BRONZE[("BRONZE · Almacén de archivos<br/>original inmutable<br/>url, fecha y hash")]
+  BRONZE --> PARSE["Lector de documentos<br/>HTML o PDF a registros"]
+  PARSE --> CONTRACT{"¿Cumple el contrato<br/>de datos?"}
+  CONTRACT -- "no" --> QUAR[("Cuarentena")]
+  QUAR --> ALERT["Alerta: posible cambio<br/>de formato en la fuente"]
+  CONTRACT -- "sí" --> SILVER[("SILVER · Base de datos<br/>datos normalizados")]
+  SILVER --> ER["Resolución de entidades<br/>ver diagrama 03"]
+  ER --> GOLD[("GOLD · Base de datos<br/>Faena, RCA, Proceso, Cargo")]
+  GOLD --> IDX["Indexación<br/>texto y vectores"]
+  GOLD --> IND["Indicadores y<br/>comparativos"]
+  GOLD --> ALR["Motor de alertas<br/>planificado"]
