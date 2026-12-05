@@ -141,8 +141,12 @@ def validate(data: object) -> list[str]:
         last = history[-1] if isinstance(history[-1], dict) else {}
         if last.get("a") != card["columna"]:
             errors.append(f"{where}: el último movimiento del historial no termina en la columna actual.")
-        if card["columna"] == "hecho" and last.get("por") != "usuario":
-            errors.append(f"{where}: solo el usuario puede mover una tarjeta a 'hecho' (human-in-the-loop).")
+        if card["columna"] == "hecho" and last.get("por") == "ia":
+            evidencia = last.get("evidencia")
+            if not isinstance(evidencia, str) or not evidencia.strip():
+                errors.append(f"{where}: un movimiento a 'hecho' hecho por la IA exige 'evidencia' (comando, resultado y rutas).")
+        elif card["columna"] == "hecho" and last.get("por") != "usuario":
+            errors.append(f"{where}: solo el usuario o la IA con 'evidencia' pueden mover una tarjeta a 'hecho'.")
         if card["columna"] == "en-progreso":
             in_progress += 1
 

@@ -39,7 +39,12 @@
 9. **Verificar en vez de suponer:** ejecutar los validadores (§6) y mostrar su salida real. Nunca decir "funciona" sin haberlo ejecutado.
 
 ### Al terminar
-10. Pasar el checklist del skill `revision` y mover la tarjeta a **"En revisión"**. **La IA nunca mueve tarjetas a "Hecho" por iniciativa propia**: solo el usuario lo hace desde el tablero, o lo pide explícitamente por texto (human-in-the-loop). El validador del kanban lo hace cumplir.
+10. Pasar el checklist del skill `revision` y mover la tarjeta a **"En revisión"**.
+    - **Mover a "Hecho":** la IA puede hacerlo **solo si** el usuario le dio permiso (2026-12-05) y la tarjeta cumple **cada criterio de aceptación con una prueba ejecutada en la sesión**. La prueba se registra en el último movimiento del historial, en el campo `"evidencia"` (comando, resultado y ruta de los archivos). Sin `evidencia`, la IA no mueve la tarjeta a "Hecho".
+    - Si un criterio no tiene prueba, la tarjeta queda en "En revisión" y se dice qué falta.
+    - El usuario puede revertir cualquier movimiento desde el tablero.
+    - Los movimientos a "Hecho" hechos por la IA se marcan con `"por": "ia"`.
+    - El validador del kanban exige `evidencia` en esos movimientos.
 11. Actualizar la documentación viva (skill `doc-viva`): diagramas, `CHANGELOG.md` y `docs/bitacora/YYYY-MM-DD.md`, siempre con la sección "Próximos pasos".
 12. Commit y push a `origin main` cuando el usuario lo apruebe o al cerrar un bloque de trabajo que el usuario pidió. Las demás acciones hacia fuera (publicar, borrar, crear repositorios) requieren confirmación.
 

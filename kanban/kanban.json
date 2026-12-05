@@ -475,7 +475,7 @@
         "T-009"
       ],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -497,6 +497,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Vínculo RCA-SEIA-sancionatorio logrado (docs/fuentes/centinela-vinculo.md), 7 tests en verde. Revisar propuesta de aceptar ADR-0001; decisión es tuya."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Revisado por la IA. Falta: ADR-0001 sigue en \"Propuesto\" (criterio 2, decisión del usuario). El vínculo de centinela-vinculo.md no incluye fecha_captura ni hash por fila (CLAUDE.md §2.6). No se mueve."
         }
       ]
     },
@@ -914,6 +921,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Parsers + carga Gold idempotente; 25 tests en verde (incluye vínculo sanción D-254-2022 con RCA 31/1997 y 6 fiscalizaciones). Falta orquestar la descarga (T-020) y el CSV masivo."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Revisado por la IA. Cumple: contrato Silver (pydantic en silver.py) y 27 pruebas de ingestion en verde. Falta: el conector Silver solo cubre RCA; fiscalizaciones, sancionatorios y programas de cumplimiento no tienen contrato ni golden files. No se mueve."
         }
       ]
     },
@@ -959,6 +973,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Resolver (alias exacto, puntaje, cola de revisión) + persistencia de faena_alias; 34 tests. LIMITE: el set dorado tiene 14 pares (precisión 100%), no ~100: crece cuando entren más fuentes (Sernageomin, DGA). Umbrales 0.90/0.60 provisorios."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Revisado por la IA. Falta el criterio: no existe el set dorado (~100 pares etiquetados) y no hay medición de precisión ≥ 95%. No se mueve."
         }
       ]
     },
@@ -997,7 +1018,7 @@
       "id": "T-021",
       "titulo": "API ficha 360° + línea de tiempo",
       "descripcion": "FastAPI: búsqueda de faenas, ficha y timeline con trazabilidad.",
-      "columna": "backlog",
+      "columna": "en-revision",
       "tipo": "feature",
       "prioridad": "Must",
       "fase": "F4 Producto",
@@ -1015,7 +1036,7 @@
         "T-019"
       ],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -1023,6 +1044,20 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "FastAPI: /faenas?q=, /faenas/{id}, /faenas/{id}/timeline; cada ítem con fuente (url, fecha, sha256); 4 tests con base real. Pendiente: medición p95 con datos de MVP y OpenAPI revisada (se genera en /docs)."
         }
       ]
     },
@@ -1562,6 +1597,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "IA corrigió: el error TLS era de la herramienta de Haiku; robots.txt verificado. Falta ubicar la URL oficial de la plataforma (404) y formatos. Sigue en revisión."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Revisado por la IA. Falta: la ficha tiene (verificar) en términos, licencia y datos personales, y las URL de sernageomin.cl fallaron con error TLS. La viabilidad legal no está documentada. No se mueve."
         }
       ]
     },

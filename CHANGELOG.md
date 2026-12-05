@@ -35,6 +35,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 - Resolución de entidades faena ↔ nombres de fuente: normalización, puntaje, cola de revisión y `faena_alias`; set dorado inicial de 14 pares (T-019).
 
+- API FastAPI: búsqueda de faenas, ficha y línea de tiempo con fuente en cada dato (T-021).
+
 ### Cambiado
 - Componentes con nombres genéricos y servicios compose descriptivos (`web-app`, `backend-api`, `database`, `file-storage`, `data-collector`, `pipeline-scheduler`, `pipeline-ui`, `telemetry-collector`, `trace-viewer`); el perfil `obs` pasa a `observability` (T-005).
 - ADR-0009 queda reemplazado por ADR-0011.

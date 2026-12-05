@@ -11,7 +11,10 @@ description: Crear, mover o actualizar tarjetas del tablero del proyecto en kanb
 
 ## Reglas
 1. **Releer siempre antes de editar:** el usuario puede haber movido tarjetas desde el tablero hace segundos. Se lee `kanban/kanban.json` justo antes de cada edición y nunca se edita desde una copia vieja en memoria.
-2. **Revisión humana:** la IA puede mover tarjetas hasta `en-revision`. Solo se registra un movimiento a `hecho` (con `"por": "usuario"`) cuando el usuario lo pidió **explícitamente en la conversación**, por ejemplo "T-005 listo" o "mueve T-005 a hecho". Nunca se infiere.
+2. **Revisión humana:** la IA puede mover tarjetas hasta `en-revision`. Un movimiento a `hecho` puede ser:
+   - De `"por": "usuario"`, cuando el usuario lo pidió explícitamente ("T-005 listo", "mueve T-005 a hecho").
+   - De `"por": "ia"`, solo si el usuario dio permiso general (2026-12-05) **y** cada criterio de aceptación tiene una prueba ejecutada en la sesión. El último movimiento debe llevar `"evidencia"` con el comando, el resultado y las rutas. Sin `evidencia`, el validador lo rechaza.
+   - Si un criterio no tiene prueba, la tarjeta queda en `en-revision`.
 3. **WIP:** no se superan `meta.wip_en_progreso` tarjetas en `en-progreso`. Si hay que iniciar otra, se pregunta cuál se pausa.
 4. **Dependencias:** no se mueve a `en-progreso` una tarjeta cuyo `depende_de` tenga tarjetas que no estén en `hecho`. Antes se avisa al usuario.
 5. **Ids:** al crear una tarjeta se usa el siguiente `T-NNN` libre (máximo existente + 1). Nunca se reutilizan ids.

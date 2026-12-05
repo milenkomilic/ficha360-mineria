@@ -11,3 +11,5 @@ pydantic
 boto3-stubs[s3]
 requests
 types-requests
+fastapi
+httpx
