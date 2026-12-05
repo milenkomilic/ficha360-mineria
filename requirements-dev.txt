@@ -1,0 +1,8 @@
+pytest
+ruff
+mypy
+pre-commit
+sqlalchemy
+alembic
+psycopg[binary]
+testcontainers

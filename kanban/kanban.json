@@ -598,7 +598,7 @@
       "id": "T-015",
       "titulo": "CI en GitHub Actions",
       "descripcion": "Pipeline: lint → tests → escaneo de secretos/dependencias.",
-      "columna": "backlog",
+      "columna": "en-revision",
       "tipo": "infra",
       "prioridad": "Must",
       "fase": "F2 Esqueleto",
@@ -620,6 +620,20 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Workflow .github/workflows/ci.yml: ruff, mypy, pytest, kanban, diagramas, gitleaks. Corrida en main en verde (27 s); falla si algún paso falla."
         }
       ]
     },
@@ -627,7 +641,7 @@
       "id": "T-016",
       "titulo": "Modelo de datos Gold + migraciones Alembic",
       "descripcion": "Tablas Titular, Faena, faena_alias, ProyectoSEIA, RCA, Fiscalizacion, ProcesoSancionatorio, Cargo, Sancion, DocumentoFuente.",
-      "columna": "backlog",
+      "columna": "en-revision",
       "tipo": "feature",
       "prioridad": "Must",
       "fase": "F2 Esqueleto",
@@ -652,6 +666,20 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Migración Alembic 0001 con 11 tablas Gold y procedencia obligatoria; 4 tests de integración con Testcontainers (upgrade, procedencia, constraint, downgrade reversible) en verde. Pendiente: modelos de la capa de aplicación (Compromiso/Componente de RCA, DepositoRelave van en fases posteriores)."
         }
       ]
     },

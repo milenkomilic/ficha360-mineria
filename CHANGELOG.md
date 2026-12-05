@@ -27,6 +27,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 - Pre-commit (gitleaks, ruff, mypy estricto, pytest, validador de kanban) y `pyproject.toml` (T-014).
 
+- Modelo Gold y migración Alembic 0001 con tests de integración (Testcontainers) y CI con build de la imagen de base (T-015, T-016).
+
 ### Cambiado
 - Componentes con nombres genéricos y servicios compose descriptivos (`web-app`, `backend-api`, `database`, `file-storage`, `data-collector`, `pipeline-scheduler`, `pipeline-ui`, `telemetry-collector`, `trace-viewer`); el perfil `obs` pasa a `observability` (T-005).
 - ADR-0009 queda reemplazado por ADR-0011.
