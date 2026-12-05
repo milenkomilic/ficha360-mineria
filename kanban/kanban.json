@@ -1948,6 +1948,58 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada tras la validación rápida"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "backlog",
+          "por": "ia",
+          "nota": "El usuario decidió no continuar el desarrollo comercial (texto del 2026-12-05); queda registrado en docs/CIERRE_DEL_PROYECTO.md. La tarjeta sigue abierta para decidir entre congelar o probar el comparador sectorial."
+        }
+      ]
+    },
+    {
+      "id": "T-043",
+      "titulo": "Documento de cierre y lecciones aprendidas",
+      "descripcion": "Contexto completo del proyecto, causas de la decisión de no continuar y reglas para la próxima iteración. Entrega: docs/CIERRE_DEL_PROYECTO.md.",
+      "columna": "en-revision",
+      "tipo": "docs",
+      "prioridad": "Must",
+      "fase": "F1 Investigación",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0001"
+      ],
+      "criterios": [
+        "Causas con evidencia enlazada",
+        "Reglas accionables para la siguiente iteración"
+      ],
+      "depende_de": [
+        "T-042"
+      ],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Pedido del usuario tras la validación rápida"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Documento escrito; cada cifra enlaza a validacion-rapida.md y a las fichas de fuente. Para tu revisión."
         }
       ]
     }

@@ -7,6 +7,8 @@ Consolida en una sola vista por faena minera la información **pública y verifi
 [![ci](https://github.com/milenkomilic/ficha360-mineria/actions/workflows/ci.yml/badge.svg)](https://github.com/milenkomilic/ficha360-mineria/actions/workflows/ci.yml)
 
 ## Estado
+> **Desarrollo comercial congelado (2026-12-05).** Se construyó el flujo completo, pero la validación mostró poca data, un competidor que ya cubre la propuesta y una licencia comercial sin resolver. Léelo en [docs/CIERRE_DEL_PROYECTO.md](docs/CIERRE_DEL_PROYECTO.md).
+
 **Fase 1 (MVP: Región de Antofagasta, cobre).** El flujo completo funciona de punta a punta para el caso Minera Centinela:
 
 | Capa | Qué hay |
@@ -94,6 +96,7 @@ ai/           reservado para el asistente de IA
 ## Documentación
 | Documento | Para qué |
 |---|---|
+| [docs/CIERRE_DEL_PROYECTO.md](docs/CIERRE_DEL_PROYECTO.md) | Contexto completo, por qué se detuvo y lecciones |
 | [RESUMEN.md](RESUMEN.md) | Vista de una página |
 | [PROYECTO_BASE.md](PROYECTO_BASE.md) | Visión, investigación, requerimientos y marco de ingeniería |
 | [CLAUDE.md](CLAUDE.md) | Reglas de trabajo con IA y cómo retomar una sesión |

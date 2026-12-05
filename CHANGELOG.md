@@ -45,6 +45,8 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 - Validación rápida del producto con datos abiertos de SNIFA y comparación con INZAI (`docs/producto/validacion-rapida.md`, `tools/analysis/`).
 
+- Documento de cierre con el contexto completo, las causas de la decisión y las reglas para la siguiente iteración (`docs/CIERRE_DEL_PROYECTO.md`).
+
 ### Cambiado
 - Componentes con nombres genéricos y servicios compose descriptivos (`web-app`, `backend-api`, `database`, `file-storage`, `data-collector`, `pipeline-scheduler`, `pipeline-ui`, `telemetry-collector`, `trace-viewer`); el perfil `obs` pasa a `observability` (T-005).
 - ADR-0009 queda reemplazado por ADR-0011.
