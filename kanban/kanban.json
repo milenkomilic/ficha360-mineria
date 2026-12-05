@@ -77,7 +77,7 @@
       "id": "T-002",
       "titulo": "Crear CLAUDE.md (ingeniería de contexto)",
       "descripcion": "Memoria del proyecto: reglas para la IA, convenciones, estructura, skills y DoD.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "docs",
       "prioridad": "Must",
       "fase": "F0 Fundaciones",
@@ -89,7 +89,7 @@
       ],
       "depende_de": [],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -104,6 +104,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Revisar si las reglas reflejan tu forma de trabajar"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Hecho"
         }
       ]
     },
@@ -157,7 +164,7 @@
       "id": "T-004",
       "titulo": "Skills propios del proyecto",
       "descripcion": "Skills: kanban, adr, spike-fuente, tdd, revision, doc-viva en .claude/skills/.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "proceso",
       "prioridad": "Must",
       "fase": "F0 Fundaciones",
@@ -170,7 +177,7 @@
         "T-003"
       ],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -185,6 +192,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Leer los 6 SKILL.md y ajustar pasos"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Hecho"
         }
       ]
     },
@@ -192,7 +206,7 @@
       "id": "T-005",
       "titulo": "Diagrama físico del sandbox local (escalable)",
       "descripcion": "Docker Compose en Windows 11 + WSL2: contenedores, puertos, volúmenes, redes y equivalentes en producción (AWS como ejemplo).",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "docs",
       "prioridad": "Must",
       "fase": "F0 Fundaciones",
@@ -211,7 +225,7 @@
       ],
       "depende_de": [],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -240,6 +254,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Nombres genéricos + glosario (nombre, servicio compose, tecnología, cuándo acudir); servicios renombrados"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Hecho"
         }
       ]
     },
@@ -284,7 +305,7 @@
       "id": "T-007",
       "titulo": "ADRs iniciales (0001–0010)",
       "descripcion": "Formalizar decisiones de producto, arquitectura, stack y proceso.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "docs",
       "prioridad": "Must",
       "fase": "F0 Fundaciones",
@@ -295,7 +316,7 @@
       ],
       "depende_de": [],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -310,6 +331,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Aceptar o comentar cada ADR en estado 'Propuesto'"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Hecho"
         }
       ]
     },
@@ -521,7 +549,7 @@
       "id": "T-013",
       "titulo": "Esqueleto monorepo + docker compose (core)",
       "descripcion": "Carpetas ingestion/api/web/ai/infra/tests; docker-compose con los servicios database (PostgreSQL + PostGIS + pgvector, imagen propia) y file-storage (MinIO), perfil core. Usar los nombres del glosario de diagrama-fisico.md.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "infra",
       "prioridad": "Must",
       "fase": "F2 Esqueleto",
@@ -541,7 +569,7 @@
         "T-005"
       ],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -563,6 +591,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Compose core levantado y healthy; extensiones postgis 3.6 y vector 0.8; S3 autenticado; puertos solo 127.0.0.1. Cambios: SeaweedFS en vez de MinIO, base 16-3.6, red dev-access (ver ADR-0008)."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Hecho"
         }
       ]
     },
@@ -570,7 +605,7 @@
       "id": "T-014",
       "titulo": "Pre-commit: ruff, mypy, gitleaks",
       "descripcion": "Hooks locales de calidad y detección de secretos.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "infra",
       "prioridad": "Must",
       "fase": "F2 Esqueleto",
@@ -583,7 +618,7 @@
         "T-013"
       ],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -605,6 +640,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "pre-commit con gitleaks, ruff, mypy estricto, pytest y validador de kanban. Probado: un secreto falso fue bloqueado por gitleaks."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Hecho"
         }
       ]
     },
@@ -612,7 +654,7 @@
       "id": "T-015",
       "titulo": "CI en GitHub Actions",
       "descripcion": "Pipeline: lint → tests → escaneo de secretos/dependencias.",
-      "columna": "en-revision",
+      "columna": "hecho",
       "tipo": "infra",
       "prioridad": "Must",
       "fase": "F2 Esqueleto",
@@ -626,7 +668,7 @@
         "T-014"
       ],
       "creada": "2026-12-04",
-      "actualizada": "2026-12-04",
+      "actualizada": "2026-12-05",
       "historial": [
         {
           "fecha": "2026-12-04",
@@ -648,6 +690,13 @@
           "a": "en-revision",
           "por": "ia",
           "nota": "Workflow .github/workflows/ci.yml: ruff, mypy, pytest, kanban, diagramas, gitleaks. Corrida en main en verde (27 s); falla si algún paso falla."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "hecho",
+          "por": "usuario",
+          "nota": "Hecho"
         }
       ]
     },
@@ -1116,7 +1165,7 @@
       "id": "T-030",
       "titulo": "Leer términos de uso y licencia de SEA y SMA",
       "descripcion": "Abrir en navegador los términos de uso, la política de datos y el robots.txt de seia.sea.gob.cl, www.sea.gob.cl y snifa.sma.gob.cl, y registrar lo que permiten.",
-      "columna": "backlog",
+      "columna": "en-revision",
       "tipo": "investigacion",
       "prioridad": "Must",
       "fase": "F1 Investigación",
@@ -1141,6 +1190,20 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada tras los spikes T-008 y T-009"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio (delegada a Haiku)"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Haiku leyó términos del e-SEIA, política de sea.gob.cl y SNIFA (citas verificadas por la IA). Pendiente a mano: seia.sea.gob.cl responde 500 y las carpetas Drive de SNIFA. Hallazgo clave: uso comercial del contenido de www.sea.gob.cl requiere permiso escrito (OIRS)."
         }
       ]
     },
@@ -1202,6 +1265,37 @@
           "a": "backlog",
           "por": "ia",
           "nota": "Creada tras los spikes T-008 y T-009"
+        }
+      ]
+    },
+    {
+      "id": "T-033",
+      "titulo": "Consultar al SEA (OIRS) por reutilización comercial de datos",
+      "descripcion": "La política de www.sea.gob.cl exige permiso escrito del SEA para copiar su contenido con fines comerciales. Redactar la consulta (la envía el usuario) sobre reutilización de datos de expedientes SEIA y SNIFA, antes de cualquier uso comercial.",
+      "columna": "backlog",
+      "tipo": "investigacion",
+      "prioridad": "Should",
+      "fase": "F1 Investigación",
+      "estimacion": "S",
+      "refs": [
+        "ADR-0001"
+      ],
+      "criterios": [
+        "Borrador de la consulta en docs/fuentes/",
+        "Respuesta del SEA/SMA registrada en las fichas"
+      ],
+      "depende_de": [
+        "T-030"
+      ],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada tras T-030: restricción de uso comercial"
         }
       ]
     }

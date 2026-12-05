@@ -3,7 +3,7 @@
 - **Organismo:** Superintendencia del Medio Ambiente (SMA)
 - **Tarjeta:** T-009 (con hallazgos de T-008)
 - **Fecha del spike:** 2026-12-04
-- **Conclusión:** **Viable con restricciones.** Accesible sin anti-bot, expone RCA, fiscalizaciones y sancionatorios con identificadores estables. Quedan por verificar términos de uso y licencia.
+- **Conclusión:** **Viable con restricciones.** Accesible sin anti-bot, expone RCA, fiscalizaciones y sancionatorios con identificadores estables. Términos de uso: no hay página específica (T-030). Licencia: no declarada en las páginas revisadas; falta revisar las carpetas de Drive.
 
 ## 1. Acceso
 | Tipo | URL probada | ¿Funciona? | Notas |
@@ -17,8 +17,14 @@
 Preferencia según el skill: los **datos abiertos masivos** (Drive) van primero; el HTML es respaldo y sirve para enriquecer.
 
 ## 2. Aspectos legales
-- **robots.txt:** `https://snifa.sma.gob.cl/robots.txt` responde 404, o sea, no declara restricciones. No es una autorización: los términos de uso están por revisar (verificar).
-- **Licencia de los datos:** (verificar)
+- **Términos de uso:** no existe una página de términos de uso para SNIFA ni para el portal SMA en las páginas revisadas (T-030, 2026-12-05). Lo que sí se encontró:
+  - Política de cookies del Portal SMA (https://portal.sma.gob.cl/index.php/politica-de-cookies/). Usa Google Analytics y Hotjar, y cookies de terceros de Google.
+  - Política General de Seguridad de la Información (PDF, https://transparencia.sma.gob.cl/doc/ssi/PoliticaGeneraldeSeguridadInformacion.pdf). Es un documento interno de la SMA sobre publicación de contenidos y responsabilidades. **No regula la reutilización de datos.**
+- **robots.txt:**
+  - `https://snifa.sma.gob.cl/robots.txt` responde 404, y `https://portal.sma.gob.cl/robots.txt` también. Un 404 significa que no hay reglas declaradas. **No es una autorización.**
+  - `https://www.sma.gob.cl/robots.txt` redirige a `portal.sma.gob.cl`.
+- **Datos abiertos** (https://snifa.sma.gob.cl/DatosAbiertos, leído en T-030). Dice: "Acceso a datos reportados por empresas y a datos de procesos de la SMA". Incluye Termoeléctricas (desde 2014), Unidades Fiscalizables e Instrumentos, y Sancionatorios históricos. **La página no declara licencia ni condiciones de reutilización.** Las carpetas de Google Drive no se han abierto, así que sus condiciones siguen pendientes.
+- **Licencia de los datos:** no declarada en las páginas revisadas. Pendiente de confirmar con la SMA o en las carpetas de Drive.
 - **Datos personales:** titulares son empresas (razón social y RUT empresarial). Los documentos de los expedientes pueden contener nombres de personas: no se descargan ni se indexan en el MVP.
 - **Frecuencia de consulta acordada:** ≥ 3 s entre requests, user-agent `ficha360-research/0.1 (personal research)`, sin credenciales ni evasión.
 

@@ -12,15 +12,27 @@
 | HTML (sitio institucional) | https://www.sea.gob.cl/robots.txt | Sí | Drupal 10. |
 | HTML | https://www.sea.gob.cl/informacion-estadistica-del-seia | Sí | Paneles interactivos con datos desde 2011. Enlace de datos descargables: (verificar). |
 | Datos abiertos | datos.gob.cl | (verificar) | La búsqueda web no encontró fichas del SEA. |
-| Vía alternativa | https://snifa.sma.gob.cl/ (sección RCA) | Sí | SNIFA enumera "Resoluciones de Calificación Ambiental" (ver `snifa.md`). |
+| Vía alternativa | https://snifa.sma.gob.cl/ (sección RCA) | Sí | SNIFA enumera "Resoluciones de Calificación Ambiental" (ver `sma-snifa.md`). |
 
 ## 2. Aspectos legales
-- **Términos de uso:** (verificar) pendiente de lectura manual.
+- **Términos de uso del e-SEIA** (leídos en https://www.sea.gob.cl/terminos-y-condiciones, T-030, 2026-12-05). Regulan el registro y uso del e-SEIA por parte de titulares. Extractos:
+  - Cláusula 12: "La información contenida en el e-SEIA es de exclusiva responsabilidad de quien la genera… el Servicio se exime de cualquier responsabilidad al momento de hacer públicos dichos documentos en los respectivos expedientes".
+  - Cláusula 14: "los datos personales que los usuarios del SEIA deban entregar al SEA, sólo serán utilizados por el SEA para los fines para los cuales hubieren sido recolectados, y podrán ser comunicados a terceros, y en particular, publicados en los respectivos expedientes de evaluación ambiental".
+  - No hay una cláusula explícita sobre scraping ni sobre reutilización de expedientes.
+- **Política de uso del sitio www.sea.gob.cl** (leída en https://www.sea.gob.cl/politicas-privacidad, T-030). Extractos:
+  - "…los/as usuarios/as… sólo podrán copiarla en su computador, para fines personales que no sean comerciales."
+  - "No se permite copiar, duplicar, emitir, adaptar o cambiar en cualquier forma… el contenido de la página web de www.sea.gob.cl para fines comerciales, a menos que haya un permiso escrito… (OIRS)."
+  - "La información proporcionada por www.sea.gob.cl siempre podrá ser referenciada por terceros, sólo si se indica en forma clara su procedencia."
+  - **Implicancia:** si el producto tiene fines comerciales, hay que pedir permiso escrito al SEA antes de publicar contenido de su sitio. Citar siempre la URL de origen.
 - **robots.txt:**
-  - `www.sea.gob.cl`: solo bloquea rutas administrativas (`/admin/`, `/search/`, `/user/...`, `/core/`). No restringe las páginas de contenido.
-  - `seia.sea.gob.cl`: no se pudo leer por la defensa anti-bot. (verificar manualmente en un navegador).
-- **Licencia de los datos:** (verificar)
-- **Datos personales:** (verificar) las fichas de proyecto incluyen nombres de titulares y representantes.
+  - `www.sea.gob.cl/robots.txt` (leído, T-030): `User-agent: *`. Bloquea rutas administrativas y de Drupal (`/admin/`, `/search/`, `/user/…`, `/core/`, `/profiles/`, `/node/add/`). No bloquea páginas de contenido.
+  - `seia.sea.gob.cl/robots.txt`: **no leído**. Responde HTTP 500, igual que la home. Pendiente de revisión manual.
+- **Términos de uso y robots de `seia.sea.gob.cl`: no leídos.** El sitio devuelve HTTP 500 desde el script, con la defensa anti-bot ya documentada en la sesión 3. No se evadió. Pendiente de revisión manual en un navegador.
+- **Licencia de los datos:** la política de `www.sea.gob.cl` dice que "Todos los derechos de las páginas de este sitio… pertenecen a este organismo público". No hay licencia abierta (tipo Creative Commons) declarada. Uso no comercial con cita de origen.
+- **Datos personales:**
+  - Cláusula 14 (arriba): los datos entregados al SEA se publican en los expedientes según el principio de transparencia.
+  - Cláusula 16 y la política de privacidad: las bases de datos de usuarios del e-SEIA están inscritas en el Registro de Bancos de Datos Personales (Ley 19.628). Los usuarios pueden acceder, rectificar y eliminar sus datos (art. 12).
+  - Las fichas de proyecto incluyen nombres de titulares y representantes, que son públicos por la cláusula 14. No se indexan personas naturales en el MVP.
 - **Frecuencia de consulta acordada:** ≥ 2 s entre requests, user-agent `ficha360-research/0.1 (personal research)`.
 
 ## 3. Estructura de los datos
