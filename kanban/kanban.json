@@ -1245,6 +1245,13 @@
           "a": "en-revision",
           "por": "usuario",
           "nota": "Decisión del usuario: se omite seia.sea.gob.cl (responde en blanco o 500 a los scripts). Queda fuera de este criterio. Términos de sea.gob.cl y SNIFA: revisados."
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-revision",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Usuario leyó seia.sea.gob.cl/robots.txt: Disallow: / (todo). Acceso automatizado excluido; ficha seia.md actualizada."
         }
       ]
     },

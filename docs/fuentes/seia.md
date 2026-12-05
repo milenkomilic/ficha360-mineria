@@ -3,7 +3,7 @@
 - **Organismo:** Servicio de Evaluación Ambiental (SEA)
 - **Tarjeta:** T-008
 - **Fecha del spike:** 2026-12-04
-- **Conclusión:** **Viable con restricciones (acceso directo bloqueado).** El buscador `seia.sea.gob.cl` tiene una defensa anti-bot y no se evade. Los proyectos y las RCA de una faena se obtienen por **SNIFA** (ver `sma-snifa.md`), que enlaza cada RCA con su `id_expediente` del SEIA.
+- **Conclusión:** **Acceso automatizado a `seia.sea.gob.cl` NO permitido** (su `robots.txt` prohíbe todo, ver §2). Los proyectos y RCA de una faena se obtienen por **SNIFA** (`sma-snifa.md`), que enlaza cada RCA con su `id_expediente` del SEIA, y por vías formales (§6).
 
 ## 1. Acceso
 | Tipo | URL probada | ¿Funciona? | Notas |
@@ -26,8 +26,8 @@
   - **Implicancia:** si el producto tiene fines comerciales, hay que pedir permiso escrito al SEA antes de publicar contenido de su sitio. Citar siempre la URL de origen.
 - **robots.txt:**
   - `www.sea.gob.cl/robots.txt` (leído, T-030): `User-agent: *`. Bloquea rutas administrativas y de Drupal (`/admin/`, `/search/`, `/user/…`, `/core/`, `/profiles/`, `/node/add/`). No bloquea páginas de contenido.
-  - `seia.sea.gob.cl/robots.txt`: **no leído**. Responde HTTP 500, igual que la home. Pendiente de revisión manual.
-- **Términos de uso y robots de `seia.sea.gob.cl`: no leídos.** El sitio devuelve HTTP 500 desde el script, con la defensa anti-bot ya documentada en la sesión 3. No se evadió. Pendiente de revisión manual en un navegador.
+  - `seia.sea.gob.cl/robots.txt` (leído a mano por el usuario en un navegador, 2026-12-05): `User-agent: *` / `Disallow: /`. **Prohíbe el rastreo automatizado de todo el sitio.** Decisión: ningún conector ni script accede a `seia.sea.gob.cl`; los enlaces `fichaPrincipal.php?id_expediente=...` se guardan solo como referencia, sin visitarlos.
+- **Términos de uso de `seia.sea.gob.cl`:** no leídos, y ya no son necesarios para decidir: el `robots.txt` basta para excluir el acceso automatizado. La consulta manual por una persona en el navegador es libre.
 - **Licencia de los datos:** la política de `www.sea.gob.cl` dice que "Todos los derechos de las páginas de este sitio… pertenecen a este organismo público". No hay licencia abierta (tipo Creative Commons) declarada. Uso no comercial con cita de origen.
 - **Datos personales:**
   - Cláusula 14 (arriba): los datos entregados al SEA se publican en los expedientes según el principio de transparencia.
