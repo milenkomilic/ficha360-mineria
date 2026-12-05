@@ -2002,6 +2002,96 @@
           "nota": "Documento escrito; cada cifra enlaza a validacion-rapida.md y a las fichas de fuente. Para tu revisión."
         }
       ]
+    },
+    {
+      "id": "T-044",
+      "titulo": "Panel con todos los datos acumulados",
+      "descripcion": "Página única con las 144 unidades mineras, sancionatorios, caso Centinela, lo construido y el cierre. Entrega: docs/panel/ y artefacto publicado.",
+      "columna": "en-revision",
+      "tipo": "docs",
+      "prioridad": "Must",
+      "fase": "F1 Investigación",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0001"
+      ],
+      "criterios": [
+        "Sin errores de consola ni desborde en celular",
+        "Cada cifra sale de los CSV de SNIFA o de la API"
+      ],
+      "depende_de": [
+        "T-043"
+      ],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Pedido del usuario: documentos finales y página con todos los datos"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Panel generado con tools/analysis/build_panel.py; Playwright sobre docs/panel/index.html: sin errores de consola y sin desborde horizontal a 400 px; capturas docs/capturas/panel-*.png revisadas; cifras del panel coinciden con tools/analysis/snifa_antofagasta.py (144 unidades, 19 sancionatorios); publicado como artefacto privado."
+        }
+      ]
+    },
+    {
+      "id": "T-045",
+      "titulo": "Actualizar documentos con el estado final y resúmenes",
+      "descripcion": "Resumen conciso en cada documento, README, RESUMEN, CLAUDE.md, ADR y fichas al día con el cierre.",
+      "columna": "en-revision",
+      "tipo": "docs",
+      "prioridad": "Must",
+      "fase": "F1 Investigación",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0001"
+      ],
+      "criterios": [
+        "Cada documento principal tiene resumen",
+        "Índice de ADR coherente con los archivos"
+      ],
+      "depende_de": [
+        "T-043"
+      ],
+      "creada": "2026-12-05",
+      "actualizada": "2026-12-05",
+      "historial": [
+        {
+          "fecha": "2026-12-05",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Pedido del usuario: documentos finales y página con todos los datos"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "backlog",
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Inicio"
+        },
+        {
+          "fecha": "2026-12-05",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Resúmenes añadidos a 14 documentos; RESUMEN.md, PROYECTO_BASE.md, CLAUDE.md, README.md, CHANGELOG.md y bitácora actualizados; índice de ADR corregido (0001 Aceptado); ruff, mypy, 49 tests, sync de diagramas y validador del kanban en verde."
+        }
+      ]
     }
   ]
 }

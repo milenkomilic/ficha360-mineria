@@ -38,7 +38,7 @@ Se construyó, de punta a punta y con datos reales, una plataforma que consolida
 | Modelo de datos Gold, migraciones y carga idempotente | Hecho |
 | Resolución de entidades con cola de revisión (set dorado de 14 pares) | Hecho, set dorado pequeño |
 | API (búsqueda, ficha, línea de tiempo) y web con demo visual | Hecho |
-| Pre-commit (gitleaks, ruff, mypy, pytest), CI en verde y 45 tests | Hecho |
+| Pre-commit (gitleaks, ruff, mypy, pytest), CI en verde y 49 tests | Hecho |
 | Fichas técnico-legales de SEIA, SNIFA, DGA y Sernageomin | Hecho (Sernageomin pendiente de URL oficial) |
 | Modelo de negocio, recorrido del servicio y validación rápida | Hecho ([docs/producto/](producto/)) |
 | Mapa, comparativo, alertas, asistente de IA, orquestación | **No se hizo** |

@@ -1,5 +1,7 @@
 # Ficha de fuente: Sernageomin — Plataforma Pública de Relaves (Catastro Nacional de Relaves 2026)
 
+> **Resumen:** Ficha provisoria de la plataforma de relaves de Sernageomin (839 depósitos según la prensa). El `robots.txt` de `www.sernageomin.cl` solo bloquea `/wp-admin/`. Falta ubicar la URL oficial (la de la prensa devolvió 404) y confirmar licencia y formatos. No se integró.
+
 - **Organismo:** Servicio Nacional de Geología y Minería (Sernageomin)
 - **Tarjeta:** T-034
 - **Fecha del spike:** 2026-12-05

@@ -1,5 +1,7 @@
 # Ficha de fuente: Dirección General de Aguas (DGA) — Derechos de agua y datos hidrológicos
 
+> **Resumen:** Ficha de la DGA (derechos de agua y datos hidrológicos). Conclusión: viable con restricciones; su `robots.txt` no bloquea los datos, la licencia no está confirmada y hay que minimizar datos personales. No se integró al producto.
+
 - **Organismo:** Dirección General de Aguas (DGA), Ministerio de Obras Públicas (MOP), Chile
 - **Tarjeta:** T-035
 - **Fecha del spike:** 2026-12-05

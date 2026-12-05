@@ -1,5 +1,7 @@
 # Validación rápida del producto (2026-12-05)
 
+> **Resumen:** Tres pruebas: la data es delgada (144 unidades mineras y 19 sancionatorios), la licencia comercial no tiene respuesta e INZAI cubre el uso corporativo. Conclusión: no hay base para un producto de pago.
+
 Prueba con tres criterios de término, definidos de antemano. Los números salen de los CSV oficiales de datos abiertos de SNIFA y se reproducen con `tools/analysis/snifa_antofagasta.py`.
 
 ## Prueba 1: ¿hay suficiente data? Resultado: delgada

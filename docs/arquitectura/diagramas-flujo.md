@@ -1,5 +1,7 @@
 # Diagramas de flujo
 
+> **Resumen:** Cuatro diagramas de flujo: datos, resolución de entidades, consulta a la IA y desarrollo. Los de datos y resolución de entidades se implementaron; el de consulta a la IA no. Las fuentes están en `docs/arquitectura/diagramas/*.mmd`.
+
 > **Estado:** diseño.
 > **Fuentes:** los archivos `diagramas/*.mmd` (uno por diagrama). Edítalos y ejecuta `python tools/diagramas/sync.py` para actualizar este documento.
 > **Cómo verlos:**

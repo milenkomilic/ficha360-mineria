@@ -1,5 +1,7 @@
 # Centinela: vínculo RCA ↔ SEIA ↔ sancionatorio (T-010)
 
+> **Resumen:** Une las RCA de Minera Centinela (unidad SNIFA 11667) con su expediente SEIA y con el sancionatorio D-254-2022 (809 UTA, pagada), que infringe la RCA 31/1997 (El Tesoro). Generado con `ingestion/snifa/link_unit.py` desde archivos capturados el 2026-12-04.
+
 Generado con `python -m ingestion.snifa.link_unit` a partir de los fixtures de `tests/fixtures/snifa/` (captura 2026-12-04, fuente: SNIFA, unidad fiscalizable 11667).
 
 **Resultado clave:** el sancionatorio `D-254-2022` (multa 809 UTA, pagada, término 2026-01-13) se vincula a la **RCA 31/1997 "El Tesoro"**, que SNIFA ya lista bajo la unidad Minera Centinela. La cadena **faena → RCA → expediente SEIA → sancionatorio** es trazable con datos públicos de una sola fuente.

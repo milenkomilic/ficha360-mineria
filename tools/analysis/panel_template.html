@@ -1,0 +1,318 @@
+<title>Panel Ficha 360</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky tab bar over one full-width column; summary first, detail below; data tables and the map scroll inside their own boxes. */
+:root {
+  --bg: #f2f4f1; --surface: #ffffff; --ink: #16221f; --muted: #5b6b66; --line: #d9dfdb;
+  --accent: #0e6a63; --accent-soft: #d9ece9;
+  --rca: #0e6a63; --insp: #a37a14; --sanc: #b3261e; --ok: #2f7d3b;
+  --font-display: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1816; --surface: #17231f; --ink: #e5eeea; --muted: #94a8a1; --line: #2a3b36;
+    --accent: #4fc2b6; --accent-soft: #19332f; --rca: #4fc2b6; --insp: #d9b24a; --sanc: #ff7a6e; --ok: #6fcf7d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1816; --surface: #17231f; --ink: #e5eeea; --muted: #94a8a1; --line: #2a3b36;
+  --accent: #4fc2b6; --accent-soft: #19332f; --rca: #4fc2b6; --insp: #d9b24a; --sanc: #ff7a6e; --ok: #6fcf7d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.55 var(--font-body); padding-block: 0 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: var(--accent); }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(28px, 5vw, 44px); font-weight: 800; }
+h2 { font-size: 22px; font-weight: 800; margin: 28px 0 10px; }
+h3 { font-size: 16px; font-weight: 600; margin: 0 0 6px; }
+.wrap { max-width: 1080px; margin: 0 auto; }
+.mono, td.n, .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 8px max(16px, env(safe-area-inset-left, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+nav { display: flex; gap: 4px; overflow-x: auto; }
+nav a { white-space: nowrap; padding: 7px 12px; border-radius: 999px; text-decoration: none; color: var(--muted); font-weight: 500; }
+nav a[aria-current="page"] { background: var(--accent); color: var(--bg); }
+nav a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+section[hidden] { display: none; }
+.hero { padding: 24px 0 8px; }
+.verdict { display: grid; gap: 4px; border: 1px solid var(--line); border-left: 6px solid var(--sanc); background: var(--surface); padding: 14px 16px; border-radius: 6px; margin: 14px 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+.tile { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; min-width: 0; }
+.tile .num { font-size: 30px; font-weight: 500; line-height: 1.05; display: block; }
+.tile span.l { font-size: 13px; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px; min-width: 0; }
+.scroll { overflow-x: auto; }
+.tall { max-height: 560px; overflow: auto; }
+.tall th { position: sticky; top: 0; background: var(--surface); }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th button { all: inherit; cursor: pointer; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; }
+tr.sel td { background: var(--accent-soft); }
+.chip { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+.chip.sanc { color: var(--sanc); border-color: var(--sanc); } .chip.ok { color: var(--ok); border-color: var(--ok); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; align-items: center; }
+input[type=search], select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); min-width: 0; }
+input[type=search] { flex: 1 1 200px; }
+label.chk { display: inline-flex; gap: 6px; align-items: center; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); }
+.k { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: baseline; }
+svg { max-width: 100%; height: auto; }
+svg text { fill: var(--muted); font: 11px var(--font-mono); }
+.detail { margin-top: 10px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin-top: 10px; }
+.steps div { border-top: 3px solid var(--sanc); padding-top: 6px; }
+.big { font: 600 20px var(--font-display); }
+pre.mermaid { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; overflow-x: auto; }
+ul.clean { padding-left: 18px; margin: 6px 0; } ul.clean li { margin: 4px 0; }
+.gate { display: grid; grid-template-columns: 1fr; gap: 2px; }
+footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) { nav a { transition: background .15s; } }
+</style>
+
+<div class="wrap">
+<header class="top"><nav id="nav" aria-label="Secciones"></nav></header>
+
+<section id="s-resumen" data-tab="resumen">
+  <div class="hero">
+    <div class="muted small mono" id="built"></div>
+    <h1>Ficha 360° de Cumplimiento por Faena</h1>
+    <p class="muted" style="max-width:62ch">Plataforma de datos públicos de fiscalización ambiental minera, construida de punta a punta con datos reales de la SMA. El desarrollo comercial quedó congelado el 5 de diciembre de 2026. Esta página reúne todo lo acumulado.</p>
+  </div>
+  <div class="verdict"><strong>Veredicto</strong><span>Funciona como prototipo y portafolio. Como producto de pago no hay base hoy: la data es delgada, INZAI ya cubre el uso corporativo y el uso comercial de los datos no está autorizado.</span></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="grid2">
+    <div class="panel"><h3>Fiscalizaciones por año (minería, Antofagasta)</h3><div id="c-years"></div><div class="muted small">Fuente: datos abiertos de SNIFA (Fiscalizaciones.csv). 2026 parcial.</div></div>
+    <div class="panel"><h3>Faenas con más actividad pública</h3><div id="c-top"></div><div class="muted small">RCA más fiscalizaciones. Datos abiertos de SNIFA.</div></div>
+  </div>
+  <h2>Qué tan delgada es la data</h2>
+  <div class="panel scroll"><table id="t-funnel"></table></div>
+</section>
+
+<section id="s-faenas" data-tab="faenas" hidden>
+  <h2>Las 144 unidades mineras de Antofagasta</h2>
+  <p class="muted">Cada punto es una unidad fiscalizable ubicada por sus coordenadas oficiales. No hay mapa base: la posición es la latitud y la longitud reales.</p>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Buscar por nombre o comuna" aria-label="Buscar por nombre o comuna">
+    <select id="kind" aria-label="Tipo de unidad"></select>
+    <label class="chk"><input type="checkbox" id="onlyAct"> Solo con fiscalizaciones o sanciones</label>
+  </div>
+  <div class="grid2">
+    <div class="panel"><div id="map"></div>
+      <div class="legend"><span><i class="k" style="background:var(--rca)"></i>Unidad (tamaño: RCA)</span><span><i class="k" style="background:var(--sanc)"></i>Con sancionatorio</span><span id="count"></span></div></div>
+    <div class="panel"><h3>Detalle</h3><div id="detail" class="detail muted">Elige una unidad en el mapa o en la tabla.</div></div>
+  </div>
+  <div class="panel scroll tall" style="margin-top:14px"><table id="t-units"></table></div>
+</section>
+
+<section id="s-sanciones" data-tab="sanciones" hidden>
+  <h2>Procedimientos sancionatorios</h2>
+  <p class="muted">Los 19 procedimientos de SNIFA para unidades mineras de Antofagasta. La multa total de los terminados con sanción es de <span class="mono" id="fineTotal"></span> UTA.</p>
+  <div class="panel scroll"><table id="t-sanc"></table></div>
+</section>
+
+<section id="s-centinela" data-tab="centinela" hidden>
+  <h2>Caso testigo: Minera Centinela</h2>
+  <p class="muted">La única faena cargada con detalle completo en la base de datos. Cada hecho enlaza a su ficha oficial.</p>
+  <div class="tiles" id="c-tiles"></div>
+  <div class="panel scroll"><div id="c-timeline"></div><div class="legend"><span><i class="k" style="background:var(--rca)"></i>RCA</span><span><i class="k" style="background:var(--insp)"></i>Fiscalización</span><span><i class="k" style="background:var(--sanc)"></i>Sancionatorio</span></div></div>
+  <h2>La historia de la multa</h2>
+  <div class="panel" id="c-story"></div>
+  <h2>Resoluciones de calificación ambiental</h2>
+  <div class="panel scroll"><table id="t-rca"></table></div>
+</section>
+
+<section id="s-proyecto" data-tab="proyecto" hidden>
+  <h2>Qué se construyó</h2>
+  <div class="tiles" id="p-tiles"></div>
+  <div class="panel scroll"><table id="t-built"></table></div>
+  <h2>Cómo fluye el dato</h2>
+  <pre class="mermaid">flowchart LR
+  A["SNIFA (SMA)<br/>datos abiertos y fichas"] --> B["Recolector<br/>con pausas"]
+  B --> C[("Bronze<br/>originales con hash")]
+  C --> D["Silver<br/>contrato y cuarentena"]
+  D --> E[("Gold<br/>faena, RCA, sanciones<br/>con fuente")]
+  E --> F["API"]
+  F --> G["Web: ficha 360°"]</pre>
+  <h2>Estado del tablero</h2>
+  <div class="panel scroll"><table id="t-board"></table></div>
+</section>
+
+<section id="s-cierre" data-tab="cierre" hidden>
+  <h2>Por qué se decidió no continuar</h2>
+  <div class="panel scroll"><table id="t-why"></table></div>
+  <h2>Lo que sí queda</h2>
+  <ul class="clean"><li>Un pipeline ético con trazabilidad completa (Bronze, Silver y Gold), listo para reutilizar.</li><li>Un tablero con revisión humana obligatoria y un validador que exige evidencia.</li><li>Fichas técnico-legales de cuatro fuentes públicas.</li><li>Una apuesta abierta sin validar: un comparador sectorial para analistas de inversión, aseguradoras y periodistas (tarjeta T-042).</li></ul>
+  <h2>Cuatro puertas antes de construir</h2>
+  <div class="grid2" id="gates"></div>
+  <h2>Lecciones</h2>
+  <ul class="clean" id="lessons"></ul>
+  <footer>Datos: Superintendencia del Medio Ambiente (SNIFA), datos abiertos, capturados el 2026-12-05; uso comercial pendiente de autorización. Detalle completo en <span class="mono">docs/CIERRE_DEL_PROYECTO.md</span> del repositorio.</footer>
+</section>
+</div>
+
+<script>
+const D = /*__DATA__*/null;
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Number(n).toLocaleString("es-CL");
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const TABS = [["resumen", "Resumen"], ["faenas", "Faenas"], ["sanciones", "Sanciones"], ["centinela", "Caso Centinela"], ["proyecto", "Proyecto"], ["cierre", "Cierre"]];
+const U = D.units, P = D.proceedings, C = D.centinela, J = D.project;
+const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`;
+
+/* ---------- navigation ---------- */
+function show(tab) {
+  if (!TABS.some((t) => t[0] === tab)) tab = "resumen";
+  document.querySelectorAll("section[data-tab]").forEach((s) => (s.hidden = s.dataset.tab !== tab));
+  $("nav").querySelectorAll("a").forEach((a) => (a.getAttribute("href") === "#" + tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  window.scrollTo(0, 0);
+}
+$("nav").innerHTML = TABS.map(([k, l]) => `<a href="#${k}">${l}</a>`).join("");
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+/* ---------- helpers: charts ---------- */
+function bars(el, rows, color, w = 520) {
+  const max = Math.max(...rows.map((r) => r[1]), 1), h = rows.length * 24 + 8, L = 150;
+  el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Gráfico de barras">` + rows.map((r, i) => {
+    const bw = ((w - L - 50) * r[1]) / max;
+    return `<text x="${L - 8}" y="${i * 24 + 17}" text-anchor="end">${esc(String(r[0]).slice(0, 22))}</text><rect x="${L}" y="${i * 24 + 5}" width="${Math.max(bw, 2)}" height="16" rx="2" style="fill:${color}"><title>${esc(r[0])}: ${r[1]}</title></rect><text x="${L + bw + 6}" y="${i * 24 + 17}">${r[1]}</text>`;
+  }).join("") + "</svg>";
+}
+function columns(el, rows, color) {
+  const w = 520, h = 190, max = Math.max(...rows.map((r) => r[1]), 1), bw = (w - 40) / rows.length;
+  el.innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Fiscalizaciones por año">` +
+    [0, 0.5, 1].map((f) => `<line x1="30" x2="${w}" y1="${150 - 130 * f}" y2="${150 - 130 * f}" style="stroke:var(--line)"/><text x="26" y="${154 - 130 * f}" text-anchor="end">${Math.round(max * f)}</text>`).join("") +
+    rows.map((r, i) => { const bh = (130 * r[1]) / max; return `<rect x="${34 + i * bw}" y="${150 - bh}" width="${bw - 6}" height="${bh}" rx="2" style="fill:${color}"><title>${r[0]}: ${r[1]}</title></rect><text x="${34 + i * bw + (bw - 6) / 2}" y="170" text-anchor="middle">${String(r[0]).slice(2)}</text>`; }).join("") + "</svg>";
+}
+
+/* ---------- Resumen ---------- */
+$("built").textContent = "Actualizado " + J.built + " · datos SNIFA capturados el 2026-12-05";
+const withF = U.filter((u) => u.fisc).length, withR = U.filter((u) => u.rca).length, withS = U.filter((u) => u.sanc).length;
+const rich = U.filter((u) => u.rca >= 5 && u.fisc >= 3).length;
+const fineTotal = P.reduce((s, p) => s + p.fine_uta, 0);
+const tile = (n, l) => `<div class="tile"><span class="num">${n}</span><span class="l">${l}</span></div>`;
+$("tiles").innerHTML = tile(fmt(D.chile_units), "unidades fiscalizables en Chile (todas las industrias)") + tile(U.length, "unidades mineras en Antofagasta") + tile(fmt(U.reduce((s, u) => s + u.rca, 0)), "RCA en esas unidades") + tile(fmt(U.reduce((s, u) => s + u.fisc, 0)), "fiscalizaciones") + tile(P.length, "procedimientos sancionatorios") + tile(fmt(fineTotal), "UTA en multas registradas");
+columns($("c-years"), D.fisc_by_year, "var(--insp)");
+bars($("c-top"), U.slice(0, 10).map((u) => [u.name, u.rca + u.fisc]), "var(--accent)");
+$("t-funnel").innerHTML = "<thead><tr><th>Medida</th><th class='n'>Cantidad</th><th class='n'>% de las 144</th></tr></thead><tbody>" + [
+  ["Unidades mineras en Antofagasta", U.length], ["Con al menos una RCA", withR], ["Con fiscalizaciones", withF], ["Con algún sancionatorio", withS], ["Fichas con datos ricos (5 o más RCA y 3 o más fiscalizaciones)", rich],
+].map(([l, n]) => `<tr><td>${l}</td><td class="n">${n}</td><td class="n">${Math.round((100 * n) / U.length)}%</td></tr>`).join("") + "</tbody>";
+
+/* ---------- Faenas ---------- */
+let selected = null, sortKey = "act", sortDir = -1;
+const kinds = ["Todos los tipos", ...[...new Set(U.map((u) => u.kind))].sort()];
+$("kind").innerHTML = kinds.map((k, i) => `<option value="${i ? esc(k) : ""}">${esc(k)}</option>`).join("");
+const act = (u) => u.rca + u.fisc;
+function filtered() {
+  const q = $("q").value.trim().toLowerCase(), k = $("kind").value, only = $("onlyAct").checked;
+  return U.filter((u) => (!q || (u.name + " " + u.comuna).toLowerCase().includes(q)) && (!k || u.kind === k) && (!only || u.fisc || u.sanc));
+}
+function map(list) {
+  const W = 420, H = 520, lonMin = -71, lonMax = -67.2, latMin = -26.2, latMax = -21.3;
+  const sx = (lo) => 36 + ((lo - lonMin) / (lonMax - lonMin)) * (W - 50), sy = (la) => 16 + ((latMax - la) / (latMax - latMin)) * (H - 40);
+  let g = "";
+  [-70, -69, -68].forEach((lo) => (g += `<line x1="${sx(lo)}" x2="${sx(lo)}" y1="10" y2="${H - 24}" style="stroke:var(--line)"/><text x="${sx(lo)}" y="${H - 8}" text-anchor="middle">${lo}°</text>`));
+  [-22, -23, -24, -25, -26].forEach((la) => (g += `<line x1="30" x2="${W}" y1="${sy(la)}" y2="${sy(la)}" style="stroke:var(--line)"/><text x="26" y="${sy(la) + 4}" text-anchor="end">${la}°</text>`));
+  const dots = list.filter((u) => u.lat && u.lon).sort((a, b) => b.rca - a.rca).map((u) => {
+    const r = 3 + Math.sqrt(u.rca) * 1.6, on = selected === u.id;
+    return `<circle data-id="${u.id}" cx="${sx(u.lon)}" cy="${sy(u.lat)}" r="${r.toFixed(1)}" tabindex="0" style="fill:${u.sanc ? "var(--sanc)" : "var(--rca)"};fill-opacity:.55;stroke:${on ? "var(--ink)" : u.sanc ? "var(--sanc)" : "var(--rca)"};stroke-width:${on ? 3 : 1.2};cursor:pointer"><title>${esc(u.name)} · ${u.rca} RCA · ${u.fisc} fisc.</title></circle>`;
+  }).join("");
+  $("map").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ubicación de las unidades mineras">${g}${dots}</svg>`;
+  $("map").querySelectorAll("circle").forEach((c) => { const pick = () => select(c.dataset.id); c.addEventListener("click", pick); c.addEventListener("keydown", (e) => { if (e.key === "Enter") pick(); }); });
+}
+function table(list) {
+  const cols = [["name", "Unidad"], ["comuna", "Comuna"], ["kind", "Tipo"], ["rca", "RCA", 1], ["fisc", "Fisc.", 1], ["last_fisc", "Última fisc.", 1], ["sanc", "Sanc.", 1], ["fine_uta", "Multa UTA", 1]];
+  const val = (u, k) => (k === "act" ? act(u) : u[k] ?? -1);
+  const rows = [...list].sort((a, b) => { const x = val(a, sortKey), y = val(b, sortKey); return (typeof x === "string" ? x.localeCompare(y) : x - y) * sortDir; });
+  $("t-units").innerHTML = "<thead><tr>" + cols.map(([k, l, n]) => `<th class="${n ? "n" : ""}"><button data-k="${k}" aria-label="Ordenar por ${l}">${l}${sortKey === k ? (sortDir > 0 ? " ▲" : " ▼") : ""}</button></th>`).join("") + "</tr></thead><tbody>" +
+    rows.map((u) => `<tr data-id="${u.id}" class="${selected === u.id ? "sel" : ""}"><td>${esc(u.name)}</td><td>${esc(u.comuna)}</td><td>${esc(u.kind)}</td><td class="n">${u.rca}</td><td class="n">${u.fisc}</td><td class="n">${u.last_fisc ?? "—"}</td><td class="n">${u.sanc}</td><td class="n">${u.fine_uta ? fmt(u.fine_uta) : "—"}</td></tr>`).join("") + "</tbody>";
+  $("t-units").querySelectorAll("th button").forEach((b) => b.addEventListener("click", () => { sortDir = sortKey === b.dataset.k ? -sortDir : -1; sortKey = b.dataset.k; render(); }));
+  $("t-units").querySelectorAll("tbody tr").forEach((r) => r.addEventListener("click", () => select(r.dataset.id)));
+}
+function select(id) { selected = id; render(); }
+function detail() {
+  const u = U.find((x) => x.id === selected);
+  if (!u) { $("detail").innerHTML = "Elige una unidad en el mapa o en la tabla."; $("detail").className = "detail muted"; return; }
+  $("detail").className = "detail";
+  const ps = P.filter((p) => p.unit_id === u.id);
+  $("detail").innerHTML = `<div class="big">${esc(u.name)}</div><div class="muted">${esc(u.comuna)} · ${esc(u.kind)}</div>
+   <div class="tiles"><div class="tile"><span class="num">${u.rca}</span><span class="l">RCA</span></div><div class="tile"><span class="num">${u.fisc}</span><span class="l">fiscalizaciones${u.last_fisc ? " (última " + u.last_fisc + ")" : ""}</span></div><div class="tile"><span class="num">${u.sanc}</span><span class="l">sancionatorios</span></div></div>
+   ${ps.map((p) => `<p class="small"><span class="chip sanc">${esc(p.status)}</span> ${esc(p.expediente)} · ${p.fine_uta ? fmt(p.fine_uta) + " UTA · " : ""}${link(p.url, "fuente")}</p>`).join("")}
+   <p>${link(u.url, "Ficha oficial en SNIFA")}</p>`;
+}
+function render() { const l = filtered(); $("count").textContent = l.length + " de " + U.length + " unidades"; map(l); table(l); detail(); }
+["q", "kind", "onlyAct"].forEach((id) => $(id).addEventListener("input", render));
+
+/* ---------- Sanciones ---------- */
+$("fineTotal").textContent = fmt(fineTotal);
+const dmy = (s) => (s ? s.split("-").reverse().join("-") : "—");
+$("t-sanc").innerHTML = "<thead><tr><th>Unidad</th><th>Expediente</th><th>Estado</th><th>Inicio</th><th>Término</th><th class='n'>Multa UTA</th><th>Fuente</th></tr></thead><tbody>" +
+  P.map((p) => `<tr><td>${esc(p.unit)}</td><td class="mono">${esc(p.expediente)}</td><td><span class="chip ${p.status.startsWith("Terminado - Sanci") ? "sanc" : ""}">${esc(p.status)}</span></td><td class="mono">${dmy(p.start)}</td><td class="mono">${dmy(p.end)}</td><td class="n">${p.fine_uta ? fmt(p.fine_uta) : "—"}</td><td>${link(p.url, "SNIFA")}</td></tr>`).join("") + "</tbody>";
+
+/* ---------- Centinela ---------- */
+const F = C.ficha, TL = C.timeline;
+$("c-tiles").innerHTML = tile(F.rcas.length, "RCA aprobadas") + tile(F.inspections.length, "fiscalizaciones") + tile(F.proceedings.length, "sancionatorio") + tile(fmt(F.proceedings.reduce((s, p) => s + (p.fine_utas || 0), 0)), "UTA en multas");
+(function timeline() {
+  const W = 960, left = 120, t = TL.map((e) => Date.parse(e.date)), min = Math.min(...t), max = Math.max(...t);
+  const x = (v) => left + ((v - min) / (max - min)) * (W - left - 24), lane = { rca: 0, inspection: 1, sanction_start: 2, sanction_end: 2 }, col = { rca: "var(--rca)", inspection: "var(--insp)", sanction_start: "var(--sanc)", sanction_end: "var(--sanc)" };
+  const y0 = new Date(min).getUTCFullYear(), y1 = new Date(max).getUTCFullYear();
+  let s = `<svg viewBox="0 0 ${W} 190" style="min-width:640px" role="img" aria-label="Línea de tiempo de Minera Centinela a escala">`;
+  ["RCA aprobadas", "Fiscalizaciones", "Sancionatorio"].forEach((l, i) => (s += `<text x="0" y="${40 + i * 44}">${l}</text><line x1="${left}" x2="${W - 24}" y1="${36 + i * 44}" y2="${36 + i * 44}" style="stroke:var(--line)"/>`));
+  const a = TL.find((e) => e.type === "sanction_start"), b = TL.find((e) => e.type === "sanction_end");
+  if (a && b) s += `<rect x="${x(Date.parse(a.date))}" y="${36 + 88 - 7}" width="${x(Date.parse(b.date)) - x(Date.parse(a.date))}" height="14" rx="7" style="fill:var(--sanc);fill-opacity:.25"/>`;
+  TL.forEach((e) => (s += `<circle cx="${x(Date.parse(e.date))}" cy="${36 + lane[e.type] * 44}" r="${e.type === "rca" ? 5 : 6.5}" style="fill:${col[e.type]};stroke:var(--surface);stroke-width:2"><title>${esc(e.date.slice(0, 10) + " · " + e.label)}</title></circle>`));
+  for (let y = y0; y <= y1; y += 5) s += `<text x="${x(Date.UTC(y, 0, 1))}" y="176" text-anchor="middle">${y}</text>`;
+  $("c-timeline").innerHTML = s + "</svg>";
+})();
+const pr = F.proceedings[0], days = pr.started_on && pr.ended_on ? Math.round((Date.parse(pr.ended_on) - Date.parse(pr.started_on)) / 864e5) : null;
+$("c-story").innerHTML = `<strong class="mono">${esc(pr.expediente)}</strong> · ${link(pr.fuente.url, "fuente · capturada " + pr.fuente.captured_at.slice(0, 10))}
+ <div class="steps"><div><div class="muted small">Se formulan cargos</div><div class="big">${dmy(pr.started_on)}</div></div><div><div class="muted small">Qué se incumplió</div><div class="big">RCA ${esc(pr.infringed_rcas.join(", "))}</div></div><div><div class="muted small">Duración</div><div class="big">${days === null ? "en curso" : fmt(days) + " días"}</div></div><div><div class="muted small">Resultado</div><div class="big">${esc(pr.status)} · ${pr.fine_utas} UTA${pr.paid ? " · pagada" : ""}</div></div></div>
+ <p class="muted small">La RCA 31/1997 corresponde al proyecto El Tesoro; el monitoreo hídrico incumplido estaba en su estudio de impacto ambiental.</p>`;
+$("t-rca").innerHTML = "<thead><tr><th>RCA</th><th>Proyecto</th><th>Expediente SEIA</th><th>Fuente</th></tr></thead><tbody>" + F.rcas.map((r) => `<tr><td class="mono">${esc(r.rca)}</td><td>${esc(r.name)}</td><td class="mono">${esc(r.seia_expediente_id)}</td><td>${link(r.fuente.url, "SNIFA")}</td></tr>`).join("") + "</tbody>";
+
+/* ---------- Proyecto ---------- */
+const colName = { hecho: "Hecho", "en-revision": "En revisión", backlog: "Backlog", "en-progreso": "En progreso", "por-hacer": "Por hacer" };
+$("p-tiles").innerHTML = tile(J.cards_total, "tarjetas en el tablero") + tile(J.commits, "commits") + tile(J.tests ?? "—", "tests") + tile(J.adr, "decisiones de arquitectura (ADR)");
+$("t-built").innerHTML = "<thead><tr><th>Entregable</th><th>Estado</th></tr></thead><tbody>" + [
+  ["Documento base, resumen y ADR", "Hecho"], ["Diagramas físico y de flujo (6)", "Hecho"], ["Tablero kanban con revisión humana", "Hecho"], ["Docker: base de datos y almacén de archivos", "Hecho"],
+  ["Conector SNIFA con Bronze, Silver y cuarentena", "Hecho"], ["Modelo Gold con migraciones y carga idempotente", "Hecho"], ["Resolución de entidades (set dorado de 14 pares)", "Hecho, set pequeño"],
+  ["API y web con demo visual", "Hecho"], ["Pre-commit, CI y " + (J.tests ?? "varios") + " tests", "Hecho"], ["Fichas técnico-legales de SEIA, SNIFA, DGA, Sernageomin", "Hecho (Sernageomin pendiente de URL)"], ["Mapa, comparativo, alertas, asistente de IA, orquestación", "No se hizo"],
+].map(([a, b]) => `<tr><td>${a}</td><td><span class="chip ${b === "No se hizo" ? "sanc" : "ok"}">${b}</span></td></tr>`).join("") + "</tbody>";
+$("t-board").innerHTML = "<thead><tr><th>Columna</th><th class='n'>Tarjetas</th></tr></thead><tbody>" + Object.entries(J.cards).map(([k, v]) => `<tr><td>${colName[k] || k}</td><td class="n">${v}</td></tr>`).join("") + "</tbody>";
+
+/* ---------- Cierre ---------- */
+$("t-why").innerHTML = "<thead><tr><th>Causa</th><th>Evidencia</th><th>Debió saberse</th></tr></thead><tbody>" + [
+  ["Poca data", "144 unidades mineras, 19 sancionatorios y 17 fichas ricas", "Semana 1: bastaba descargar y contar"],
+  ["Un competidor ya cubre la propuesta", "INZAI: SIGSA (compromisos de RCA, alertas, mapas) y PIA (SEIA y SNIFA con IA); el SEA lanzó buscador con IA gratis", "Semana 1: leer su página"],
+  ["Uso comercial sin autorización", "El SEA exige permiso escrito; SNIFA no declara licencia", "Antes de elegir el producto"],
+  ["La fuente principal no es automatizable", "El robots.txt del SEIA dice Disallow: /", "Antes de la arquitectura"],
+  ["Nadie ha demostrado que pague", "Las personas proxy muestran dolores, no disposición a pagar", "Nunca se midió"],
+].map((r) => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("") + "</tbody>";
+$("gates").innerHTML = [
+  ["1. Demanda", "Tres señales públicas de que alguien paga. Si no hay ninguna, se detiene."],
+  ["2. Competencia", "Leer la página oficial de tres competidores y anotar qué cubren."],
+  ["3. Datos", "Para cada fuente: robots.txt, términos, licencia y una descarga real con conteo."],
+  ["4. Valor", "Un prototipo desechable con datos reales. Si lo que muestra ya está en la fuente original, se detiene."],
+].map(([t, d]) => `<div class="panel gate"><h3>${t}</h3><span>${d}</span></div>`).join("");
+$("lessons").innerHTML = [
+  "Un puntaje sin evidencia es una opinión: la matriz inicial dio 5 de 5 a la disponibilidad de datos sin haber descargado nada.",
+  "Toda afirmación sobre un competidor cita una página abierta ese día.",
+  "Primero un corte vertical mínimo con datos reales; la arquitectura viene después.",
+  "Los criterios de término se escriben el día 1, no cuando alguien pregunta si vale la pena.",
+  "Todo lo que entrega un modelo delegado se verifica antes de aceptarlo.",
+].map((l) => `<li>${l}</li>`).join("");
+
+/* ---------- start ---------- */
+render();
+show(location.hash.slice(1));
+</script>

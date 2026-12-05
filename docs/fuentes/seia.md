@@ -1,5 +1,7 @@
 # Ficha de fuente: SEIA (Servicio de Evaluación de Impacto Ambiental)
 
+> **Resumen:** El acceso automatizado al SEIA no está permitido: `seia.sea.gob.cl/robots.txt` dice `Disallow: /` (leído a mano por el usuario el 2026-12-05). Las RCA y sus expedientes se obtienen por SNIFA; los documentos, de forma manual o por solicitud formal (Ley 20.285).
+
 - **Organismo:** Servicio de Evaluación Ambiental (SEA)
 - **Tarjeta:** T-008
 - **Fecha del spike:** 2026-12-04

@@ -1,6 +1,9 @@
 # Inteligencia Minera con Datos Públicos — Documento Base del Proyecto
 
-> **Versión:** v0.2 · **Fecha:** 2026-12-04 · **Fase actual:** Descubrimiento → definición del MVP
+> **Versión:** v0.3 (cierre) · **Fecha:** 2026-12-05 · **Estado:** desarrollo comercial congelado
+> **Este documento conserva la investigación y el marco originales.** Las secciones 0 a 4 describen lo que se planificó el 2026-12-04, antes de validar. El resultado real está en [`docs/CIERRE_DEL_PROYECTO.md`](docs/CIERRE_DEL_PROYECTO.md).
+>
+> **Resumen final:** se construyó el flujo completo con datos reales de SNIFA (Bronze, Silver, Gold, API y web). Al validar, la data resultó delgada (144 unidades mineras en Antofagasta, 19 sancionatorios), INZAI ya cubre el uso corporativo y el uso comercial no está autorizado. La matriz de la sección 2 puntuó la disponibilidad de datos sin medirla: es el error principal.
 > **Tipo de proyecto:** personal, basado en investigación documental, sin acceso a usuarios ni a faenas.
 > **Versión anterior:** [`docs/historial/PROYECTO_BASE_v1.md`](docs/historial/PROYECTO_BASE_v1.md)
 

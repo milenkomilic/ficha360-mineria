@@ -1,5 +1,7 @@
 # Diagrama físico — Sandbox local (escalable a producción)
 
+> **Resumen:** Sandbox local en Docker Compose (WSL2) con un glosario de nombres genéricos por componente y su equivalente en producción (ejemplos AWS). Hoy solo corren `database` y `file-storage`; el resto está diseñado.
+
 > **Estado:** diseño aprobado para construir. Todavía no hay contenedores levantados; se crean en la tarjeta T-013 y siguientes.
 > **Fuente del diagrama:** `diagramas/01-fisico-local.mmd`. Edita ese archivo y luego ejecuta `python tools/diagramas/sync.py`.
 > **Relacionado:** ADR-0002, ADR-0003, ADR-0004, ADR-0005 y ADR-0008.

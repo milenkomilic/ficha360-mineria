@@ -1,5 +1,7 @@
 # Cómo funciona el servicio
 
+> **Resumen:** Recorrido de punta a punta del servicio con cada paso marcado Hoy o Planificado. Hoy funcionan buscar una faena, abrir su ficha y ver la fuente de cada dato.
+
 Recorrido de punta a punta, de la fuente pública al cliente. Marca qué existe hoy y qué está planificado.
 
 <!-- diagrama:06-experiencia-servicio.mmd -->

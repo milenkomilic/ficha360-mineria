@@ -14,7 +14,8 @@
 
 - Es un proyecto personal basado en investigación documental. **No hay acceso a usuarios ni a faenas.** La validación se hace con evidencia pública, personas proxy y casos testigo (backtesting).
 - El usuario está aprendiendo: hay que explicar en lenguaje simple y usar los nombres genéricos de los componentes (glosario en `docs/arquitectura/diagrama-fisico.md` §1).
-- MVP: Región de Antofagasta, 20 a 30 faenas de cobre. Fuentes de la fase 1: SEIA + SMA.
+- MVP: Región de Antofagasta, 20 a 30 faenas de cobre. Fuente automatizada: SNIFA (SMA). El SEIA no se consulta de forma automática (`robots.txt` con `Disallow: /`).
+- **Estado (2026-12-05): desarrollo comercial congelado.** Contexto y lecciones en `docs/CIERRE_DEL_PROYECTO.md`. Antes de construir algo nuevo, pasar las cuatro puertas de su sección 7 (demanda, competencia, datos y valor) y escribir los criterios de término.
 - Documentos rectores: `PROYECTO_BASE.md` (detalle) y `RESUMEN.md` (vista rápida).
 - Repositorio: GitHub privado `milenkomilic/ficha360-mineria`, rama `main`.
 

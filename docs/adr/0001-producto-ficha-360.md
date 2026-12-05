@@ -19,3 +19,6 @@ Opción 3. MVP en la Región de Antofagasta, con 20 a 30 faenas de cobre y las f
 - **Positivas:** diferenciación clara; datos públicos de buena calidad; los casos testigo permiten validar sin usuarios.
 - **Negativas:** la resolución de entidades entre organismos es el riesgo técnico principal; hay riesgo reputacional si se muestran cargos como sanciones firmes.
 - **Cómo se verifica:** T-010 demuestra la vinculación automatizada SEIA ↔ SMA de al menos una faena, con trazabilidad completa.
+
+## Actualización 2026-12-05
+Tras la validación rápida (`docs/producto/validacion-rapida.md`) el usuario decidió no continuar el desarrollo comercial. La decisión sigue Aceptada como registro histórico; el contexto y las causas están en `docs/CIERRE_DEL_PROYECTO.md`.

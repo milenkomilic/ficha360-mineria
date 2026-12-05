@@ -1,5 +1,7 @@
 # Verificación de cifras de evidencia (T-012)
 
+> **Resumen:** De las 9 cifras de `PROYECTO_BASE.md` §1.1, una se verificó con fuente oficial (multa a Centinela: 809 UTA), una se corrigió y cuatro quedaron sin verificar. Las correcciones ya están aplicadas al documento base.
+
 - **Fecha:** 2026-12-04
 - **Referencia:** `PROYECTO_BASE.md` §1.1 (las cifras vienen de prensa y gremios).
 - **Regla:** solo se cita lo que se abrió. Si no se pudo confirmar, queda `(verificar)`. No se evadió ningún bloqueo.

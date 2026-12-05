@@ -4,7 +4,11 @@ Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 ## [Sin publicar]
 
+## [0.1.0] - 2026-12-05 (cierre)
+
 ### Agregado
+- Panel con todos los datos acumulados (`docs/panel/`, `tools/analysis/build_panel.py`): 144 unidades mineras de Antofagasta, sancionatorios, caso Centinela, proyecto y cierre.
+- Resúmenes concisos al inicio de los documentos principales, de las fichas de fuente y de los ADR; `RESUMEN.md` reescrito con el estado final.
 - Documento base v0.2 (`PROYECTO_BASE.md`) y resumen (`RESUMEN.md`); v0.1 archivada en `docs/historial/`.
 - `CLAUDE.md` con reglas de trabajo con IA (T-002).
 - Kanban: `kanban/index.html`, `kanban/kanban.json` y `kanban/validate.py`, más un hook PostToolUse en `.claude/settings.json` (T-003).

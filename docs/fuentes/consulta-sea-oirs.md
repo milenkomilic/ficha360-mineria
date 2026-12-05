@@ -1,5 +1,7 @@
 # Consulta al SEA sobre reutilización de expedientes y RCA
 
+> **Resumen:** Borrador, no enviado, de consulta formal al SEA sobre la reutilización automatizada y comercial de expedientes y RCA del SEIA. Los campos de contacto están vacíos y no hay respuesta al cierre del proyecto.
+
 > **Borrador. No enviado.** Requiere aprobación del usuario antes de enviarse (ver `seia.md` §6.3, punto 5).
 
 ---

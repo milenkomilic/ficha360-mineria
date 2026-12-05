@@ -1,5 +1,7 @@
 # Ficha de fuente: SNIFA (Superintendencia del Medio Ambiente)
 
+> **Resumen:** Fuente automatizable principal del proyecto: sin anti-bot, sin `robots.txt` (404) y con datos abiertos en Google Drive (CSV de unidades, fiscalizaciones y sancionatorios de todo Chile). No declara licencia ni términos de reutilización.
+
 - **Organismo:** Superintendencia del Medio Ambiente (SMA)
 - **Tarjeta:** T-009 (con hallazgos de T-008)
 - **Fecha del spike:** 2026-12-04

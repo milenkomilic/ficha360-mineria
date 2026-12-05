@@ -23,6 +23,12 @@ Consolida en una sola vista por faena minera la información **pública y verifi
 
 El tablero del proyecto (`kanban/`) es la fuente de verdad del avance.
 
+## Panel con todos los datos
+`docs/panel/index.html` reúne en una sola página los datos acumulados: las 144 unidades mineras de Antofagasta con mapa y tabla, los 19 sancionatorios, el caso Centinela, lo construido y el cierre. Se abre directo en el navegador (el diagrama de la pestaña Proyecto solo se dibuja en el visor de artefactos).
+```bash
+python tools/analysis/build_panel.py   # regenera el panel (necesita los CSV de SNIFA en data/bronze/snifa/ y la API activa)
+```
+
 ## Cómo se ve
 ![Inicio](docs/capturas/01-inicio.png)
 ![Ficha 360° de Minera Centinela](docs/capturas/02-ficha.png)
@@ -86,9 +92,9 @@ api/          API FastAPI (búsqueda, ficha, línea de tiempo)
 ingestion/    conectores y parsers de fuentes, Bronze/Silver/Gold, resolución de entidades
 infra/        imagen de la base de datos y migraciones Alembic
 kanban/       tablero (index.html), servidor, validador y kanban.json
-docs/         ADR, arquitectura, fichas de fuente, bitácora, prompts
+docs/         ADR, arquitectura, fichas de fuente, producto, panel, cierre, bitácora, prompts
 tests/        unitarios, de integración, fixtures reales y set dorado
-tools/        diagramas y cola de trabajo para modelos livianos
+tools/        diagramas, análisis y panel, y cola de trabajo para modelos livianos
 web/          interfaz Next.js + prueba E2E con Playwright
 ai/           reservado para el asistente de IA
 ```
@@ -97,6 +103,7 @@ ai/           reservado para el asistente de IA
 | Documento | Para qué |
 |---|---|
 | [docs/CIERRE_DEL_PROYECTO.md](docs/CIERRE_DEL_PROYECTO.md) | Contexto completo, por qué se detuvo y lecciones |
+| [docs/producto/](docs/producto/) | Modelo de negocio y validación rápida |
 | [RESUMEN.md](RESUMEN.md) | Vista de una página |
 | [PROYECTO_BASE.md](PROYECTO_BASE.md) | Visión, investigación, requerimientos y marco de ingeniería |
 | [CLAUDE.md](CLAUDE.md) | Reglas de trabajo con IA y cómo retomar una sesión |

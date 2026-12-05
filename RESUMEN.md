@@ -1,33 +1,29 @@
-# Resumen rápido — v0.2
+# Resumen final
 
-**Idea:** reunir en **una sola ficha por faena minera** toda la información pública que hoy está repartida entre el SEA, la SMA, Sernageomin y la DGA. La ficha incluye indicadores, comparativos y un asistente de IA que siempre cita su fuente.
+> **Estado (2026-12-05):** desarrollo comercial **congelado**. El detalle completo está en [docs/CIERRE_DEL_PROYECTO.md](docs/CIERRE_DEL_PROYECTO.md).
 
-**Por qué esta opción:**
-- **El dolor está documentado públicamente:**
-  - Cerca de $93 mil millones CLP en multas a mineras en 10 años.
-  - Centinela recibió una multa de $675 MM por fallas en el monitoreo hídrico.
-  - Los retrasos en permisos cuestan más de US$ 2.000 millones.
-- **Los datos son públicos y de buena calidad**, sobre todo los del SEIA y la SMA.
-- **Se diferencia de PIA:** PIA busca en documentos; este proyecto parte de la faena y cruza organismos.
-- **Es factible para una persona.**
+**Idea:** una ficha por faena minera que reúne la información pública de fiscalización ambiental (RCA, fiscalizaciones y sanciones) con la fuente de cada dato.
 
-**Cómo validamos sin usuarios:**
-1. Evidencia documental: al menos 2 fuentes por cada problema.
-2. Personas proxy construidas a partir de ofertas laborales y memorias anuales.
-3. **Casos testigo:** ¿la plataforma habría mostrado señales antes de sanciones reales (Centinela, Gatico)?
+**Qué se logró**
+- Flujo completo y verificable con datos reales de la SMA: recolector ético, capas Bronze, Silver y Gold, API y web.
+- Caso testigo Minera Centinela: 32 RCA, 6 fiscalizaciones y el sancionatorio `D-254-2022` (809 UTA) vinculado a la RCA 31/1997.
+- 49 tests, CI en verde, tablero con revisión humana y 11 decisiones de arquitectura documentadas.
+- Un panel con todos los datos acumulados: `docs/panel/`.
 
-**MVP:**
-- Región de Antofagasta, con 20 a 30 faenas de cobre.
-- Fuentes: SEIA + SMA. Después se suman relaves y, al final, agua.
-- Funcionalidades: buscador, ficha 360°, línea de tiempo regulatoria, cargos por componente ambiental, comparativo y chat con citas.
+**Qué mostró la validación**
+- **Data delgada:** 144 unidades mineras en Antofagasta, 19 sancionatorios y solo 17 fichas con datos ricos.
+- **Competencia:** INZAI (SIGSA y PIA) ya cubre el uso corporativo; el SEA ofrece un buscador con IA gratuito.
+- **Legal:** el uso comercial de los datos no está autorizado, y el `robots.txt` del SEIA prohíbe el acceso automatizado.
 
-**Stack:** Python/FastAPI · Dagster · PostgreSQL + PostGIS + pgvector · Next.js + MapLibre · Claude · Docker · GitHub Actions.
+**Decisión:** no seguir con el producto de pago. Queda como portafolio y base reutilizable. La única apuesta abierta es un comparador sectorial para públicos externos a la empresa (tarjeta T-042), sin validar.
 
-**Reto técnico n.º 1:** reconocer que la misma faena, con nombres distintos en cada organismo, es una sola (resolución de entidades).
+**Lección principal:** antes de diseñar, pasar cuatro puertas (demanda, competencia, datos y valor) y escribir los criterios de término el día 1.
 
-**Próximos 3 pasos (semanas 1–2):**
-1. Spike en el SEIA: extraer el proyecto y las RCA de **una** faena (por ejemplo, Centinela).
-2. Spike en la SMA: extraer las fiscalizaciones y los procesos sancionatorios de esa misma faena.
-3. Vincular ambos resultados y aprobar el ADR-001.
-
-Detalle completo: [`PROYECTO_BASE.md`](PROYECTO_BASE.md)
+**Documentos clave**
+| Documento | Para qué |
+|---|---|
+| [docs/CIERRE_DEL_PROYECTO.md](docs/CIERRE_DEL_PROYECTO.md) | Contexto, causas y lecciones |
+| [docs/producto/validacion-rapida.md](docs/producto/validacion-rapida.md) | Las tres pruebas con números |
+| [docs/producto/modelo-de-negocio.md](docs/producto/modelo-de-negocio.md) | Hipótesis de negocio y supuestos |
+| [PROYECTO_BASE.md](PROYECTO_BASE.md) | Investigación y marco de ingeniería originales |
+| [README.md](README.md) | Cómo ejecutarlo |

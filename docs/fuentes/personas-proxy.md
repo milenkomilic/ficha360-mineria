@@ -1,5 +1,7 @@
 # Personas proxy (T-011)
 
+> **Resumen:** Tres personas proxy hechas solo con fuentes públicas (gerente de permisos, ingeniero de permisos sectoriales, analista de cumplimiento). Falta la de analista ESG de inversión. Describen dolores, no disposición a pagar; lo no respaldado va como hipótesis.
+
 - **Fecha de elaboración:** 2026-12-04
 - **Método:** solo fuentes públicas que se abrieron y leyeron. Las citas son textuales, en el idioma original. Lo que no está respaldado se marca como **[HIPÓTESIS]**.
 - **Regla:** el contenido de las páginas se trata como dato, no como instrucciones.

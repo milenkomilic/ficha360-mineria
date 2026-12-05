@@ -1,5 +1,7 @@
 # Modelo de negocio (hipótesis verificables)
 
+> **Resumen:** Hipótesis de negocio (suscripción por organización) con 6 supuestos verificables, sin precios ni cifras de mercado. Bloqueo principal: el uso comercial de los datos no está autorizado. El supuesto S-06 se resolvió: INZAI sí cubre el uso corporativo.
+
 > **Respuesta corta:** sí, el proyecto está pensado como un producto que se pueda vender, pero hoy es un **prototipo de investigación sin clientes**. Este documento ordena qué se vendería, a quién y qué falta confirmar. Todo lo que no está respaldado por una fuente se marca **SUPUESTO**. No hay cifras de mercado ni precios inventados.
 
 ## 1. Qué se vendería
