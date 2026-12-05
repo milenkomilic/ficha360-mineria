@@ -119,3 +119,6 @@ Evidencia en [validacion-rapida.md](producto/validacion-rapida.md).
 2. Leer la bitácora más reciente en `docs/bitacora/`.
 3. Abrir el tablero (`python kanban/server.py`) y la tarjeta T-042.
 4. Si se retoma el producto, primero resolver las consultas de licencia a SEA y SMA (T-033 y T-041).
+
+## 11. Siguiente iteración
+El 2026-12-05 se inició el proyecto **Observatorio de Relaves** aplicando estas reglas: pasó las cuatro puertas antes de escribir código (ver `docs/estudios/2026-12-05-ideas-datos-publicos.md`). Vive en un repositorio aparte: `milenkomilic/observatorio-relaves`.
