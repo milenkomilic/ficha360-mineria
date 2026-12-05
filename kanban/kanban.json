@@ -1,0 +1,963 @@
+{
+  "meta": {
+    "proyecto": "Ficha 360° de Cumplimiento por Faena",
+    "version_esquema": 1,
+    "actualizado": "2026-12-04",
+    "wip_en_progreso": 2,
+    "regla_hitl": "La IA puede mover tarjetas hasta 'en-revision'. Solo el usuario las mueve a 'hecho'."
+  },
+  "columnas": [
+    {
+      "id": "backlog",
+      "nombre": "Backlog"
+    },
+    {
+      "id": "por-hacer",
+      "nombre": "Por hacer"
+    },
+    {
+      "id": "en-progreso",
+      "nombre": "En progreso"
+    },
+    {
+      "id": "en-revision",
+      "nombre": "En revisión"
+    },
+    {
+      "id": "hecho",
+      "nombre": "Hecho"
+    }
+  ],
+  "tarjetas": [
+    {
+      "id": "T-001",
+      "titulo": "Inicializar git y repositorio privado en GitHub",
+      "descripcion": "Repositorio git local con .gitignore/.gitattributes y remoto privado en GitHub.",
+      "columna": "en-revision",
+      "tipo": "infra",
+      "prioridad": "Must",
+      "fase": "F0 Fundaciones",
+      "estimacion": "S",
+      "refs": [
+        "ADR-0009"
+      ],
+      "criterios": [
+        "Repo privado creado",
+        ".env y data/ ignorados",
+        "Primer commit con Conventional Commits"
+      ],
+      "depende_de": [],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Creada e iniciada (Fase 0)"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Revisar visibilidad privada del repo y .gitignore"
+        }
+      ]
+    },
+    {
+      "id": "T-002",
+      "titulo": "Crear CLAUDE.md (ingeniería de contexto)",
+      "descripcion": "Memoria del proyecto: reglas para la IA, convenciones, estructura, skills y DoD.",
+      "columna": "en-revision",
+      "tipo": "docs",
+      "prioridad": "Must",
+      "fase": "F0 Fundaciones",
+      "estimacion": "S",
+      "refs": [],
+      "criterios": [
+        "Incluye reglas HITL, TDD, seguridad y no inventar datos",
+        "Lista los skills y comandos"
+      ],
+      "depende_de": [],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Creada e iniciada (Fase 0)"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Revisar si las reglas reflejan tu forma de trabajar"
+        }
+      ]
+    },
+    {
+      "id": "T-003",
+      "titulo": "Kanban HTML + kanban.json + validador",
+      "descripcion": "Tablero de solo lectura (index.html) sobre kanban.json como fuente de verdad; validate.py + hook de Claude Code.",
+      "columna": "en-revision",
+      "tipo": "proceso",
+      "prioridad": "Must",
+      "fase": "F0 Fundaciones",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0009"
+      ],
+      "criterios": [
+        "El tablero carga el JSON vía http.server local",
+        "El validador rechaza movimientos de la IA a 'hecho'",
+        "Hook PostToolUse valida cada edición"
+      ],
+      "depende_de": [],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Creada e iniciada (Fase 0)"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Abrir el tablero y probar filtros/detalle"
+        }
+      ]
+    },
+    {
+      "id": "T-004",
+      "titulo": "Skills propios del proyecto",
+      "descripcion": "Skills: kanban, adr, spike-fuente, tdd, revision, doc-viva en .claude/skills/.",
+      "columna": "en-revision",
+      "tipo": "proceso",
+      "prioridad": "Must",
+      "fase": "F0 Fundaciones",
+      "estimacion": "M",
+      "refs": [],
+      "criterios": [
+        "Cada skill tiene frontmatter name/description y pasos verificables"
+      ],
+      "depende_de": [
+        "T-003"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Creada e iniciada (Fase 0)"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Leer los 6 SKILL.md y ajustar pasos"
+        }
+      ]
+    },
+    {
+      "id": "T-005",
+      "titulo": "Diagrama físico del sandbox local (escalable)",
+      "descripcion": "Docker Compose en Windows 11 + WSL2: contenedores, puertos, volúmenes, redes y equivalentes en producción (AWS como ejemplo).",
+      "columna": "en-revision",
+      "tipo": "docs",
+      "prioridad": "Must",
+      "fase": "F0 Fundaciones",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0002",
+        "ADR-0003",
+        "ADR-0004",
+        "ADR-0008"
+      ],
+      "criterios": [
+        "Muestra redes front/back y binding a 127.0.0.1",
+        "Tabla local → producción",
+        "Perfiles de compose por consumo de RAM"
+      ],
+      "depende_de": [],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Creada e iniciada (Fase 0)"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Validar puertos, perfiles y mapeo a nube"
+        }
+      ]
+    },
+    {
+      "id": "T-006",
+      "titulo": "Diagramas de flujo (datos, IA, desarrollo)",
+      "descripcion": "Flujo de ingesta medallion con cuarentena, resolución de entidades, secuencia de consulta IA con citas y flujo de trabajo con HITL.",
+      "columna": "en-revision",
+      "tipo": "docs",
+      "prioridad": "Must",
+      "fase": "F0 Fundaciones",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0007"
+      ],
+      "criterios": [
+        "4 diagramas Mermaid renderizables"
+      ],
+      "depende_de": [],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Creada e iniciada (Fase 0)"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Revisar que los flujos coincidan con lo conversado"
+        }
+      ]
+    },
+    {
+      "id": "T-007",
+      "titulo": "ADRs iniciales (0001–0010)",
+      "descripcion": "Formalizar decisiones de producto, arquitectura, stack y proceso.",
+      "columna": "en-revision",
+      "tipo": "docs",
+      "prioridad": "Must",
+      "fase": "F0 Fundaciones",
+      "estimacion": "M",
+      "refs": [],
+      "criterios": [
+        "Plantilla + 10 ADR con estado, contexto, decisión y consecuencias"
+      ],
+      "depende_de": [],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "en-progreso",
+          "por": "ia",
+          "nota": "Creada e iniciada (Fase 0)"
+        },
+        {
+          "fecha": "2026-12-04",
+          "de": "en-progreso",
+          "a": "en-revision",
+          "por": "ia",
+          "nota": "Aceptar o comentar cada ADR en estado 'Propuesto'"
+        }
+      ]
+    },
+    {
+      "id": "T-008",
+      "titulo": "Spike SEIA: proyecto y RCA de Minera Centinela",
+      "descripcion": "Explorar cómo obtener del SEIA los proyectos, RCA y documentos de una faena. Guardar snapshots como fixtures.",
+      "columna": "por-hacer",
+      "tipo": "spike",
+      "prioridad": "Must",
+      "fase": "F1 Investigación",
+      "estimacion": "M",
+      "refs": [
+        "RF-01",
+        "ADR-0001"
+      ],
+      "criterios": [
+        "Ficha de fuente en docs/fuentes/seia.md",
+        "Lista de proyectos/RCA de Centinela con URL y fecha",
+        "Viabilidad técnica y legal documentada"
+      ],
+      "depende_de": [],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "por-hacer",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-009",
+      "titulo": "Spike SMA/SNIFA: fiscalizaciones y sancionatorios de Centinela",
+      "descripcion": "Verificar si la SMA ofrece datos abiertos descargables o si hay que extraerlos de SNIFA; obtener los procesos de Centinela.",
+      "columna": "por-hacer",
+      "tipo": "spike",
+      "prioridad": "Must",
+      "fase": "F1 Investigación",
+      "estimacion": "M",
+      "refs": [
+        "RF-01",
+        "RF-02",
+        "ADR-0001"
+      ],
+      "criterios": [
+        "Ficha de fuente en docs/fuentes/sma-snifa.md",
+        "Procesos sancionatorios de Centinela con estado y fuente",
+        "Identificador de unidad fiscalizable documentado"
+      ],
+      "depende_de": [],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "por-hacer",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-010",
+      "titulo": "Vincular Centinela SEIA ↔ SMA y decidir ADR-0001",
+      "descripcion": "Notebook que une RCA y procesos SMA de una faena; con el resultado se acepta o ajusta ADR-0001.",
+      "columna": "por-hacer",
+      "tipo": "spike",
+      "prioridad": "Must",
+      "fase": "F1 Investigación",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0001",
+        "RNF-03"
+      ],
+      "criterios": [
+        "Tabla vinculada con trazabilidad completa",
+        "ADR-0001 pasa a Aceptado o se reformula"
+      ],
+      "depende_de": [
+        "T-008",
+        "T-009"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "por-hacer",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-011",
+      "titulo": "Personas proxy (3) desde fuentes públicas",
+      "descripcion": "Construir perfiles de usuario desde ofertas laborales públicas, memorias y reportes de sostenibilidad.",
+      "columna": "por-hacer",
+      "tipo": "investigacion",
+      "prioridad": "Should",
+      "fase": "F1 Investigación",
+      "estimacion": "S",
+      "refs": [],
+      "criterios": [
+        "3 personas con tareas, dolores y fuentes citadas"
+      ],
+      "depende_de": [],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "por-hacer",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-012",
+      "titulo": "Verificar cifras de evidencia en fuentes oficiales",
+      "descripcion": "Contrastar las cifras de PROYECTO_BASE §1.1 (prensa/gremios) con la SMA y la CNEP.",
+      "columna": "por-hacer",
+      "tipo": "investigacion",
+      "prioridad": "Should",
+      "fase": "F1 Investigación",
+      "estimacion": "S",
+      "refs": [],
+      "criterios": [
+        "Cada cifra marcada como verificada o corregida, con enlace oficial"
+      ],
+      "depende_de": [],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "por-hacer",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-013",
+      "titulo": "Esqueleto monorepo + docker compose (core)",
+      "descripcion": "Carpetas ingestion/api/web/ai/infra/tests; compose con Postgres (PostGIS + pgvector, imagen propia) y MinIO.",
+      "columna": "backlog",
+      "tipo": "infra",
+      "prioridad": "Must",
+      "fase": "F2 Esqueleto",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0002",
+        "ADR-0003",
+        "ADR-0004",
+        "ADR-0008"
+      ],
+      "criterios": [
+        "docker compose --profile core up levanta y pasa healthchecks",
+        "Puertos solo en 127.0.0.1",
+        ".env.example sin secretos reales"
+      ],
+      "depende_de": [
+        "T-005"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-014",
+      "titulo": "Pre-commit: ruff, mypy, gitleaks",
+      "descripcion": "Hooks locales de calidad y detección de secretos.",
+      "columna": "backlog",
+      "tipo": "infra",
+      "prioridad": "Must",
+      "fase": "F2 Esqueleto",
+      "estimacion": "S",
+      "refs": [],
+      "criterios": [
+        "Un secreto de prueba es bloqueado por gitleaks"
+      ],
+      "depende_de": [
+        "T-013"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-015",
+      "titulo": "CI en GitHub Actions",
+      "descripcion": "Pipeline: lint → tests → escaneo de secretos/dependencias.",
+      "columna": "backlog",
+      "tipo": "infra",
+      "prioridad": "Must",
+      "fase": "F2 Esqueleto",
+      "estimacion": "S",
+      "refs": [],
+      "criterios": [
+        "Pipeline en verde en main",
+        "Falla si los tests fallan"
+      ],
+      "depende_de": [
+        "T-014"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-016",
+      "titulo": "Modelo de datos Gold + migraciones Alembic",
+      "descripcion": "Tablas Titular, Faena, faena_alias, ProyectoSEIA, RCA, Fiscalizacion, ProcesoSancionatorio, Cargo, Sancion, DocumentoFuente.",
+      "columna": "backlog",
+      "tipo": "feature",
+      "prioridad": "Must",
+      "fase": "F2 Esqueleto",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0003"
+      ],
+      "criterios": [
+        "Migración reversible",
+        "Tests de integración con Testcontainers"
+      ],
+      "depende_de": [
+        "T-010",
+        "T-013"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-017",
+      "titulo": "Conector SEIA (Bronze → Silver) con golden files",
+      "descripcion": "Captura con rate limit y proveniencia; parser probado con fixtures del spike.",
+      "columna": "backlog",
+      "tipo": "feature",
+      "prioridad": "Must",
+      "fase": "F3 Ingesta",
+      "estimacion": "L",
+      "refs": [
+        "RNF-01",
+        "RNF-06"
+      ],
+      "criterios": [
+        "Contrato de datos Silver",
+        "Cuarentena ante cambios de formato"
+      ],
+      "depende_de": [
+        "T-008",
+        "T-016"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-018",
+      "titulo": "Conector SMA/SNIFA (Bronze → Silver)",
+      "descripcion": "Ídem para fiscalizaciones, procesos sancionatorios y programas de cumplimiento.",
+      "columna": "backlog",
+      "tipo": "feature",
+      "prioridad": "Must",
+      "fase": "F3 Ingesta",
+      "estimacion": "L",
+      "refs": [
+        "RNF-01",
+        "RNF-06"
+      ],
+      "criterios": [
+        "Contrato de datos Silver",
+        "Golden files de los snapshots"
+      ],
+      "depende_de": [
+        "T-009",
+        "T-016"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-019",
+      "titulo": "Resolución de entidades faena ↔ expedientes",
+      "descripcion": "Tabla maestra faena_alias, reglas de vinculación y set dorado de ~100 pares.",
+      "columna": "backlog",
+      "tipo": "feature",
+      "prioridad": "Must",
+      "fase": "F3 Ingesta",
+      "estimacion": "L",
+      "refs": [
+        "RNF-03"
+      ],
+      "criterios": [
+        "Precisión ≥ 95% en el set dorado"
+      ],
+      "depende_de": [
+        "T-017",
+        "T-018"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-020",
+      "titulo": "Orquestación con Dagster",
+      "descripcion": "Assets por capa, schedules diarios y linaje.",
+      "columna": "backlog",
+      "tipo": "infra",
+      "prioridad": "Should",
+      "fase": "F3 Ingesta",
+      "estimacion": "M",
+      "refs": [
+        "ADR-0005"
+      ],
+      "criterios": [
+        "Materialización diaria de fase 1 sin intervención"
+      ],
+      "depende_de": [
+        "T-017",
+        "T-018"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-021",
+      "titulo": "API ficha 360° + línea de tiempo",
+      "descripcion": "FastAPI: búsqueda de faenas, ficha y timeline con trazabilidad.",
+      "columna": "backlog",
+      "tipo": "feature",
+      "prioridad": "Must",
+      "fase": "F4 Producto",
+      "estimacion": "M",
+      "refs": [
+        "RF-01",
+        "RF-02",
+        "RNF-05"
+      ],
+      "criterios": [
+        "Contrato OpenAPI",
+        "p95 < 2 s en datos de MVP"
+      ],
+      "depende_de": [
+        "T-019"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-022",
+      "titulo": "UI: buscador, ficha 360° y línea de tiempo",
+      "descripcion": "Next.js + MapLibre; cada dato con enlace a la fuente.",
+      "columna": "backlog",
+      "tipo": "feature",
+      "prioridad": "Must",
+      "fase": "F4 Producto",
+      "estimacion": "L",
+      "refs": [
+        "RF-01",
+        "RF-02"
+      ],
+      "criterios": [
+        "E2E Playwright del flujo principal"
+      ],
+      "depende_de": [
+        "T-021"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-023",
+      "titulo": "Clasificación de cargos por componente ambiental",
+      "descripcion": "Agua, aire, residuos, relaves, flora/fauna, etc.",
+      "columna": "backlog",
+      "tipo": "feature",
+      "prioridad": "Must",
+      "fase": "F4 Producto",
+      "estimacion": "M",
+      "refs": [
+        "RF-03"
+      ],
+      "criterios": [
+        "Exactitud medida en set dorado validado manualmente"
+      ],
+      "depende_de": [
+        "T-018"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-024",
+      "titulo": "Comparativo entre faenas y titulares",
+      "descripcion": "Indicadores: n.º de procesos, multas UTA, gravedad, estado procesal.",
+      "columna": "backlog",
+      "tipo": "feature",
+      "prioridad": "Should",
+      "fase": "F4 Producto",
+      "estimacion": "M",
+      "refs": [
+        "RF-04"
+      ],
+      "criterios": [
+        "Muestra siempre el estado procesal"
+      ],
+      "depende_de": [
+        "T-021",
+        "T-023"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-025",
+      "titulo": "Asistente RAG con citas + evals",
+      "descripcion": "RAG híbrido + herramientas SQL; responde 'no tengo información' sin evidencia.",
+      "columna": "backlog",
+      "tipo": "feature",
+      "prioridad": "Should",
+      "fase": "F4 Producto",
+      "estimacion": "L",
+      "refs": [
+        "RF-05",
+        "RNF-04",
+        "ADR-0007"
+      ],
+      "criterios": [
+        "Set de ≥ 50 preguntas verificadas",
+        "Precisión de citas ≥ 95%",
+        "Test de prompt injection en documentos"
+      ],
+      "depende_de": [
+        "T-021"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-026",
+      "titulo": "Alertas de nuevos procesos/resoluciones",
+      "descripcion": "Notificación ≤ 24 h para faenas seguidas.",
+      "columna": "backlog",
+      "tipo": "feature",
+      "prioridad": "Could",
+      "fase": "F4 Producto",
+      "estimacion": "M",
+      "refs": [
+        "RF-06"
+      ],
+      "criterios": [
+        "Prueba con evento simulado"
+      ],
+      "depende_de": [
+        "T-020"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-027",
+      "titulo": "Casos testigo (backtesting)",
+      "descripcion": "Centinela, Gatico, Candelaria: ¿la plataforma muestra señales previas?",
+      "columna": "backlog",
+      "tipo": "test",
+      "prioridad": "Must",
+      "fase": "F5 Validación",
+      "estimacion": "M",
+      "refs": [
+        "PROYECTO_BASE §1.3"
+      ],
+      "criterios": [
+        "Informe por caso con evidencia y limitaciones"
+      ],
+      "depende_de": [
+        "T-022"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-028",
+      "titulo": "Fase 2: relaves Sernageomin",
+      "descripcion": "Cruce espacial de faenas con el catastro de 839 depósitos.",
+      "columna": "backlog",
+      "tipo": "feature",
+      "prioridad": "Could",
+      "fase": "F5 Validación",
+      "estimacion": "M",
+      "refs": [
+        "RF-07"
+      ],
+      "criterios": [
+        "Ficha de fuente + cruce validado en 3 faenas"
+      ],
+      "depende_de": [
+        "T-022"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    },
+    {
+      "id": "T-029",
+      "titulo": "Observabilidad (OpenTelemetry)",
+      "descripcion": "Trazas/métricas de servicios y dashboard por fuente de datos.",
+      "columna": "backlog",
+      "tipo": "infra",
+      "prioridad": "Should",
+      "fase": "F5 Validación",
+      "estimacion": "M",
+      "refs": [
+        "RNF-08"
+      ],
+      "criterios": [
+        "Dashboard muestra última captura y errores por fuente"
+      ],
+      "depende_de": [
+        "T-020"
+      ],
+      "creada": "2026-12-04",
+      "actualizada": "2026-12-04",
+      "historial": [
+        {
+          "fecha": "2026-12-04",
+          "de": null,
+          "a": "backlog",
+          "por": "ia",
+          "nota": "Creada desde el roadmap de PROYECTO_BASE.md §4.3"
+        }
+      ]
+    }
+  ]
+}
